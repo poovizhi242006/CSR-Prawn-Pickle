@@ -1,0 +1,54 @@
+// Site-wide content. Values in [BRACKETS] are placeholders until CSR supplies real details.
+
+export const BRAND = {
+  name: 'CSR Prawn Pickle',
+  shortName: 'CSR',
+  tagline: 'From coastal flavours to your dining table.',
+} as const
+
+export type NavLink = { label: string; to: string }
+
+export const NAV_LINKS: NavLink[] = [
+  { label: 'Collection', to: '/collection' },
+  { label: 'Flavour Compass', to: '/flavour-compass' },
+  { label: 'Pairings', to: '/pairings' },
+  { label: 'Behind the Flavour', to: '/ingredients' },
+  { label: 'Our Story', to: '/our-story' },
+  { label: 'Contact', to: '/contact' },
+]
+
+export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'Collection', to: '/collection' },
+      { label: 'Flavour Compass', to: '/flavour-compass' },
+      { label: 'Food Pairings', to: '/pairings' },
+      { label: 'Behind the Flavour', to: '/ingredients' },
+      { label: 'Our Story', to: '/our-story' },
+    ],
+  },
+  {
+    title: 'Account',
+    links: [
+      { label: 'Sign in', to: '/sign-in' },
+      { label: 'Create account', to: '/register' },
+      { label: 'My profile', to: '/profile' },
+      { label: 'Cart', to: '/cart' },
+      { label: 'Contact us', to: '/contact' },
+    ],
+  },
+]
+
+export const CONTACT = {
+  whatsapp: '[WHATSAPP NUMBER]',
+  email: '[EMAIL ADDRESS]',
+  address: '[ADDRESS]',
+  hours: '[BUSINESS HOURS]',
+} as const
+
+export const SOCIALS: { label: string; short: string; href: string }[] = [
+  { label: 'Instagram (placeholder)', short: 'IG', href: '#' },
+  { label: 'Facebook (placeholder)', short: 'FB', href: '#' },
+  { label: 'YouTube (placeholder)', short: 'YT', href: '#' },
+]

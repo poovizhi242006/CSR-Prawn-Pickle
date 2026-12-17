@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* CSR Prawn Pickle design tokens.
+   Use them as Tailwind utilities, e.g. bg-ink, text-soft, border-line, font-serif. */
+@theme {
+  --color-crimson: #8B0000;      /* primary brand */
+  --color-crimson-hi: #B5121B;   /* buttons, highlights */
+  --color-burgundy: #5C001E;     /* secondary brand */
+  --color-ink: #0D0D0D;          /* page background */
+  --color-charcoal: #1A1A1A;     /* cards, surfaces */
+  --color-line: #2A2A2A;         /* borders, dividers */
+  --color-soft: #B8B8B8;         /* secondary text */
+  --color-mute: #8A8A8A;         /* tertiary text */
+  --color-blush: #F2D6DC;        /* light text on burgundy */
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+
+  --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-white font-sans antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-crimson-hi);
+    color: #fff;
+  }
+}
+
+/* Respect the visitor's reduced-motion preference everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
