@@ -22,6 +22,10 @@ src/
   index.css              brand tokens (colours, fonts) as Tailwind theme
   App.tsx                all routes
   data/site.ts           nav links, footer links, contact placeholders
+  data/products.ts       THE PRODUCT CATALOGUE (edit products here)
+  data/heat.ts           Heat Scale levels
+  data/flavours.ts       flavour directions (filters, Flavour Compass)
+  components/product/    ProductCard, ProductImage, AvailabilityBadge, ShareJar
   components/layout/     Navbar, Footer, Layout
   components/ui/         Seal, Button, Eyebrow, HeatScale, Container, PageHeader, StagePanel
   pages/                 one file per page
@@ -36,7 +40,7 @@ prices, ingredients, history or contact details.
 ## Roadmap
 
 1. Foundation: design system, navbar, footer, routing ✅
-2. Product catalogue, collection and product pages
+2. Product catalogue, collection and product pages ✅
 3. Firebase Authentication, protected routes, profile
 4. Cart and WhatsApp ordering
 5. Flavour Compass, pairings, Behind the Flavour

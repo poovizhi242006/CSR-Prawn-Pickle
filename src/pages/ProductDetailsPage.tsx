@@ -1,27 +1,188 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { AvailabilityBadge } from '../components/product/AvailabilityBadge'
+import { ProductCard } from '../components/product/ProductCard'
+import { ProductImage } from '../components/product/ProductImage'
+import { ShareJar } from '../components/product/ShareJar'
+import { Container } from '../components/ui/Container'
+import { Eyebrow } from '../components/ui/Eyebrow'
 import { HeatScale } from '../components/ui/HeatScale'
-import { PageHeader } from '../components/ui/PageHeader'
-import { StagePanel } from '../components/ui/StagePanel'
+import { flavourLabel } from '../data/flavours'
+import { HEAT_LEVELS } from '../data/heat'
+import { formatPrice, getProductBySlug, PRODUCTS } from '../data/products'
+import NotFoundPage from './NotFoundPage'
 
 export default function ProductDetailsPage() {
   const { slug = '' } = useParams()
+  const product = getProductBySlug(slug)
+  if (!product) return <NotFoundPage />
+
+  const heat = HEAT_LEVELS.find((h) => h.level === product.heat)
+  const index = PRODUCTS.indexOf(product)
+  const related = PRODUCTS.filter((p) => p.id !== product.id && p.flavours.some((f) => product.flavours.includes(f))).slice(0, 3)
+  const story = [
+    { title: 'The inspiration', text: product.story.inspiration },
+    { title: 'Flavour identity', text: product.story.flavourIdentity },
+    { title: 'How it’s prepared', text: product.story.preparation },
+    { title: 'What makes it special', text: product.story.whatMakesItSpecial },
+  ]
+
   return (
     <>
-      <PageHeader
-        eyebrow="Product"
-        title="[PRODUCT NAME]"
-        intro={
-          <span className="flex flex-wrap items-center gap-4">
-            <span>₹[PRICE]</span>
-            <HeatScale level={0} />
-            <span className="text-mute">Address: /collection/{slug}</span>
-          </span>
-        }
-      />
-      <StagePanel stage="Stage 2">
-        Product photos, description, price, ingredients, Heat Scale, availability, the Story Behind the Jar, pairings,
-        Add to cart and Share a Jar, all loaded from the product catalogue by this page's address.
-      </StagePanel>
+      {/* Product overview */}
+      <section className="pt-28 pb-20 sm:pt-32">
+        <Container>
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-soft">
+            <Link to="/collection" className="hover:text-white">
+              Collection
+            </Link>
+            <span aria-hidden="true" className="mx-2">/</span>
+            <span aria-current="page" className="text-white">
+              {product.name}
+            </span>
+          </nav>
+
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="flex flex-col gap-4 lg:sticky lg:top-28">
+              <ProductImage
+                src={product.images[0]}
+                alt={product.name}
+                label={`Product photo ${index + 1}`}
+                className="aspect-[4/5] rounded-[28px] border border-line"
+              />
+              {product.images.length > 1 && (
+                <div className="grid grid-cols-4 gap-3">
+                  {product.images.slice(1, 5).map((src) => (
+                    <ProductImage key={src} src={src} alt="" className="aspect-square rounded-xl border border-line" />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-7">
+              <div className="flex flex-wrap items-center gap-3">
+                <AvailabilityBadge value={product.availability} />
+                {product.flavours.map((f) => (
+                  <Link
+                    key={f}
+                    to={`/collection?flavour=${f}`}
+                    className="rounded-full border border-line px-3 py-1.5 text-[11px] tracking-wider text-soft uppercase hover:border-crimson-hi hover:text-white"
+                  >
+                    {flavourLabel(f)}
+                  </Link>
+                ))}
+              </div>
+
+              <h1 className="font-serif text-5xl leading-none font-semibold sm:text-6xl">{product.name}</h1>
+
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span className="text-3xl font-bold">{formatPrice(product.price)}</span>
+                <span className="text-soft">{product.size}</span>
+                <span className="text-sm text-mute">Estimated price, confirmed on WhatsApp</span>
+              </div>
+
+              <p className="max-w-xl text-[17px] leading-relaxed text-soft">{product.description}</p>
+
+              {/* Heat */}
+              <div className="flex items-center gap-5 rounded-2xl border border-line bg-charcoal p-5">
+                <span className="font-serif text-5xl leading-none font-semibold">
+                  {product.heat}
+                  <small className="text-xl text-soft">/5</small>
+                </span>
+                <div className="flex flex-col gap-2">
+                  <span className="flex items-center gap-3">
+                    <HeatScale level={product.heat} />
+                    <span className="font-semibold">{heat?.name}</span>
+                  </span>
+                  <span className="text-sm text-soft">{heat?.description}</span>
+                </div>
+              </div>
+
+              {/* Ordering: the cart is connected in Stage 4 */}
+              <div className="flex flex-col gap-3">
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex h-14 items-center justify-center rounded-full bg-crimson-hi px-8 font-semibold opacity-60"
+                >
+                  {product.availability === 'out-of-stock' ? 'Out of stock' : 'Add to cart'}
+                </button>
+                <span className="text-xs text-mute">Add to cart is connected in Stage 4.</span>
+              </div>
+
+              <ShareJar product={product} />
+
+              {/* Ingredients */}
+              <div className="border-t border-line pt-7">
+                <h2 className="mb-4 text-xs font-semibold tracking-[3px] text-soft uppercase">Ingredients</h2>
+                {product.ingredients.length > 0 ? (
+                  <ul className="flex flex-wrap gap-2.5">
+                    {product.ingredients.map((i) => (
+                      <li key={i} className="rounded-full border border-line px-4 py-2 text-sm">
+                        {i}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-soft">[Ingredients list, supplied by CSR.]</p>
+                )}
+              </div>
+
+              {/* Pairings */}
+              <div className="border-t border-line pt-7">
+                <h2 className="mb-4 text-xs font-semibold tracking-[3px] text-soft uppercase">Pairs well with</h2>
+                <ul className="flex flex-wrap gap-2.5">
+                  {product.pairings.map((p) => (
+                    <li key={p} className="rounded-full bg-charcoal px-4 py-2 text-sm">
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-xs text-mute">Pairings to be confirmed by CSR.</p>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* The Story Behind the Jar */}
+      <section className="border-y border-line bg-[#0a0a0a] py-24">
+        <Container>
+          <Eyebrow>The story behind the jar</Eyebrow>
+          <h2 className="mt-5 mb-12 font-serif text-5xl leading-none font-semibold">
+            What’s inside <em className="font-medium">this jar</em>
+          </h2>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {story.map((s, i) => (
+              <article key={s.title} className="flex flex-col gap-3 border-t-2 border-crimson-hi pt-5">
+                <span className="font-serif text-4xl font-semibold">0{i + 1}</span>
+                <h3 className="text-lg font-semibold">{s.title}</h3>
+                <p className="text-sm leading-relaxed text-soft">{s.text}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Related */}
+      {related.length > 0 && (
+        <section className="py-24">
+          <Container>
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+              <h2 className="font-serif text-5xl leading-none font-semibold">
+                You may also <em className="font-medium">like</em>
+              </h2>
+              <Link to="/collection" className="border-b border-crimson-hi pb-1 text-[15px] font-semibold">
+                View all jars
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((p) => (
+                <ProductCard key={p.id} product={p} index={PRODUCTS.indexOf(p)} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
     </>
   )
 }
