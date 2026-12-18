@@ -1,4 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { AuthProvider } from './auth/AuthContext'
+import { ProtectedRoute } from './auth/ProtectedRoute'
 import { Layout } from './components/layout/Layout'
 import CartPage from './pages/CartPage'
 import CheckoutPage from './pages/CheckoutPage'
@@ -18,7 +20,6 @@ import RegisterPage from './pages/RegisterPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import SignInPage from './pages/SignInPage'
 
-// Checkout, order-sent and profile become sign-in-only routes in Stage 3.
 const router = createBrowserRouter([
   {
     element: <Layout />,
@@ -31,13 +32,19 @@ const router = createBrowserRouter([
       { path: '/pairings', element: <PairingsPage /> },
       { path: '/ingredients', element: <IngredientsPage /> },
       { path: '/cart', element: <CartPage /> },
-      { path: '/checkout', element: <CheckoutPage /> },
-      { path: '/order-sent', element: <OrderSentPage /> },
       { path: '/sign-in', element: <SignInPage /> },
       { path: '/register', element: <RegisterPage /> },
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
       { path: '/reset-password', element: <ResetPasswordPage /> },
-      { path: '/profile', element: <ProfilePage /> },
+      // Signed-in customers only: visitors are sent to sign in, then brought back.
+      {
+        element: <ProtectedRoute />,
+        children: [
+          { path: '/checkout', element: <CheckoutPage /> },
+          { path: '/order-sent', element: <OrderSentPage /> },
+          { path: '/profile', element: <ProfilePage /> },
+        ],
+      },
       { path: '/contact', element: <ContactPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
@@ -45,5 +52,9 @@ const router = createBrowserRouter([
 ])
 
 export default function App() {
-  return <RouterProvider router={router} />
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  )
 }

@@ -41,7 +41,7 @@ prices, ingredients, history or contact details.
 
 1. Foundation: design system, navbar, footer, routing ✅
 2. Product catalogue, collection and product pages ✅
-3. Firebase Authentication, protected routes, profile
+3. Firebase Authentication, protected routes, profile ✅
 4. Cart and WhatsApp ordering
 5. Flavour Compass, pairings, Behind the Flavour
 6. Full homepage, Our Story, Contact

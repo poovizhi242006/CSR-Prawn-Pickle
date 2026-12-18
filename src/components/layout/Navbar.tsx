@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from '../../auth/useAuth'
 import { BRAND, NAV_LINKS } from '../../data/site'
 import { Container } from '../ui/Container'
 import { Seal } from '../ui/Seal'
@@ -18,6 +19,8 @@ const iconBtn =
 export function Navbar({ cartCount = 0 }: { cartCount?: number }) {
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
+  const { user, loading } = useAuth()
+  const initial = (user?.displayName || user?.email || '?').trim().charAt(0).toUpperCase()
 
   // Transparent over the hero, frosted black once the page scrolls.
   useEffect(() => {
@@ -78,12 +81,23 @@ export function Navbar({ cartCount = 0 }: { cartCount?: number }) {
               </span>
             )}
           </Link>
-          <Link
-            to="/sign-in"
-            className="hidden rounded-full border border-crimson-hi px-5 py-2.5 text-sm font-semibold transition-colors duration-300 hover:bg-crimson-hi sm:inline-flex"
-          >
-            Sign in
-          </Link>
+          {user ? (
+            <Link
+              to="/profile"
+              onClick={close}
+              aria-label="My account"
+              className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-crimson font-serif text-lg font-semibold shadow-[0_0_0_1px_var(--color-crimson-hi)] transition-shadow duration-300 hover:shadow-[0_0_0_2px_var(--color-crimson-hi)]"
+            >
+              {user.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" /> : initial}
+            </Link>
+          ) : (
+            <Link
+              to="/sign-in"
+              className={`hidden rounded-full border border-crimson-hi px-5 py-2.5 text-sm font-semibold transition-[background-color,opacity] duration-300 hover:bg-crimson-hi sm:inline-flex ${loading ? 'opacity-0' : ''}`}
+            >
+              Sign in
+            </Link>
+          )}
           <button
             type="button"
             className={`${iconBtn} xl:hidden`}
@@ -119,11 +133,11 @@ export function Navbar({ cartCount = 0 }: { cartCount?: number }) {
             </NavLink>
           ))}
           <Link
-            to="/sign-in"
+            to={user ? '/profile' : '/sign-in'}
             onClick={close}
             className="mt-8 inline-flex justify-center rounded-full bg-crimson-hi px-8 py-4 font-semibold"
           >
-            Sign in
+            {user ? 'My account' : 'Sign in'}
           </Link>
         </Container>
       </div>
