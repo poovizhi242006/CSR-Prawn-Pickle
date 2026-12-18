@@ -9,6 +9,7 @@
 
 import type { FlavourId } from './flavours'
 import type { HeatLevel } from './heat'
+import { mealsForPickle } from './pairings'
 
 export type Availability = 'in-stock' | 'limited' | 'out-of-stock'
 
@@ -35,7 +36,7 @@ export type Product = {
   /** Real ingredients only. Leave empty until CSR confirms them. */
   ingredients: string[]
   availability: Availability
-  /** Foods this jar pairs well with (to be confirmed by CSR). */
+  /** Meals this jar pairs well with, from data/pairings.ts (suggested, to be confirmed by CSR). */
   pairings: string[]
   /** "The Story Behind Every Jar". */
   story: {
@@ -72,7 +73,7 @@ const item = ({ slug, name, category, price, heat, flavours }: Seed, n: number):
   flavours,
   ingredients: [],
   availability: 'in-stock',
-  pairings: ['Steamed rice', 'Curd rice', 'Dosa'],
+  pairings: mealsForPickle(slug),
   story: placeholderStory,
   images: [`/products/${slug}.webp`],
   illustrativeImage: true,

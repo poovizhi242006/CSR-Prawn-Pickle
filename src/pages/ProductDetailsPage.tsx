@@ -9,6 +9,7 @@ import { Eyebrow } from '../components/ui/Eyebrow'
 import { HeatScale } from '../components/ui/HeatScale'
 import { flavourLabel } from '../data/flavours'
 import { HEAT_LEVELS } from '../data/heat'
+import { MEALS, PAIRINGS_ARE_SUGGESTIONS } from '../data/pairings'
 import { formatPrice, getProductBySlug, PRODUCTS } from '../data/products'
 import NotFoundPage from './NotFoundPage'
 
@@ -131,12 +132,17 @@ export default function ProductDetailsPage() {
                 <h2 className="mb-4 text-xs font-semibold tracking-[3px] text-soft uppercase">Pairs well with</h2>
                 <ul className="flex flex-wrap gap-2.5">
                   {product.pairings.map((p) => (
-                    <li key={p} className="rounded-full bg-charcoal px-4 py-2 text-sm">
-                      {p}
+                    <li key={p}>
+                      <Link
+                        to={`/pairings?meal=${MEALS.find((m) => m.name === p)?.id ?? ''}`}
+                        className="inline-flex rounded-full border border-transparent bg-charcoal px-4 py-2 text-sm transition-colors hover:border-crimson-hi"
+                      >
+                        {p}
+                      </Link>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs text-mute">Pairings to be confirmed by CSR.</p>
+                {PAIRINGS_ARE_SUGGESTIONS && <p className="mt-3 text-xs text-mute">Suggested pairings, to be confirmed by CSR.</p>}
               </div>
             </div>
           </div>

@@ -1,14 +1,12 @@
-import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { MEALS, PAIRINGS_ARE_SUGGESTIONS } from '../../data/pairings'
+import { getProductBySlug } from '../../data/products'
 import { ProductImage } from '../product/ProductImage'
 import { Container } from '../ui/Container'
 import { SectionHead } from './SectionHead'
 
-// Examples from the brief; CSR to confirm the real pairings.
-const PAIRS = ['Steamed rice', 'Curd rice', 'Dosa', 'Idli', 'Chapati']
-
-/** Perfect Food Pairings: tall photo cards; hover or tap reveals the matching jars. */
+/** Perfect Food Pairings: tall meal cards; hover (or focus) reveals the pickles that suit each meal. */
 export function PairingsSection() {
-  const [open, setOpen] = useState<string | null>(null)
   return (
     <section className="h-sec" id="pairings">
       <Container>
@@ -19,26 +17,33 @@ export function PairingsSection() {
               Made for the meals <em>you love</em>
             </>
           }
-          aside={<span className="inline-flex rounded-full border border-dashed border-[#444] px-3.5 py-2 text-xs text-soft">Pairings shown are examples, to be confirmed</span>}
+          aside={
+            PAIRINGS_ARE_SUGGESTIONS && (
+              <span className="inline-flex rounded-full border border-dashed border-[#444] px-3.5 py-2 text-xs text-soft">Suggested pairings, to be confirmed by CSR</span>
+            )
+          }
         />
         <div className="h-pairs">
-          {PAIRS.map((name, i) => (
-            <button
-              key={name}
-              type="button"
-              className={`h-pair h-rv h-d${Math.min(i, 4)} ${open === name ? 'is-open' : ''}`}
-              aria-expanded={open === name}
-              onClick={() => setOpen((o) => (o === name ? null : name))}
-            >
-              <ProductImage alt={name} label={`${name} photo`} className="ph absolute inset-0" />
-              <span className="cap">
-                <b className="font-serif text-[28px] leading-none font-semibold">{name}</b>
-                <span className="with">
-                  <span>Pairs with: [JAR NAMES, to be confirmed]</span>
+          {MEALS.map((m, i) => {
+            const names = m.pickles
+              .slice(0, 3)
+              .map((s) => getProductBySlug(s)?.name)
+              .filter(Boolean)
+              .join(', ')
+            return (
+              <Link key={m.id} to={`/pairings?meal=${m.id}`} className={`h-pair h-rv h-d${Math.min(i, 4)}`}>
+                <ProductImage src={m.image} alt={m.name} label={`${m.name} photo`} className="ph absolute inset-0" />
+                <span className="cap">
+                  <b className="font-serif text-[28px] leading-none font-semibold">{m.name}</b>
+                  <span className="with">
+                    <span>
+                      Pairs with: {names} <span aria-hidden="true">→</span>
+                    </span>
+                  </span>
                 </span>
-              </span>
-            </button>
-          ))}
+              </Link>
+            )
+          })}
         </div>
       </Container>
     </section>

@@ -63,3 +63,15 @@
 @media (prefers-reduced-motion: reduce) {
   .cart-pop { animation: none; }
 }
+
+/* Shared entrance: content rises into place (use style="animation-delay" to stagger). */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in {
+  animation: rise-in 0.7s var(--ease-brand) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { animation: none; }
+}

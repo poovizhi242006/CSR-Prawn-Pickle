@@ -204,6 +204,7 @@
 .h-pair .with { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-brand) }
 .h-pair .with > span { overflow: hidden; font-size: 13px; line-height: 1.5; color: #b8b8b8 }
 .h-pair:hover .with, .h-pair.is-open .with, .h-pair:focus-visible .with { grid-template-rows: 1fr }
+@media (hover: none) { .h-pair .with { grid-template-rows: 1fr } }
 
 /* ---------- 8. Ordering ---------- */
 .h-order-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 72px; align-items: center }

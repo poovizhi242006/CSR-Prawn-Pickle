@@ -2,12 +2,13 @@
 // Only real catalogue data is used (heat, category, flavour tags, pairings), so results stay honest.
 import { FLAVOURS, flavourLabel, type FlavourId } from '../data/flavours'
 import { heatName, type HeatLevel } from '../data/heat'
+import { MEAL_NAMES, type MealName } from '../data/pairings'
 import { CATEGORIES, CATEGORY_LABEL, PRODUCTS, type Category, type Product } from '../data/products'
 
 export type TypeAnswer = Category | 'any'
 
-export const MEALS = ['Steamed rice', 'Curd rice', 'Dosa', 'Idli', 'Chapati'] as const
-export type Meal = (typeof MEALS)[number]
+export const MEALS = MEAL_NAMES
+export type Meal = MealName
 
 export type Answers = { heat: HeatLevel; type: TypeAnswer; flavour: FlavourId; meal: Meal }
 
