@@ -85,7 +85,6 @@ export const PRODUCTS: Product[] = (
   [
     { slug: 'prawn-pickle', name: 'Prawn Pickle', category: 'prawn', price: 449, heat: 4, flavours: ['spicy', 'garlic', 'coastal'] },
     { slug: 'chilli-prawn-pickle', name: 'Extra Spicy Chilli Prawn Pickle', category: 'prawn', price: 479, heat: 5, flavours: ['spicy', 'garlic'] },
-    { slug: 'gongura-prawn-pickle', name: 'Gongura Prawn Pickle', category: 'prawn', price: 499, heat: 4, flavours: ['aromatic', 'coastal'] },
     { slug: 'dry-prawn-pickle', name: 'Dry Prawn Pickle', category: 'prawn', price: 399, heat: 2, flavours: ['mild', 'coastal'] },
     { slug: 'fish-pickle', name: 'Fish Pickle', category: 'seafood', price: 399, heat: 4, flavours: ['spicy', 'garlic'] },
     { slug: 'dry-fish-pickle', name: 'Dry Fish Pickle', category: 'seafood', price: 379, heat: 4, flavours: ['coastal', 'spicy'] },
@@ -94,6 +93,7 @@ export const PRODUCTS: Product[] = (
     { slug: 'squid-pickle', name: 'Squid Pickle', category: 'seafood', price: 499, heat: 3, flavours: ['garlic', 'coastal'] },
     { slug: 'chicken-pickle', name: 'Boneless Chicken Pickle', category: 'chicken', price: 449, heat: 4, flavours: ['spicy', 'garlic'] },
     { slug: 'chicken-fry-pickle', name: 'Chicken Fry Pickle', category: 'chicken', price: 499, heat: 2, flavours: ['mild', 'aromatic'] },
+    { slug: 'gongura-prawn-pickle', name: 'Gongura Prawn Pickle', category: 'prawn', price: 499, heat: 4, flavours: ['aromatic', 'coastal'] },
   ] satisfies Seed[]
 ).map(item)
 
