@@ -26,6 +26,7 @@ export const MEALS: MealPairing[] = [
     name: 'Steamed rice',
     note: 'The classic',
     tip: 'Mix a spoonful into hot steamed rice with a little ghee or gingelly oil.',
+    image: '/meals/steamed-rice.webp',
     pickles: ['prawn-pickle', 'dry-fish-pickle', 'crab-pickle', 'dry-prawn-pickle', 'fish-pickle'],
   },
   {
