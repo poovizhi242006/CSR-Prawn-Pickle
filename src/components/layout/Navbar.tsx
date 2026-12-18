@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useCart } from '../../cart/useCart'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
 import { BRAND, NAV_LINKS } from '../../data/site'
@@ -15,8 +16,8 @@ const CartIcon = () => (
 const iconBtn =
   'relative flex h-11 w-11 items-center justify-center rounded-full border border-line transition-colors duration-300 hover:border-crimson-hi'
 
-/** Cart count is wired to the real cart in Stage 4. */
-export function Navbar({ cartCount = 0 }: { cartCount?: number }) {
+export function Navbar() {
+  const { count: cartCount } = useCart()
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
   const { user, loading } = useAuth()
@@ -76,7 +77,7 @@ export function Navbar({ cartCount = 0 }: { cartCount?: number }) {
           <Link to="/cart" onClick={close} className={iconBtn} aria-label={`Cart, ${cartCount} items`}>
             <CartIcon />
             {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-crimson-hi px-1.5 text-[11px] font-bold">
+              <span key={cartCount} className="cart-pop absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-crimson-hi px-1.5 text-[11px] font-bold">
                 {cartCount}
               </span>
             )}

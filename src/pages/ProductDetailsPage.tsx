@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { AddToCart } from '../cart/AddToCart'
 import { AvailabilityBadge } from '../components/product/AvailabilityBadge'
 import { ProductCard } from '../components/product/ProductCard'
 import { ProductImage } from '../components/product/ProductImage'
@@ -97,17 +98,8 @@ export default function ProductDetailsPage() {
                 </div>
               </div>
 
-              {/* Ordering: the cart is connected in Stage 4 */}
-              <div className="flex flex-col gap-3">
-                <button
-                  type="button"
-                  disabled
-                  className="inline-flex h-14 items-center justify-center rounded-full bg-crimson-hi px-8 font-semibold opacity-60"
-                >
-                  {product.availability === 'out-of-stock' ? 'Out of stock' : 'Add to cart'}
-                </button>
-                <span className="text-xs text-mute">Add to cart is connected in Stage 4.</span>
-              </div>
+              {/* Ordering */}
+              <AddToCart product={product} />
 
               <ShareJar product={product} />
 

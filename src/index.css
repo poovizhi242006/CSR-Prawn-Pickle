@@ -50,3 +50,16 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Navbar cart badge: a small pop each time the count changes. */
+@keyframes cart-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.cart-pop {
+  animation: cart-pop 0.45s var(--ease-brand);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-pop { animation: none; }
+}

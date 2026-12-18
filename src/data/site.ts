@@ -40,6 +40,12 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
   },
 ]
 
+/**
+ * WhatsApp number that receives orders: digits only, with country code and no "+" or spaces,
+ * e.g. '919876543210'. Empty until CSR supplies it.
+ */
+export const WHATSAPP_NUMBER = ''
+
 export const CONTACT = {
   whatsapp: '[WHATSAPP NUMBER]',
   email: '[EMAIL ADDRESS]',

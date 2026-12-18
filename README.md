@@ -21,10 +21,13 @@ React + Vite + TypeScript, React Router, Tailwind CSS v4. Firebase Authenticatio
 src/
   index.css              brand tokens (colours, fonts) as Tailwind theme
   App.tsx                all routes
-  data/site.ts           nav links, footer links, contact placeholders
+  data/site.ts           nav links, footer links, contact placeholders, WHATSAPP_NUMBER (orders go here)
   data/products.ts       THE PRODUCT CATALOGUE (edit products here)
   data/heat.ts           Heat Scale levels
   data/flavours.ts       flavour directions (filters, Flavour Compass)
+  cart/                  cart store (saved in the browser), useCart, Add to cart, quantity stepper
+  orders/                order + WhatsApp message builder, checkout validation, saved delivery details
+  components/home/       the homepage sections and their animations
   components/product/    ProductCard, ProductImage, AvailabilityBadge, ShareJar
   components/layout/     Navbar, Footer, Layout
   components/ui/         Seal, Button, Eyebrow, HeatScale, Container, PageHeader, StagePanel
@@ -42,8 +45,8 @@ prices, ingredients, history or contact details.
 1. Foundation: design system, navbar, footer, routing ✅
 2. Product catalogue, collection and product pages ✅
 3. Firebase Authentication, protected routes, profile ✅
-4. Cart and WhatsApp ordering
+4. Homepage (approved Crimson Spoonful design) ✅, cart and WhatsApp ordering ✅
 5. Flavour Compass, pairings, Behind the Flavour
-6. Full homepage, Our Story, Contact
-7. Intro animation
+6. Our Story, Contact
+7. Hero video (spoon rising from the jar), when supplied
 8. QA and launch
