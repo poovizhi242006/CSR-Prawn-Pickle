@@ -87,7 +87,6 @@ export const PRODUCTS: Product[] = (
     { slug: 'chilli-prawn-pickle', name: 'Extra Spicy Chilli Prawn Pickle', category: 'prawn', price: 479, heat: 5, flavours: ['spicy', 'garlic'] },
     { slug: 'gongura-prawn-pickle', name: 'Gongura Prawn Pickle', category: 'prawn', price: 499, heat: 4, flavours: ['aromatic', 'coastal'] },
     { slug: 'dry-prawn-pickle', name: 'Dry Prawn Pickle', category: 'prawn', price: 399, heat: 2, flavours: ['mild', 'coastal'] },
-    { slug: 'prawn-thokku', name: 'Prawn Thokku', category: 'prawn', price: 429, heat: 5, flavours: ['spicy', 'coastal'] },
     { slug: 'fish-pickle', name: 'Fish Pickle', category: 'seafood', price: 399, heat: 4, flavours: ['spicy', 'garlic'] },
     { slug: 'dry-fish-pickle', name: 'Dry Fish Pickle', category: 'seafood', price: 379, heat: 4, flavours: ['coastal', 'spicy'] },
     { slug: 'tuna-pickle', name: 'Tuna Pickle', category: 'seafood', price: 429, heat: 3, flavours: ['garlic', 'aromatic'] },
