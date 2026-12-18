@@ -58,6 +58,7 @@ export const MEALS: MealPairing[] = [
     name: 'Chapati',
     note: 'Warm and hearty',
     tip: 'Roll a warm chapati around a spoonful of pickle for a quick, bold bite.',
+    image: '/meals/chapati.webp',
     pickles: ['chicken-pickle', 'chicken-fry-pickle', 'tuna-pickle', 'crab-pickle'],
   },
 ]
