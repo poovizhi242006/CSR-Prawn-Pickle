@@ -34,6 +34,7 @@ export const MEALS: MealPairing[] = [
     name: 'Curd rice',
     note: 'Cool and comforting',
     tip: 'A small spoonful beside cool curd rice: the curd softens the heat of the fiery pickles.',
+    image: '/meals/curd-rice.webp',
     pickles: ['chilli-prawn-pickle', 'fish-pickle', 'dry-fish-pickle', 'prawn-pickle'],
   },
   {
