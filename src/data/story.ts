@@ -22,7 +22,9 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     kicker: 'The coast',
     title: 'Where it begins',
     text: '[Where CSR’s prawns and seafood come from, and how the brand began. Two or three sentences, supplied by CSR.]',
+    image: '/story/coast.webp',
     imageLabel: 'Story photo · the coast',
+    illustrative: true,
   },
   {
     n: '02',
