@@ -12,8 +12,9 @@ import type { HeatLevel } from './heat'
 
 export type Availability = 'in-stock' | 'limited' | 'out-of-stock'
 
-export type Category = 'prawn' | 'fish'
-export const CATEGORY_LABEL: Record<Category, string> = { prawn: 'Prawn', fish: 'Fish' }
+export type Category = 'prawn' | 'seafood' | 'chicken'
+export const CATEGORY_LABEL: Record<Category, string> = { prawn: 'Prawn', seafood: 'Fish & seafood', chicken: 'Chicken' }
+export const CATEGORIES = Object.keys(CATEGORY_LABEL) as Category[]
 
 export type Product = {
   id: string
@@ -64,7 +65,7 @@ const item = ({ slug, name, category, price, heat, flavours }: Seed, n: number):
   name,
   category,
   shortDescription: '[Short description from the business]',
-  description: '[Full product description, supplied by CSR. Two or three sentences about this dish.]',
+  description: '[Full product description, supplied by CSR. Two or three sentences about this pickle.]',
   price,
   size: '[SIZE]',
   heat,
@@ -77,21 +78,23 @@ const item = ({ slug, name, category, price, heat, flavours }: Seed, n: number):
   illustrativeImage: true,
 })
 
-// Working names are the dish types CSR chose for the photos. Prices follow CSR's rule of under ₹600
-// (estimates, confirmed on WhatsApp). Heat levels and flavour tags are examples.
-// CSR to confirm the real product names, sizes, heat levels and flavours.
+// Every product is a pickle (CSR's direction). Working names follow the photos CSR made; prices follow
+// CSR's rule of under ₹600 (estimates, confirmed on WhatsApp). Heat levels and flavour tags are examples.
+// CSR to confirm the real product list, names, sizes, heat levels and flavours.
 export const PRODUCTS: Product[] = (
   [
     { slug: 'prawn-pickle', name: 'Prawn Pickle', category: 'prawn', price: 449, heat: 4, flavours: ['spicy', 'garlic', 'coastal'] },
-    { slug: 'prawn-roast', name: 'Prawn Roast', category: 'prawn', price: 499, heat: 4, flavours: ['spicy', 'aromatic'] },
-    { slug: 'prawn-biryani', name: 'Prawn Biryani', category: 'prawn', price: 399, heat: 3, flavours: ['aromatic'] },
-    { slug: 'prawn-fry', name: 'Prawn Fry', category: 'prawn', price: 479, heat: 4, flavours: ['spicy', 'garlic'] },
-    { slug: 'prawn-coconut-curry', name: 'Prawn Coconut Curry', category: 'prawn', price: 449, heat: 2, flavours: ['mild', 'coastal'] },
-    { slug: 'grilled-tiger-prawns', name: 'Grilled Tiger Prawns', category: 'prawn', price: 579, heat: 3, flavours: ['garlic', 'spicy'] },
+    { slug: 'chilli-prawn-pickle', name: 'Extra Spicy Chilli Prawn Pickle', category: 'prawn', price: 479, heat: 5, flavours: ['spicy', 'garlic'] },
+    { slug: 'gongura-prawn-pickle', name: 'Gongura Prawn Pickle', category: 'prawn', price: 499, heat: 4, flavours: ['aromatic', 'coastal'] },
+    { slug: 'dry-prawn-pickle', name: 'Dry Prawn Pickle', category: 'prawn', price: 399, heat: 2, flavours: ['mild', 'coastal'] },
     { slug: 'prawn-thokku', name: 'Prawn Thokku', category: 'prawn', price: 429, heat: 5, flavours: ['spicy', 'coastal'] },
-    { slug: 'fish-curry', name: 'Fish Curry', category: 'fish', price: 379, heat: 4, flavours: ['coastal', 'spicy'] },
-    { slug: 'fish-fry', name: 'Fish Fry', category: 'fish', price: 399, heat: 3, flavours: ['coastal', 'aromatic'] },
-    { slug: 'fish-pickle', name: 'Fish Pickle', category: 'fish', price: 399, heat: 4, flavours: ['spicy', 'garlic'] },
+    { slug: 'fish-pickle', name: 'Fish Pickle', category: 'seafood', price: 399, heat: 4, flavours: ['spicy', 'garlic'] },
+    { slug: 'dry-fish-pickle', name: 'Dry Fish Pickle', category: 'seafood', price: 379, heat: 4, flavours: ['coastal', 'spicy'] },
+    { slug: 'tuna-pickle', name: 'Tuna Pickle', category: 'seafood', price: 429, heat: 3, flavours: ['garlic', 'aromatic'] },
+    { slug: 'crab-pickle', name: 'Crab Pickle', category: 'seafood', price: 579, heat: 3, flavours: ['aromatic', 'coastal'] },
+    { slug: 'squid-pickle', name: 'Squid Pickle', category: 'seafood', price: 499, heat: 3, flavours: ['garlic', 'coastal'] },
+    { slug: 'chicken-pickle', name: 'Boneless Chicken Pickle', category: 'chicken', price: 449, heat: 4, flavours: ['spicy', 'garlic'] },
+    { slug: 'chicken-fry-pickle', name: 'Chicken Fry Pickle', category: 'chicken', price: 499, heat: 2, flavours: ['mild', 'aromatic'] },
   ] satisfies Seed[]
 ).map(item)
 

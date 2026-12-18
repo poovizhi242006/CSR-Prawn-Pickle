@@ -5,10 +5,9 @@ import { FilterChip } from '../components/ui/FilterChip'
 import { PageHeader } from '../components/ui/PageHeader'
 import { FLAVOURS, type FlavourId } from '../data/flavours'
 import { HEAT_LEVELS } from '../data/heat'
-import { CATEGORY_LABEL, PRODUCTS, type Category } from '../data/products'
+import { CATEGORIES, CATEGORY_LABEL, PRODUCTS, type Category } from '../data/products'
 
 const isFlavour = (v: string | null): v is FlavourId => FLAVOURS.some((f) => f.id === v)
-const CATEGORIES = Object.keys(CATEGORY_LABEL) as Category[]
 const isCategory = (v: string | null): v is Category => CATEGORIES.includes(v as Category)
 
 export default function CollectionPage() {
@@ -39,10 +38,10 @@ export default function CollectionPage() {
         eyebrow="The collection"
         title={
           <>
-            Prawn & fish <em className="font-medium">collection</em>
+            The pickle <em className="font-medium">collection</em>
           </>
         }
-        intro="Every dish carries the five-bar CSR Heat Scale. Choose prawn or fish, then filter by heat or flavour to find yours."
+        intro="Every jar carries the five-bar CSR Heat Scale. Choose prawn, seafood or chicken, then filter by heat or flavour to find yours."
       />
 
       <section className="py-14 sm:py-20">
@@ -91,7 +90,7 @@ export default function CollectionPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 py-8">
             <p className="text-sm text-soft" aria-live="polite">
-              Showing {results.length} of {PRODUCTS.length} dishes
+              Showing {results.length} of {PRODUCTS.length} pickles
             </p>
             {filtered && (
               <button
@@ -112,7 +111,7 @@ export default function CollectionPage() {
             </div>
           ) : (
             <div className="rounded-3xl border border-line bg-charcoal p-12 text-center">
-              <p className="font-serif text-3xl font-semibold">No dish matches that combination yet.</p>
+              <p className="font-serif text-3xl font-semibold">No pickle matches that combination yet.</p>
               <p className="mt-3 text-soft">Try a different type, heat level or flavour.</p>
             </div>
           )}

@@ -22,16 +22,17 @@ import { HEAT_LEVELS, type HeatLevel } from '../data/heat'
 import { formatPrice, PRODUCTS } from '../data/products'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-const QUESTIONS = ['How much heat can you handle?', 'Prawn or fish?', 'Which flavour calls you?', 'What will you eat it with?']
+const QUESTIONS = ['How much heat can you handle?', 'Prawn, seafood or chicken?', 'Which flavour calls you?', 'What will you eat it with?']
 const RESULT = 4
 const ADVANCE_MS = 420
 
-const photoOf = (category: 'prawn' | 'fish') => PRODUCTS.find((p) => p.category === category)?.images[0]
+const photoOf = (slug: string) => PRODUCTS.find((p) => p.slug === slug)?.images[0]
 
-const TYPES: { id: TypeAnswer; label: string; note: string; img?: string }[] = [
-  { id: 'prawn', label: 'Prawn', note: 'Juicy, sweet, coastal', img: photoOf('prawn') },
-  { id: 'fish', label: 'Fish', note: 'Flaky, rich, traditional', img: photoOf('fish') },
-  { id: 'any', label: 'Surprise me', note: 'Let the compass decide' },
+const TYPES: { id: TypeAnswer; label: string; note: string; img?: string; angle: number }[] = [
+  { id: 'prawn', label: 'Prawn', note: 'Juicy, sweet, coastal', img: photoOf('prawn-pickle'), angle: -60 },
+  { id: 'seafood', label: 'Fish & seafood', note: 'Fish, crab, squid, tuna', img: photoOf('fish-pickle'), angle: 60 },
+  { id: 'chicken', label: 'Chicken', note: 'Tender, bold, hearty', img: photoOf('chicken-pickle'), angle: 120 },
+  { id: 'any', label: 'Surprise me', note: 'Let the compass decide', angle: 180 },
 ]
 
 const MEAL_NOTES: Record<Meal, string> = {
@@ -149,7 +150,7 @@ export default function FlavourCompassPage() {
           <h1 className="max-w-3xl font-serif text-5xl leading-none font-semibold sm:text-6xl lg:text-7xl">
             Which way does your <em className="font-medium">taste</em> point?
           </h1>
-          <p className="max-w-xl text-[17px] leading-relaxed text-soft">Four quick questions. The compass turns with every answer, then points you to your dish.</p>
+          <p className="max-w-xl text-[17px] leading-relaxed text-soft">Four quick questions. The compass turns with every answer, then points you to your pickle.</p>
         </div>
 
         <div className="fc-grid">
@@ -216,16 +217,16 @@ export default function FlavourCompassPage() {
                 )}
 
                 {step === 1 && (
-                  <div className="fc-stagger grid gap-4 sm:grid-cols-3">
+                  <div className="fc-stagger grid grid-cols-2 gap-4">
                     {TYPES.map((t) => (
                       <button
                         key={t.id}
                         type="button"
                         className="fc-option flex flex-col"
                         aria-pressed={answers.type === t.id}
-                        onClick={() => answer({ type: t.id }, t.id === 'prawn' ? -40 : t.id === 'fish' ? 40 : 180)}
+                        onClick={() => answer({ type: t.id }, t.angle)}
                       >
-                        <span className="relative block aspect-[4/3] overflow-hidden bg-[#151111] sm:aspect-[4/5]">
+                        <span className="relative block aspect-[4/3] overflow-hidden bg-[#151111]">
                           {t.img ? (
                             <img src={t.img} alt="" className="absolute inset-0 h-full w-full object-cover" />
                           ) : (
@@ -233,7 +234,7 @@ export default function FlavourCompassPage() {
                           )}
                         </span>
                         <span className="flex flex-col gap-1 p-5">
-                          <span className="font-serif text-3xl font-semibold">{t.label}</span>
+                          <span className="font-serif text-2xl font-semibold sm:text-3xl">{t.label}</span>
                           <span className="text-sm text-soft">{t.note}</span>
                         </span>
                       </button>
@@ -326,7 +327,7 @@ export default function FlavourCompassPage() {
                             {added ? '✓ Added to cart' : 'Add to cart'}
                           </button>
                           <Link to={`/collection/${top.product.slug}`} className="inline-flex h-12 items-center rounded-full border border-white/50 px-6 text-sm font-semibold hover:border-white">
-                            View dish
+                            View pickle
                           </Link>
                         </div>
                       </div>

@@ -2,7 +2,7 @@
 // Only real catalogue data is used (heat, category, flavour tags, pairings), so results stay honest.
 import { FLAVOURS, flavourLabel, type FlavourId } from '../data/flavours'
 import { heatName, type HeatLevel } from '../data/heat'
-import { CATEGORY_LABEL, PRODUCTS, type Category, type Product } from '../data/products'
+import { CATEGORIES, CATEGORY_LABEL, PRODUCTS, type Category, type Product } from '../data/products'
 
 export type TypeAnswer = Category | 'any'
 
@@ -42,7 +42,7 @@ export function scoreProduct(p: Product, a: Answers): Match {
   return { product: p, score, reasons }
 }
 
-/** Best matches first. Only the chosen type (prawn or fish) is shown; out-of-stock dishes are left out. */
+/** Best matches first. Only the chosen type (prawn, seafood or chicken) is shown; out-of-stock dishes are left out. */
 export function rankProducts(a: Answers, products: Product[] = PRODUCTS): Match[] {
   return products
     .filter((p) => p.availability !== 'out-of-stock' && (a.type === 'any' || p.category === a.type))
@@ -66,7 +66,7 @@ export function answersFromParams(p: URLSearchParams): Partial<Answers> {
   const heat = Number(p.get('heat'))
   if (isHeat(heat)) out.heat = heat
   const type = p.get('type')
-  if (type === 'prawn' || type === 'fish' || type === 'any') out.type = type
+  if (type === 'any' || CATEGORIES.includes(type as Category)) out.type = type as TypeAnswer
   const flavour = p.get('flavour')
   if (FLAVOURS.some((f) => f.id === flavour)) out.flavour = flavour as FlavourId
   const meal = p.get('meal')
