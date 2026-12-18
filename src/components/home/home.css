@@ -83,8 +83,9 @@
 .h-main { filter: brightness(0.1); transform: scale(1); transition: filter 2.4s var(--ease-brand) 0.5s, transform 8s cubic-bezier(0.25, 0.6, 0.3, 1) 0.5s }
 .h-ready .h-main { filter: brightness(1); transform: scale(1.06) }
 .h-revealed .h-main { transition: filter 0.6s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) }
-.h-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.04) saturate(1.06) }
-.h-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.06) saturate(1.1); transition: opacity 1.4s var(--ease-brand) }
+/* One shared luxury grade on the photo and the video, so the hand-over between them is invisible. */
+.h-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.07) saturate(1.1) }
+.h-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.07) saturate(1.1); transition: opacity 1.6s var(--ease-brand) }
 .h-video.is-done { opacity: 0; pointer-events: none }
 .h-main.is-playing .h-glint { animation: none; opacity: 0 }
 .h-main .grade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 58%, transparent 55%, rgba(0, 0, 0, 0.55) 100%), linear-gradient(to top, rgba(0, 0, 0, 0.35), transparent 22%) }
