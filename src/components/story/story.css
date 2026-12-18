@@ -92,3 +92,6 @@
   .st-photo, .st-chapter.is-flip .st-photo { clip-path: none }
   .st-hero-glow { animation: none }
 }
+
+/* The arch's curved top would clip the "Illustrative image" tag, so it sits at the bottom instead. */
+.st-hero-photo > span { top: auto; bottom: 16px; left: 50%; transform: translateX(-50%); white-space: nowrap }

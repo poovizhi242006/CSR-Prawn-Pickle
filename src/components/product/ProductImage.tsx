@@ -9,8 +9,11 @@ type ProductImageProps = {
 
 /** A product photo, or a clearly marked placeholder until CSR supplies one. */
 export function ProductImage({ src, alt, label = 'Product photo', className = '', imgClassName = '' }: ProductImageProps) {
+  // A caller may position the frame itself (e.g. "absolute inset-0" to fill a card); only default to
+  // `relative` otherwise, because two position utilities on one element clash and can collapse it.
+  const position = /\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative'
   return (
-    <div className={`relative overflow-hidden bg-[#151111] ${className}`}>
+    <div className={`${position} overflow-hidden bg-[#151111] ${className}`}>
       {src ? (
         <img src={src} alt={alt} loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`} />
       ) : (
