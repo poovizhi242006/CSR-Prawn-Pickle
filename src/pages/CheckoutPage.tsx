@@ -1,48 +1,16 @@
-import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { useCart } from '../cart/useCart'
 import { ButtonLink } from '../components/ui/Button'
+import { Field, WhatsAppIcon } from '../components/ui/FormField'
+import { inputClass as input } from '../components/ui/inputClass'
 import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import { buildOrder, formatOrderMessage, hasWhatsAppNumber, whatsappUrl, type CustomerDetails } from '../orders/order'
 import { OrderSummary } from '../orders/OrderSummary'
 import { EMPTY_DETAILS, forgetDetails, loadDetails, rememberSentOrder, saveDetails } from '../orders/savedDetails'
 import { cleanDetails, validateDetails, type DetailErrors } from '../orders/validation'
-
-const WhatsAppIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z" />
-  </svg>
-)
-
-type FieldProps = {
-  label: string
-  error?: string
-  hint?: string
-  children: (id: string, describedBy: string | undefined) => ReactNode
-}
-
-function Field({ label, error, hint, children }: FieldProps) {
-  const id = useId()
-  const msg = `${id}-msg`
-  return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-xs font-semibold tracking-[2px] text-soft uppercase">
-        {label}
-      </label>
-      {children(id, error || hint ? msg : undefined)}
-      {(error || hint) && (
-        <span id={msg} className={`text-xs ${error ? 'text-[#ff8a8a]' : 'text-mute'}`} role={error ? 'alert' : undefined}>
-          {error || hint}
-        </span>
-      )}
-    </div>
-  )
-}
-
-const input = (bad?: string) =>
-  `w-full rounded-2xl border bg-charcoal px-5 py-4 text-[15px] text-white placeholder:text-mute outline-none transition-[border-color,box-shadow] duration-300 focus:border-crimson-hi focus:shadow-[0_0_0_4px_rgba(181,18,27,0.18)] ${bad ? 'border-[#ff8a8a]/70' : 'border-line hover:border-[#3a3a3a]'}`
 
 export default function CheckoutPage() {
   const cart = useCart()

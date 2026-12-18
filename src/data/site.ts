@@ -48,10 +48,14 @@ export const WHATSAPP_NUMBER = ''
 
 export const CONTACT = {
   whatsapp: '[WHATSAPP NUMBER]',
+  phone: '[PHONE NUMBER]',
   email: '[EMAIL ADDRESS]',
   address: '[ADDRESS]',
   hours: '[BUSINESS HOURS]',
 } as const
+
+/** True while a site value is still a [BRACKETED] placeholder. */
+export const isPlaceholder = (value: string) => /^\[.*\]$/.test(value.trim())
 
 export const SOCIALS: { label: string; short: string; href: string }[] = [
   { label: 'Instagram (placeholder)', short: 'IG', href: '#' },
