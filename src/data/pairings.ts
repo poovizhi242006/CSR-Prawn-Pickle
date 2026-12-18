@@ -42,6 +42,7 @@ export const MEALS: MealPairing[] = [
     name: 'Dosa',
     note: 'Crisp and golden',
     tip: 'Spread a thin layer inside a crisp dosa, or serve a spoonful on the side.',
+    image: '/meals/dosa.webp',
     pickles: ['gongura-prawn-pickle', 'squid-pickle', 'chilli-prawn-pickle', 'tuna-pickle'],
   },
   {
