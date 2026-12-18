@@ -50,6 +50,7 @@ export const MEALS: MealPairing[] = [
     name: 'Idli',
     note: 'Soft and light',
     tip: 'Loosen a little pickle with its own oil and dip soft, warm idlis into it.',
+    image: '/meals/idli.webp',
     pickles: ['gongura-prawn-pickle', 'dry-prawn-pickle', 'squid-pickle'],
   },
   {
