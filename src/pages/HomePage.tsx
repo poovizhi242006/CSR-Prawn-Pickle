@@ -54,7 +54,7 @@ export default function HomePage() {
   return (
     <div ref={root} className={`${ready ? 'h-ready' : ''} ${revealed ? 'h-revealed' : ''}`}>
       {playIntro && <IntroSeal onReveal={reveal} />}
-      <HeroSection />
+      <HeroSection ready={ready} />
       <TideDivider />
       <CollectionRail />
       <CompassSection />

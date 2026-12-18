@@ -1,4 +1,6 @@
-import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import heroVideoMp4 from '../../assets/hero-rise.mp4'
+import heroVideoWebm from '../../assets/hero-rise.webm'
 import heroImage from '../../assets/hero-spoon.webp'
 import { BRAND } from '../../data/site'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -20,11 +22,34 @@ const FLECKS = [
   { left: 92, size: 2, t: 12.5, d: -6, sx: -14, o: 0.5, chilli: false },
 ]
 
-export function HeroSection() {
+// Visitors on data-saver connections get the still photo only.
+const saveData = () => typeof navigator !== 'undefined' && (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
+
+type VideoPhase = 'waiting' | 'playing' | 'done'
+
+/** `ready` is set when the page reveal starts: the spoon then rises out of the jar, once. */
+export function HeroSection({ ready = false }: { ready?: boolean }) {
   const reduce = useReducedMotion()
+  const video = useRef<HTMLVideoElement>(null)
+  const [phase, setPhase] = useState<VideoPhase>('waiting')
+  const [skipVideo] = useState(saveData)
+  const showVideo = !reduce && !skipVideo && phase !== 'done'
   const visual = useRef<HTMLDivElement>(null)
   const arch = useRef<HTMLDivElement>(null)
   const text = useRef<HTMLDivElement>(null)
+
+  // Start the rise just after the arch begins to open; if the browser blocks playback, keep the photo.
+  useEffect(() => {
+    const v = video.current
+    if (!ready || !v || phase !== 'waiting') return
+    const t = window.setTimeout(() => {
+      v.play().then(
+        () => setPhase('playing'),
+        () => setPhase('done'),
+      )
+    }, 450)
+    return () => window.clearTimeout(t)
+  }, [ready, phase])
 
   // Scroll: the visual drifts up, settles smaller and dims; the headline lifts away.
   useEffect(() => {
@@ -123,8 +148,25 @@ export function HeroSection() {
 
         <div className="h-visual" ref={visual}>
           <div className="h-arch" ref={arch}>
-            <div className="h-layer h-main" data-depth="9">
+            <div className={`h-layer h-main ${showVideo ? 'is-playing' : ''}`} data-depth="9">
               <img src={heroImage} alt="A brass spoon lifting glossy prawn pickle from an open glass jar, with a drip of chilli oil" fetchPriority="high" />
+              {/* Signature: the spoon rises out of the jar as the light comes up, then dissolves into the still photo above. */}
+              {!reduce && !skipVideo && (
+                <video
+                  ref={video}
+                  className={`h-video ${phase === 'done' ? 'is-done' : ''}`}
+                  muted
+                  playsInline
+                  preload="auto"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  onEnded={() => setPhase('done')}
+                  onError={() => setPhase('done')}
+                >
+                  <source src={heroVideoWebm} type="video/webm" />
+                  <source src={heroVideoMp4} type="video/mp4" />
+                </video>
+              )}
               <span className="h-glint" aria-hidden="true" />
               <div className="grade" aria-hidden="true" />
             </div>
