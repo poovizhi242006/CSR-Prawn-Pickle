@@ -56,16 +56,16 @@ const placeholderStory = {
   whatMakesItSpecial: '[What makes this jar special, supplied by CSR.]',
 }
 
-type Seed = { slug: string; name: string; category: Category; heat: HeatLevel; flavours: FlavourId[] }
+type Seed = { slug: string; name: string; category: Category; price: number; heat: HeatLevel; flavours: FlavourId[] }
 
-const item = ({ slug, name, category, heat, flavours }: Seed, n: number): Product => ({
+const item = ({ slug, name, category, price, heat, flavours }: Seed, n: number): Product => ({
   id: `p${n}`,
   slug,
   name,
   category,
   shortDescription: '[Short description from the business]',
   description: '[Full product description, supplied by CSR. Two or three sentences about this dish.]',
-  price: null,
+  price,
   size: '[SIZE]',
   heat,
   flavours,
@@ -77,22 +77,31 @@ const item = ({ slug, name, category, heat, flavours }: Seed, n: number): Produc
   illustrativeImage: true,
 })
 
-// Working names are the dish types CSR chose for the photos; heat levels and flavour tags are
-// examples. CSR to confirm the real product names, prices, sizes, heat levels and flavours.
+// Working names are the dish types CSR chose for the photos. Prices follow CSR's rule of under ₹600
+// (estimates, confirmed on WhatsApp). Heat levels and flavour tags are examples.
+// CSR to confirm the real product names, sizes, heat levels and flavours.
 export const PRODUCTS: Product[] = (
   [
-    { slug: 'prawn-pickle', name: 'Prawn Pickle', category: 'prawn', heat: 4, flavours: ['spicy', 'garlic', 'coastal'] },
-    { slug: 'prawn-roast', name: 'Prawn Roast', category: 'prawn', heat: 4, flavours: ['spicy', 'aromatic'] },
-    { slug: 'prawn-biryani', name: 'Prawn Biryani', category: 'prawn', heat: 3, flavours: ['aromatic'] },
-    { slug: 'prawn-fry', name: 'Prawn Fry', category: 'prawn', heat: 4, flavours: ['spicy', 'garlic'] },
-    { slug: 'prawn-coconut-curry', name: 'Prawn Coconut Curry', category: 'prawn', heat: 2, flavours: ['mild', 'coastal'] },
-    { slug: 'grilled-tiger-prawns', name: 'Grilled Tiger Prawns', category: 'prawn', heat: 3, flavours: ['garlic', 'spicy'] },
-    { slug: 'prawn-thokku', name: 'Prawn Thokku', category: 'prawn', heat: 5, flavours: ['spicy', 'coastal'] },
-    { slug: 'fish-curry', name: 'Fish Curry', category: 'fish', heat: 4, flavours: ['coastal', 'spicy'] },
-    { slug: 'fish-fry', name: 'Fish Fry', category: 'fish', heat: 3, flavours: ['coastal', 'aromatic'] },
-    { slug: 'fish-pickle', name: 'Fish Pickle', category: 'fish', heat: 4, flavours: ['spicy', 'garlic'] },
+    { slug: 'prawn-pickle', name: 'Prawn Pickle', category: 'prawn', price: 449, heat: 4, flavours: ['spicy', 'garlic', 'coastal'] },
+    { slug: 'prawn-roast', name: 'Prawn Roast', category: 'prawn', price: 499, heat: 4, flavours: ['spicy', 'aromatic'] },
+    { slug: 'prawn-biryani', name: 'Prawn Biryani', category: 'prawn', price: 399, heat: 3, flavours: ['aromatic'] },
+    { slug: 'prawn-fry', name: 'Prawn Fry', category: 'prawn', price: 479, heat: 4, flavours: ['spicy', 'garlic'] },
+    { slug: 'prawn-coconut-curry', name: 'Prawn Coconut Curry', category: 'prawn', price: 449, heat: 2, flavours: ['mild', 'coastal'] },
+    { slug: 'grilled-tiger-prawns', name: 'Grilled Tiger Prawns', category: 'prawn', price: 579, heat: 3, flavours: ['garlic', 'spicy'] },
+    { slug: 'prawn-thokku', name: 'Prawn Thokku', category: 'prawn', price: 429, heat: 5, flavours: ['spicy', 'coastal'] },
+    { slug: 'fish-curry', name: 'Fish Curry', category: 'fish', price: 379, heat: 4, flavours: ['coastal', 'spicy'] },
+    { slug: 'fish-fry', name: 'Fish Fry', category: 'fish', price: 399, heat: 3, flavours: ['coastal', 'aromatic'] },
+    { slug: 'fish-pickle', name: 'Fish Pickle', category: 'fish', price: 399, heat: 4, flavours: ['spicy', 'garlic'] },
   ] satisfies Seed[]
 ).map(item)
+
+/** CSR's pricing rule: every dish is priced under this amount. */
+export const MAX_PRICE = 600
+
+// While developing, flag any price that breaks the rule.
+if (import.meta.env.DEV) {
+  for (const p of PRODUCTS) if (p.price !== null && p.price >= MAX_PRICE) console.warn(`${p.name}: ₹${p.price} is not under ₹${MAX_PRICE}`)
+}
 
 export const getProductBySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug)
 
