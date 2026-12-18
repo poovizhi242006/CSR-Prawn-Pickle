@@ -44,12 +44,19 @@ export default function ProductDetailsPage() {
 
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="flex flex-col gap-4 lg:sticky lg:top-28">
-              <ProductImage
-                src={product.images[0]}
-                alt={product.name}
-                label={`Product photo ${index + 1}`}
-                className="aspect-[4/5] rounded-[28px] border border-line"
-              />
+              <div className="relative">
+                <ProductImage
+                  src={product.images[0]}
+                  alt={product.name}
+                  label={`Product photo ${index + 1}`}
+                  className="aspect-[4/5] rounded-[28px] border border-line"
+                />
+                {product.illustrativeImage && (
+                  <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-ink/70 px-3 py-1.5 text-[10px] tracking-[1.5px] text-soft uppercase backdrop-blur-sm">
+                    Illustrative image
+                  </span>
+                )}
+              </div>
               {product.images.length > 1 && (
                 <div className="grid grid-cols-4 gap-3">
                   {product.images.slice(1, 5).map((src) => (
