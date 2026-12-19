@@ -35,19 +35,26 @@ export default function HomePage() {
 
   // Scroll reveals for every section.
   useEffect(() => {
-    const els = root.current?.querySelectorAll('.h-rv, .h-mask, [data-reveal]')
+    const els = root.current?.querySelectorAll<HTMLElement>('.h-rv, .h-mask, [data-reveal]')
     if (!els) return
+    // A .h-mask heading starts fully clipped, and browsers never report a fully clipped element as
+    // visible, so it would stay hidden for good. Watch its parent instead and reveal the heading from there.
+    const watched = new Map<Element, HTMLElement[]>()
+    els.forEach((el) => {
+      const target = el.classList.contains('h-mask') && el.parentElement ? el.parentElement : el
+      watched.set(target, [...(watched.get(target) ?? []), el])
+    })
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add('is-in')
+            watched.get(e.target)?.forEach((el) => el.classList.add('is-in'))
             io.unobserve(e.target)
           }
         }),
       { threshold: 0.18 },
     )
-    els.forEach((el) => io.observe(el))
+    watched.forEach((_, target) => io.observe(target))
     return () => io.disconnect()
   }, [])
 

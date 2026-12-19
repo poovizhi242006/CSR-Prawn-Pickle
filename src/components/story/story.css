@@ -65,7 +65,7 @@
   .st-chapter.is-flip .st-photo { order: 0 }
   .st-node { left: -44px; top: 0; margin: 0; width: 32px; height: 32px; font-size: 14px }
   .st-photo { max-height: 460px }
-  .st-num { font-size: 130px; top: -78px }
+  .st-num { display: none }
 }
 
 /* ---------- Founder's note ---------- */

@@ -1,6 +1,8 @@
 /* Flavour Compass page. The dial face reuses the homepage compass styles (h-dial, h-needle, h-pt). */
 
 .fc-page {
+  /* The heat glow spreads past the dial; keep it from widening the page on phones. */
+  overflow-x: clip;
   background:
     radial-gradient(ellipse at 22% 40%, rgba(92, 0, 30, 0.5), transparent 60%),
     radial-gradient(ellipse at 90% 100%, rgba(139, 0, 0, 0.18), transparent 55%),

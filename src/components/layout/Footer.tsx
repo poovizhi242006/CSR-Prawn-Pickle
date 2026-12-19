@@ -58,7 +58,7 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="mt-20 text-center font-serif text-[clamp(72px,17vw,260px)] leading-[0.8] font-bold tracking-tight whitespace-nowrap text-transparent select-none [-webkit-text-stroke:1px_#2c2c2c]"
+          className="mt-20 text-center font-serif text-[clamp(52px,17vw,260px)] leading-[0.8] font-bold tracking-tight whitespace-nowrap text-transparent select-none [-webkit-text-stroke:1px_#2c2c2c]"
         >
           CSR Prawn
         </p>
