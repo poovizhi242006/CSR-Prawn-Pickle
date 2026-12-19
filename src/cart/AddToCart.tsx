@@ -43,7 +43,7 @@ export function AddToCart({ product }: { product: Product }) {
         <button
           type="button"
           onClick={add}
-          className={`group relative inline-flex h-14 min-w-[200px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-8 font-semibold transition-colors duration-300 ease-brand before:absolute before:inset-y-0 before:-left-[60%] before:w-[45%] before:-skew-x-[18deg] before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-[left] before:duration-700 before:ease-brand hover:before:left-[120%] ${added ? 'bg-burgundy' : 'bg-crimson-hi hover:bg-[#c0141e]'}`}
+          className={`fx fx-solid group relative inline-flex h-14 min-w-[200px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-8 font-semibold before:absolute before:inset-y-0 before:-left-[60%] before:w-[45%] before:-skew-x-[18deg] before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-[left] before:duration-700 before:ease-brand hover:before:left-[120%] ${added ? 'bg-burgundy' : 'bg-crimson-hi hover:bg-[#c0141e]'}`}
         >
           <span className="relative" aria-live="polite">
             {added ? `✓  Added ${added} to cart` : 'Add to cart'}

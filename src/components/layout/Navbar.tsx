@@ -14,7 +14,7 @@ const CartIcon = () => (
 )
 
 const iconBtn =
-  'relative flex h-11 w-11 items-center justify-center rounded-full border border-line transition-colors duration-300 hover:border-crimson-hi'
+  'fx fx-icon relative flex h-11 w-11 items-center justify-center rounded-full border border-line'
 
 export function Navbar() {
   const { count: cartCount } = useCart()
@@ -94,7 +94,7 @@ export function Navbar() {
           ) : (
             <Link
               to="/sign-in"
-              className={`hidden rounded-full border border-crimson-hi px-5 py-2.5 text-sm font-semibold transition-[background-color,opacity] duration-300 hover:bg-crimson-hi sm:inline-flex ${loading ? 'opacity-0' : ''}`}
+              className={`fx fx-line hidden rounded-full border border-crimson-hi px-5 py-2.5 text-sm font-semibold sm:inline-flex ${loading ? 'opacity-0' : ''}`}
             >
               Sign in
             </Link>
@@ -136,7 +136,7 @@ export function Navbar() {
           <Link
             to={user ? '/profile' : '/sign-in'}
             onClick={close}
-            className="mt-8 inline-flex justify-center rounded-full bg-crimson-hi px-8 py-4 font-semibold"
+            className="fx fx-solid fx-sweep mt-8 inline-flex justify-center rounded-full bg-crimson-hi px-8 py-4 font-semibold"
           >
             {user ? 'My account' : 'Sign in'}
           </Link>

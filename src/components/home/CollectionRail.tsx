@@ -67,10 +67,10 @@ export function CollectionRail() {
               <Link to="/collection" className="mr-3 border-b border-crimson-hi pb-1 text-[15px] font-semibold">
                 View all
               </Link>
-              <button type="button" className="h-rail-btn" aria-label="Previous jars" onClick={() => step(-1)}>
+              <button type="button" className="h-rail-btn fx fx-icon" aria-label="Previous jars" onClick={() => step(-1)}>
                 <Arrow dir="left" />
               </button>
-              <button type="button" className="h-rail-btn" aria-label="Next jars" onClick={() => step(1)}>
+              <button type="button" className="h-rail-btn fx fx-icon" aria-label="Next jars" onClick={() => step(1)}>
                 <Arrow dir="right" />
               </button>
             </div>

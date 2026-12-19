@@ -134,7 +134,7 @@ export default function CheckoutPage() {
               <OrderSummary lines={cart.lines} count={cart.count} subtotal={cart.subtotal} compact>
                 <button
                   type="submit"
-                  className="group relative inline-flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-crimson-hi px-8 font-semibold transition-colors duration-300 ease-brand before:absolute before:inset-y-0 before:-left-[60%] before:w-[45%] before:-skew-x-[18deg] before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-[left] before:duration-700 before:ease-brand hover:bg-[#c0141e] hover:before:left-[120%]"
+                  className="fx fx-solid group relative inline-flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-crimson-hi px-8 font-semibold before:absolute before:inset-y-0 before:-left-[60%] before:w-[45%] before:-skew-x-[18deg] before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-[left] before:duration-700 before:ease-brand hover:bg-[#c0141e] hover:before:left-[120%]"
                 >
                   <WhatsAppIcon />
                   <span className="relative">Send order on WhatsApp</span>

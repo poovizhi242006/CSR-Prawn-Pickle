@@ -59,7 +59,7 @@ export function ProductCard({ product, index }: ProductCardProps) {
           <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-brand group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr]">
             <div className="flex flex-col gap-3 overflow-hidden">
               <p className="mt-1.5 text-[13px] leading-relaxed text-soft">{product.shortDescription}</p>
-              <span className="inline-flex w-full items-center justify-center rounded-full bg-crimson-hi px-4 py-3 text-sm font-semibold transition-colors group-hover:bg-[#c0141e]">
+              <span className="inline-flex w-full items-center justify-center rounded-full bg-crimson-hi px-4 py-3 text-sm font-semibold fx-card-btn">
                 View details <span aria-hidden="true" className="ml-2">→</span>
               </span>
             </div>

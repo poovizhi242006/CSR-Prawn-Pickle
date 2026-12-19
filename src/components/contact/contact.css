@@ -15,7 +15,7 @@
 @keyframes ct-ring { from { transform: scale(1); opacity: 0.9 } to { transform: scale(7); opacity: 0 } }
 
 .ct-wa-btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 26px; border-radius: 999px; background: #0d0d0d; color: #fff; font-weight: 600; font-size: 15px; transition: transform 0.35s var(--ease-brand), box-shadow 0.35s, background 0.35s }
-.ct-wa-btn:hover { transform: translateY(-2px); background: #000; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8) }
+.ct-wa-btn:hover { background: #000 }
 .ct-wa-btn span:last-child { transition: transform 0.3s var(--ease-brand) }
 .ct-wa-btn:hover span:last-child { transform: translateX(4px) }
 

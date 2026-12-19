@@ -74,7 +74,7 @@ export default function ProductDetailsPage() {
                   <Link
                     key={f}
                     to={`/collection?flavour=${f}`}
-                    className="rounded-full border border-line px-3 py-1.5 text-[11px] tracking-wider text-soft uppercase hover:border-crimson-hi hover:text-white"
+                    className="fx fx-line rounded-full border border-line px-3 py-1.5 text-[11px] tracking-wider text-soft uppercase"
                   >
                     {flavourLabel(f)}
                   </Link>
@@ -135,7 +135,7 @@ export default function ProductDetailsPage() {
                     <li key={p}>
                       <Link
                         to={`/pairings?meal=${MEALS.find((m) => m.name === p)?.id ?? ''}`}
-                        className="inline-flex rounded-full border border-transparent bg-charcoal px-4 py-2 text-sm transition-colors hover:border-crimson-hi"
+                        className="fx fx-line inline-flex rounded-full border border-transparent bg-charcoal px-4 py-2 text-sm"
                       >
                         {p}
                       </Link>

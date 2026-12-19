@@ -55,7 +55,7 @@ export default function OrderSentPage() {
                   href={order.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 rounded-full bg-crimson-hi px-8 py-4 text-[15px] font-semibold transition-colors duration-300 hover:bg-[#c0141e]"
+                  className="fx fx-solid fx-sweep inline-flex items-center justify-center gap-3 rounded-full bg-crimson-hi px-8 py-4 text-[15px] font-semibold hover:bg-[#c0141e]"
                 >
                   Open WhatsApp again <span aria-hidden="true">→</span>
                 </a>
@@ -70,7 +70,7 @@ export default function OrderSentPage() {
             <figure className="rounded-[28px] border border-line bg-[#0b0b0b] p-5">
               <figcaption className="mb-4 flex items-center justify-between gap-3 text-xs tracking-[2px] text-soft uppercase">
                 Your order message
-                <button type="button" onClick={copy} className="rounded-full border border-line px-3 py-1.5 text-[11px] tracking-[1px] text-white normal-case transition-colors hover:border-crimson-hi">
+                <button type="button" onClick={copy} className="fx fx-line rounded-full border border-line px-3 py-1.5 text-[11px] tracking-[1px] text-white normal-case">
                   {copied ? '✓ Copied' : 'Copy message'}
                 </button>
               </figcaption>

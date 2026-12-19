@@ -41,7 +41,7 @@ function PairingPickle({ product, rank, delay }: { product: Product; rank: numbe
             setAdded(true)
             window.setTimeout(() => setAdded(false), 2200)
           }}
-          className={`mt-auto inline-flex h-11 items-center justify-center rounded-full text-sm font-semibold transition-colors duration-300 disabled:cursor-default disabled:border disabled:border-line disabled:bg-transparent disabled:text-mute ${added ? 'bg-burgundy' : 'bg-crimson-hi hover:bg-[#c0141e]'}`}
+          className={`fx fx-solid fx-sweep mt-auto inline-flex h-11 items-center justify-center rounded-full text-sm font-semibold disabled:cursor-default disabled:border disabled:border-line disabled:bg-transparent disabled:text-mute ${added ? 'bg-burgundy' : 'bg-crimson-hi hover:bg-[#c0141e]'}`}
         >
           {soldOut ? 'Out of stock' : added ? '✓ Added to cart' : 'Add to cart'}
         </button>

@@ -146,7 +146,6 @@
 }
 .auth-primary:hover::before { left: 120% }
 .auth-primary:hover { background: #c0141e }
-.auth-primary:active { transform: scale(0.99) }
 .auth-ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.35); transform: scale(0); animation: auth-ripple 0.6s ease-out forwards; pointer-events: none }
 @keyframes auth-ripple { to { transform: scale(4); opacity: 0 } }
 .auth-label, .auth-spinner, .auth-done { transition: opacity 0.25s, transform 0.3s var(--ease-brand) }
@@ -166,7 +165,7 @@
   background: #1a1a1a; color: #fff; border: 1px solid #333; font-weight: 600;
   transition: border-color 0.3s, transform 0.25s var(--ease-brand), box-shadow 0.3s;
 }
-.auth-google:hover:not([disabled]) { border-color: #5c001e; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) }
+.auth-google:hover:not([disabled]) { border-color: #5c001e }
 .auth-google .g { width: 20px; height: 20px }
 .auth-google .auth-spinner { position: static; display: none; width: 20px; height: 20px; border-color: rgba(255, 255, 255, 0.25); border-top-color: #fff }
 .auth-google.is-loading .g { display: none }

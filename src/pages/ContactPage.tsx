@@ -122,7 +122,7 @@ export default function ContactPage() {
                 </div>
               </div>
               <p className={`relative mt-6 text-lg ${isPlaceholder(CONTACT.whatsapp) ? 'text-blush/80 italic' : ''}`}>{CONTACT.whatsapp}</p>
-              <a href={chatUrl} target="_blank" rel="noopener noreferrer" className="ct-wa-btn relative mt-7">
+              <a href={chatUrl} target="_blank" rel="noopener noreferrer" className="ct-wa-btn fx fx-dark relative mt-7">
                 <WhatsAppIcon />
                 <span>Start a chat</span>
                 <span aria-hidden="true">→</span>
@@ -142,7 +142,7 @@ export default function ContactPage() {
             <div className="rise-in flex items-center gap-3 pt-2" style={{ animationDelay: '540ms' }}>
               <span className="mr-1 text-[11px] font-semibold tracking-[2.5px] text-mute uppercase">Follow</span>
               {SOCIALS.map((s) => (
-                <a key={s.short} href={s.href} aria-label={s.label} className="ct-social">
+                <a key={s.short} href={s.href} aria-label={s.label} className="ct-social fx fx-icon">
                   {s.short}
                 </a>
               ))}

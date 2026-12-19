@@ -209,7 +209,7 @@ export default function FlavourCompassPage() {
                     <button
                       type="button"
                       onClick={() => goTo(1)}
-                      className="inline-flex h-14 items-center justify-center gap-3 self-start rounded-full bg-crimson-hi px-9 font-semibold transition-colors hover:bg-[#c0141e]"
+                      className="fx fx-solid fx-sweep inline-flex h-14 items-center justify-center gap-3 self-start rounded-full bg-crimson-hi px-9 font-semibold hover:bg-[#c0141e]"
                     >
                       Next <span aria-hidden="true">→</span>
                     </button>
@@ -322,11 +322,11 @@ export default function FlavourCompassPage() {
                               cartStore.add(top.product.slug, 1)
                               setAdded(true)
                             }}
-                            className={`inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-semibold transition-colors ${added ? 'bg-burgundy' : 'bg-crimson-hi hover:bg-[#c0141e]'}`}
+                            className={`fx fx-solid fx-sweep inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-semibold ${added ? 'bg-burgundy' : 'bg-crimson-hi hover:bg-[#c0141e]'}`}
                           >
                             {added ? '✓ Added to cart' : 'Add to cart'}
                           </button>
-                          <Link to={`/collection/${top.product.slug}`} className="inline-flex h-12 items-center rounded-full border border-white/50 px-6 text-sm font-semibold hover:border-white">
+                          <Link to={`/collection/${top.product.slug}`} className="fx fx-line inline-flex h-12 items-center rounded-full border border-white/50 px-6 text-sm font-semibold">
                             View pickle
                           </Link>
                         </div>
@@ -359,11 +359,11 @@ export default function FlavourCompassPage() {
                         href={`https://wa.me/?text=${encodeURIComponent(shareText(top.product.name, top.score, shareUrl))}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-11 items-center rounded-full border border-line px-5 text-sm font-semibold hover:border-crimson-hi"
+                        className="fx fx-line inline-flex h-11 items-center rounded-full border border-line px-5 text-sm font-semibold"
                       >
                         Share my flavour on WhatsApp
                       </a>
-                      <button type="button" onClick={copyLink} className="inline-flex h-11 items-center rounded-full border border-line px-5 text-sm font-semibold hover:border-crimson-hi">
+                      <button type="button" onClick={copyLink} className="fx fx-line inline-flex h-11 items-center rounded-full border border-line px-5 text-sm font-semibold">
                         {copied ? '✓ Link copied' : 'Copy link'}
                       </button>
                     </div>

@@ -22,7 +22,7 @@ export function SubmitButton({ state, disabled, children }: { state: ButtonState
   return (
     <button
       type="submit"
-      className={`auth-btn auth-primary ${state === 'loading' ? 'is-loading' : ''} ${state === 'success' ? 'is-success' : ''}`}
+      className={`auth-btn auth-primary fx fx-solid ${state === 'loading' ? 'is-loading' : ''} ${state === 'success' ? 'is-success' : ''}`}
       disabled={disabled || state !== 'idle'}
       onPointerDown={ripple}
       aria-busy={state === 'loading'}
@@ -46,7 +46,7 @@ export function GoogleButton({ loading, disabled, onClick, children = 'Continue 
   return (
     <button
       type="button"
-      className={`auth-btn auth-google ${loading ? 'is-loading' : ''}`}
+      className={`auth-btn auth-google fx fx-line ${loading ? 'is-loading' : ''}`}
       disabled={disabled || loading}
       onClick={onClick}
       aria-busy={loading}

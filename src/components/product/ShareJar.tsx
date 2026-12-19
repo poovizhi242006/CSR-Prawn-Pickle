@@ -27,7 +27,7 @@ export function ShareJar({ product }: { product: Product }) {
   }
 
   const pill =
-    'inline-flex h-11 items-center gap-2.5 rounded-full border border-line px-5 text-sm font-semibold transition-colors duration-300 hover:border-crimson-hi'
+    'fx fx-line inline-flex h-11 items-center gap-2.5 rounded-full border border-line px-5 text-sm font-semibold'
 
   return (
     <div className="flex flex-wrap items-center gap-3">
