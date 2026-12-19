@@ -79,7 +79,7 @@ export function OrdersList({ orders, onToast }: { orders: SavedOrder[]; onToast:
                         <span>
                           {l.name}{' '}
                           <span className="text-soft">
-                            ({l.size}) × {l.qty}
+                            {l.size && /^\s*\[.*\]\s*$/.test(l.size) === false ? `(${l.size}) ` : ''}× {l.qty}
                           </span>
                         </span>
                         <span>{formatPrice(l.lineTotal)}</span>

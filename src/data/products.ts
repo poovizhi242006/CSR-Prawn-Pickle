@@ -107,6 +107,9 @@ if (import.meta.env.DEV) {
   for (const p of PRODUCTS) if (p.price !== null && p.price >= MAX_PRICE) console.warn(`${p.name}: ₹${p.price} is not under ₹${MAX_PRICE}`)
 }
 
+/** The jar size to show customers, or '' while it is still a [SIZE] placeholder. */
+export const jarSize = (p: Pick<Product, 'size'>) => (/^\s*\[.*\]\s*$/.test(p.size) ? '' : p.size.trim())
+
 export const getProductBySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug)
 
 export const formatPrice = (price: number | null) =>

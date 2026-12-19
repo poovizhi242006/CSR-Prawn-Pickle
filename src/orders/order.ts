@@ -1,7 +1,7 @@
 // An order, independent of how it is sent. Phase 1 sends it on WhatsApp;
 // online payment can later take the same Order without changing the cart or checkout form.
 import { BRAND, WHATSAPP_NUMBER } from '../data/site'
-import { formatPrice } from '../data/products'
+import { formatPrice, jarSize } from '../data/products'
 import type { CartLine } from '../cart/useCart'
 
 export type CustomerDetails = {
@@ -38,7 +38,7 @@ export function buildOrder(lines: CartLine[], subtotal: number | null, customer:
     lines: lines.map((l) => ({
       slug: l.product.slug,
       name: l.product.name,
-      size: l.product.size,
+      size: jarSize(l.product),
       qty: l.qty,
       unitPrice: l.product.price,
       lineTotal: l.lineTotal,
@@ -50,7 +50,7 @@ export function buildOrder(lines: CartLine[], subtotal: number | null, customer:
 /** The WhatsApp message text. Plain text with WhatsApp *bold* markers. */
 export function formatOrderMessage(o: Order) {
   const c = o.customer
-  const items = o.lines.map((l, i) => `${i + 1}. ${l.name} (${l.size}) × ${l.qty} — ${formatPrice(l.lineTotal)}`)
+  const items = o.lines.map((l, i) => `${i + 1}. ${l.name}${l.size ? ` (${l.size})` : ''} × ${l.qty} — ${formatPrice(l.lineTotal)}`)
   return [
     `Hello ${BRAND.name}! I'd like to place an order.`,
     '',
@@ -66,7 +66,9 @@ export function formatOrderMessage(o: Order) {
     `Name: ${c.name}`,
     `Phone: ${c.phone}`,
     `Address: ${c.address}, ${c.city}${c.state ? `, ${c.state}` : ''} – ${c.pincode}`,
-    ...(c.notes ? [`Notes: ${c.notes}`] : []),
+    ...(c.notes ? [`Delivery instructions: ${c.notes}`] : []),
+    '',
+    'Please confirm availability, the final price and delivery. Thank you!',
   ].join('\n')
 }
 

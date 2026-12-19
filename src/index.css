@@ -255,3 +255,14 @@
 @media (prefers-reduced-motion: reduce) {
   .theme-seg .thumb { transition: none; }
 }
+
+/* Product card: small pop when a jar is added */
+@keyframes card-add-pop {
+  0% { scale: 1; }
+  40% { scale: 1.05; }
+  100% { scale: 1; }
+}
+.card-add.is-added { animation: card-add-pop 0.45s var(--ease-brand); }
+@media (prefers-reduced-motion: reduce) {
+  .card-add.is-added { animation: none; }
+}

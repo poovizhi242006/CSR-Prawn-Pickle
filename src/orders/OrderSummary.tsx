@@ -2,10 +2,10 @@ import type { ReactNode } from 'react'
 import type { CartLine } from '../cart/useCart'
 import { formatPrice } from '../data/products'
 
-type Props = { lines: CartLine[]; count: number; subtotal: number | null; compact?: boolean; children?: ReactNode }
+type Props = { lines: CartLine[]; count: number; subtotal: number | null; compact?: boolean; totalLabel?: string; children?: ReactNode }
 
 /** The crimson-edged summary card used on the cart and checkout pages. */
-export function OrderSummary({ lines, count, subtotal, compact, children }: Props) {
+export function OrderSummary({ lines, count, subtotal, compact, totalLabel = 'Estimated subtotal', children }: Props) {
   return (
     <div className="relative overflow-hidden rounded-[28px] border border-crimson/60 bg-charcoal p-7 shadow-[0_30px_80px_-30px_rgba(139,0,0,0.45)]">
       <div aria-hidden="true" className="theme-glow pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(181,18,27,0.22),transparent_65%)]" />
@@ -30,12 +30,12 @@ export function OrderSummary({ lines, count, subtotal, compact, children }: Prop
           <dd className="tabular-nums">{count}</dd>
         </div>
         <div className="flex items-baseline justify-between">
-          <dt className="text-soft">Estimated subtotal</dt>
+          <dt className="text-soft">{totalLabel}</dt>
           <dd className="font-serif text-3xl font-semibold tabular-nums">{subtotal === null ? '₹[SUBTOTAL]' : formatPrice(subtotal)}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-soft">Delivery</dt>
-          <dd className="text-soft">Confirmed on WhatsApp</dd>
+          <dt className="text-soft">Delivery charge</dt>
+          <dd className="text-right text-soft">Confirmed by CSR on WhatsApp</dd>
         </div>
       </dl>
       <p className="relative mt-4 rounded-2xl border border-line bg-ink/60 px-4 py-3 text-xs leading-relaxed text-soft">

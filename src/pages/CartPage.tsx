@@ -8,7 +8,8 @@ import { ButtonLink } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Seal } from '../components/ui/Seal'
-import { formatPrice } from '../data/products'
+import { formatPrice, jarSize } from '../data/products'
+import { CheckoutSteps } from '../orders/CheckoutSteps'
 import { OrderSummary } from '../orders/OrderSummary'
 
 export default function CartPage() {
@@ -45,6 +46,8 @@ export default function CartPage() {
               </div>
             </div>
           ) : (
+            <>
+            <CheckoutSteps current={0} />
             <div className="grid items-start gap-10 lg:grid-cols-[1fr_400px] lg:gap-14">
               {/* Lines */}
               <ul className="flex flex-col divide-y divide-line border-y border-line">
@@ -60,7 +63,8 @@ export default function CartPage() {
                             {product.name}
                           </Link>
                           <div className="mt-1 text-sm text-soft">
-                            {product.size} · {formatPrice(product.price)} each
+                            {jarSize(product) && `${jarSize(product)} · `}
+                            {formatPrice(product.price)} each
                           </div>
                         </div>
                         <div className="text-right font-semibold tabular-nums">{formatPrice(lineTotal)}</div>
@@ -93,7 +97,7 @@ export default function CartPage() {
                     </button>
                   ) : (
                     <ButtonLink to="/checkout" arrow className="w-full">
-                      Continue to order
+                      Proceed to checkout
                     </ButtonLink>
                   )}
                   <p className="text-center text-xs leading-relaxed text-soft">
@@ -105,6 +109,7 @@ export default function CartPage() {
                 </OrderSummary>
               </aside>
             </div>
+            </>
           )}
         </Container>
       </section>

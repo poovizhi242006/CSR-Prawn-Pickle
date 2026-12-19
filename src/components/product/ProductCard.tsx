@@ -1,6 +1,7 @@
-import { useRef, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { formatPrice, type Product } from '../../data/products'
+import { cartStore } from '../../cart/cartStore'
+import { formatPrice, jarSize, type Product } from '../../data/products'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { HeatScale } from '../ui/HeatScale'
 import { AvailabilityBadge } from './AvailabilityBadge'
@@ -14,7 +15,20 @@ type ProductCardProps = {
 
 /** The approved collection card: 3D tilt and photo zoom on hover, details slide up. */
 export function ProductCard({ product, index }: ProductCardProps) {
-  const inner = useRef<HTMLAnchorElement>(null)
+  const inner = useRef<HTMLDivElement>(null)
+  const [added, setAdded] = useState(false)
+  const soldOut = product.availability === 'out-of-stock'
+
+  useEffect(() => {
+    if (!added) return
+    const t = window.setTimeout(() => setAdded(false), 1800)
+    return () => window.clearTimeout(t)
+  }, [added])
+
+  const add = () => {
+    cartStore.add(product.slug, 1)
+    setAdded(true)
+  }
   const reduce = useReducedMotion()
   const href = `/collection/${product.slug}`
 
@@ -31,16 +45,16 @@ export function ProductCard({ product, index }: ProductCardProps) {
 
   return (
     <article className="group [perspective:900px]" onPointerMove={onMove} onPointerLeave={onLeave}>
-      <Link
+      <div
         ref={inner}
-        to={href}
-        aria-label={`${product.name}, ${formatPrice(product.price)}, view details`}
         className="relative block overflow-hidden rounded-[22px] border border-line bg-charcoal transition-[transform,border-color,box-shadow] duration-500 ease-brand group-hover:border-burgundy group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.5),0_0_0_1px_rgba(181,18,27,0.25)]"
       >
-        <span className="absolute top-[18px] left-5 z-10 font-serif text-[15px] text-soft">
+        {/* The whole card opens the product page; the buttons sit above this layer. */}
+        <Link to={href} aria-label={`${product.name}, ${formatPrice(product.price)}, view details`} className="absolute inset-0 z-[5] rounded-[22px]" />
+        <span className="pointer-events-none absolute top-[18px] left-5 z-10 font-serif text-[15px] text-soft">
           {String(index + 1).padStart(2, '0')}
         </span>
-        <AvailabilityBadge value={product.availability} className="absolute top-4 right-4 z-10" />
+        <AvailabilityBadge value={product.availability} className="pointer-events-none absolute top-4 right-4 z-10" />
 
         <ProductImage
           src={product.images[0]}
@@ -50,22 +64,39 @@ export function ProductCard({ product, index }: ProductCardProps) {
           imgClassName="transition-transform duration-[1100ms] ease-brand group-hover:scale-[1.07]"
         />
 
-        <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2.5 bg-gradient-to-t from-ink from-55% to-transparent px-6 pt-7 pb-6">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2.5 bg-gradient-to-t from-ink from-55% to-transparent px-6 pt-7 pb-6">
           <h3 className="font-serif text-[30px] leading-[1.05] font-semibold">{product.name}</h3>
           <div className="flex items-center justify-between">
-            <span className="text-[19px] font-bold">{formatPrice(product.price)}</span>
+            <span className="text-[19px] font-bold">
+              {formatPrice(product.price)}
+              {jarSize(product) && <span className="ml-2 text-[13px] font-medium text-soft">· {jarSize(product)}</span>}
+            </span>
             <HeatScale level={product.heat} />
           </div>
           <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-brand group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr]">
             <div className="flex flex-col gap-3 overflow-hidden">
               <p className="mt-1.5 text-[13px] leading-relaxed text-soft">{product.shortDescription}</p>
-              <span className="inline-flex w-full items-center justify-center rounded-full bg-crimson-hi px-4 py-3 text-sm font-semibold fx-card-btn">
-                View details <span aria-hidden="true" className="ml-2">→</span>
-              </span>
+              <div className="pointer-events-auto relative z-10 grid grid-cols-[1fr_auto] gap-2">
+                {soldOut ? (
+                  <span className="inline-flex items-center justify-center rounded-full border border-line px-4 py-3 text-sm font-semibold text-mute">Out of stock</span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={add}
+                    aria-label={`Add ${product.name} to cart`}
+                    className={`card-add inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-[#feeee1] transition-colors duration-300 ${added ? 'is-added bg-burgundy' : 'bg-crimson-hi hover:bg-[#c0141e]'}`}
+                  >
+                    <span aria-live="polite">{added ? '✓ Added to cart' : 'Add to cart'}</span>
+                  </button>
+                )}
+                <Link to={href} className="fx-line inline-flex items-center justify-center rounded-full border border-line-2 px-4 py-3 text-sm font-semibold" aria-hidden="true" tabIndex={-1}>
+                  Details <span className="ml-1.5">→</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
-      </Link>
+      </div>
     </article>
   )
 }

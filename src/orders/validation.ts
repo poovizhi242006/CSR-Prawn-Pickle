@@ -11,7 +11,7 @@ export function validateDetails(d: CustomerDetails): DetailErrors {
   if (!/^[\d\s+()-]+$/.test(d.phone.trim()) || p.length < 10 || p.length > 13) e.phone = 'Please enter a valid phone number.'
   if (d.address.trim().length < 8) e.address = 'Please enter your full delivery address.'
   if (d.city.trim().length < 2) e.city = 'Please enter your city or town.'
-  if (d.state.trim() && d.state.trim().length < 2) e.state = 'Please enter your state.'
+  if (d.state.trim().length < 2) e.state = 'Please enter your state.'
   if (!/^\d{6}$/.test(d.pincode.trim())) e.pincode = 'Please enter a 6-digit PIN code.'
   if (d.notes.length > 300) e.notes = 'Please keep notes under 300 characters.'
   return e
