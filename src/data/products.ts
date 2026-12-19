@@ -58,15 +58,16 @@ const placeholderStory = {
   whatMakesItSpecial: '[What makes this jar special, supplied by CSR.]',
 }
 
-type Seed = { slug: string; name: string; category: Category; price: number; heat: HeatLevel; flavours: FlavourId[] }
+type Seed = { slug: string; name: string; category: Category; price: number; heat: HeatLevel; flavours: FlavourId[]; description: string }
 
-const item = ({ slug, name, category, price, heat, flavours }: Seed, n: number): Product => ({
+const item = ({ slug, name, category, price, heat, flavours, description }: Seed, n: number): Product => ({
   id: `p${n}`,
   slug,
   name,
   category,
-  shortDescription: '[Short description from the business]',
-  description: '[Full product description, supplied by CSR. Two or three sentences about this pickle.]',
+  // The first sentence doubles as the short line on cards.
+  shortDescription: description.split(/(?<=[.!?])\s/)[0],
+  description,
   price,
   size: '[SIZE]',
   heat,
@@ -84,17 +85,17 @@ const item = ({ slug, name, category, price, heat, flavours }: Seed, n: number):
 // CSR to confirm the real product list, names, sizes, heat levels and flavours.
 export const PRODUCTS: Product[] = (
   [
-    { slug: 'prawn-pickle', name: 'Prawn Pickle', category: 'prawn', price: 449, heat: 4, flavours: ['spicy', 'garlic', 'coastal'] },
-    { slug: 'chilli-prawn-pickle', name: 'Extra Spicy Chilli Prawn Pickle', category: 'prawn', price: 479, heat: 5, flavours: ['spicy', 'garlic'] },
-    { slug: 'dry-prawn-pickle', name: 'Dry Prawn Pickle', category: 'prawn', price: 399, heat: 2, flavours: ['mild', 'coastal'] },
-    { slug: 'fish-pickle', name: 'Fish Pickle', category: 'seafood', price: 399, heat: 4, flavours: ['spicy', 'garlic'] },
-    { slug: 'dry-fish-pickle', name: 'Dry Fish Pickle', category: 'seafood', price: 379, heat: 4, flavours: ['coastal', 'spicy'] },
-    { slug: 'tuna-pickle', name: 'Tuna Pickle', category: 'seafood', price: 429, heat: 3, flavours: ['garlic', 'aromatic'] },
-    { slug: 'crab-pickle', name: 'Crab Pickle', category: 'seafood', price: 579, heat: 3, flavours: ['aromatic', 'coastal'] },
-    { slug: 'squid-pickle', name: 'Squid Pickle', category: 'seafood', price: 499, heat: 3, flavours: ['garlic', 'coastal'] },
-    { slug: 'chicken-pickle', name: 'Boneless Chicken Pickle', category: 'chicken', price: 449, heat: 4, flavours: ['spicy', 'garlic'] },
-    { slug: 'chicken-fry-pickle', name: 'Chicken Fry Pickle', category: 'chicken', price: 499, heat: 2, flavours: ['mild', 'aromatic'] },
-    { slug: 'gongura-prawn-pickle', name: 'Gongura Prawn Pickle', category: 'prawn', price: 499, heat: 4, flavours: ['aromatic', 'coastal'] },
+    { slug: 'prawn-pickle', name: 'Prawn Pickle', category: 'prawn', price: 449, heat: 4, flavours: ['spicy', 'garlic', 'coastal'], description: 'Plump, juicy prawns in a fiery red masala that clings to every bite. Our signature jar, made for anyone who believes every meal deserves a bold coastal kick.' },
+    { slug: 'chilli-prawn-pickle', name: 'Extra Spicy Chilli Prawn Pickle', category: 'prawn', price: 479, heat: 5, flavours: ['spicy', 'garlic'], description: 'For true spice lovers only: prawns drenched in a blazing chilli masala that turns up the heat with every spoonful. Bold, fearless and impossible to stop at one bite.' },
+    { slug: 'dry-prawn-pickle', name: 'Dry Prawn Pickle', category: 'prawn', price: 399, heat: 2, flavours: ['mild', 'coastal'], description: 'Small prawns, big flavour: gentle, savoury and full of the taste of the coast. A mild, easy-going jar that suits every plate and every palate.' },
+    { slug: 'fish-pickle', name: 'Fish Pickle', category: 'seafood', price: 399, heat: 4, flavours: ['spicy', 'garlic'], description: 'Tender pieces of fish wrapped in a rich, spicy masala with a warm garlic finish. A coastal classic that makes a simple plate of rice feel like a feast.' },
+    { slug: 'dry-fish-pickle', name: 'Dry Fish Pickle', category: 'seafood', price: 379, heat: 4, flavours: ['coastal', 'spicy'], description: 'Bold, intense and unmistakably coastal, with a deep spicy flavour that lingers. A little goes a long way, and you will keep coming back for more.' },
+    { slug: 'tuna-pickle', name: 'Tuna Pickle', category: 'seafood', price: 429, heat: 3, flavours: ['garlic', 'aromatic'], description: 'Hearty tuna in a smooth, aromatic masala with a gentle garlic warmth. Satisfying, flavourful and perfect with your everyday meals.' },
+    { slug: 'crab-pickle', name: 'Crab Pickle', category: 'seafood', price: 579, heat: 3, flavours: ['aromatic', 'coastal'], description: 'A rare treat from the sea: crab in a rich, aromatic masala full of coastal character. Indulgent, flavourful and made for special meals.' },
+    { slug: 'squid-pickle', name: 'Squid Pickle', category: 'seafood', price: 499, heat: 3, flavours: ['garlic', 'coastal'], description: 'Tender squid rings in a lively masala with a garlicky coastal twist. Something a little different for the adventurous food lover.' },
+    { slug: 'chicken-pickle', name: 'Boneless Chicken Pickle', category: 'chicken', price: 449, heat: 4, flavours: ['spicy', 'garlic'], description: 'Juicy, boneless chicken in a fiery masala with a bold garlic punch. Hearty, spicy and ready to bring excitement to every meal.' },
+    { slug: 'chicken-fry-pickle', name: 'Chicken Fry Pickle', category: 'chicken', price: 499, heat: 2, flavours: ['mild', 'aromatic'], description: 'Golden pieces of chicken in a mellow, aromatic masala. Comforting, flavourful and gentle enough for the whole family to enjoy.' },
+    { slug: 'gongura-prawn-pickle', name: 'Gongura Prawn Pickle', category: 'prawn', price: 499, heat: 4, flavours: ['aromatic', 'coastal'], description: 'The tangy taste of gongura meets juicy prawns in a bold, aromatic masala. A beloved flavour pairing that is tangy, spicy and wonderfully different.' },
   ] satisfies Seed[]
 ).map(item)
 
