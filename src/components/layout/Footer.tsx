@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { BRAND, CONTACT, FOOTER_GROUPS, SOCIALS } from '../../data/site'
-import { ThemeSwitch } from '../../theme/ThemeSwitch'
 import { Container } from '../ui/Container'
 import { Seal } from '../ui/Seal'
 
@@ -64,9 +63,8 @@ export function Footer() {
           CSR Prawn Pickle
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-[13px] text-mute">
+        <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[13px] text-mute">
           <span>© {YEAR} {BRAND.name}</span>
-          <ThemeSwitch size="sm" />
           <span>Prices are estimates until confirmed on WhatsApp.</span>
         </div>
       </Container>
