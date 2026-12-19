@@ -214,3 +214,44 @@
 @media (prefers-reduced-motion: reduce) {
   .acct-menu { animation: none; }
 }
+
+/* Light / dark switch with a sliding indicator */
+.theme-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--color-line-2);
+  border-radius: 999px;
+}
+.theme-seg .thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: #b5121b;
+  transition: translate 0.45s var(--ease-brand);
+}
+.theme-seg[data-value='dark'] .thumb { translate: 100% 0; }
+.theme-seg button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.theme-seg button[aria-checked='true'] { color: #feeee1; }
+.theme-seg button:focus-visible { outline: 2px solid #b5121b; outline-offset: 3px; }
+
+.theme-seg.is-sm button { padding: 7px 12px; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-seg .thumb { transition: none; }
+}
