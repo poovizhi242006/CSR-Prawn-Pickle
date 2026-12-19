@@ -129,7 +129,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
             </span>
           </h1>
           <p className="h-fade h-f2 max-w-[520px] text-[17px] leading-relaxed text-soft">
-            [BRAND INTRO — one or two sentences about {BRAND.name}, supplied by the business]
+            {BRAND.intro}
           </p>
           <div className="h-fade h-f3 mt-9 flex flex-wrap gap-3.5">
             <ButtonLink to="/collection" arrow>

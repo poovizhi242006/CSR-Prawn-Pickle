@@ -4,6 +4,8 @@ export const BRAND = {
   name: 'CSR Prawn Pickle',
   shortName: 'CSR',
   tagline: 'From coastal flavours to your dining table.',
+  /** Homepage intro under the headline. A suggested line: CSR to approve or replace. */
+  intro: 'Fiery, golden and impossible to forget: every spoonful brings the taste of the coast to your plate.',
 } as const
 
 export type NavLink = { label: string; to: string }
