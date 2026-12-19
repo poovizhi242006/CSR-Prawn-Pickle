@@ -206,7 +206,6 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
             </svg>
             <div className="core">CSR</div>
           </div>
-          <span className="h-tag">Illustrative AI image · not the actual CSR product</span>
         </div>
       </Container>
 
