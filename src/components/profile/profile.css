@@ -252,10 +252,10 @@
 .pf-pref {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px;
+  gap: 16px;
+  padding: 30px;
   border: 1px solid var(--color-line);
-  border-radius: 22px;
+  border-radius: 24px;
   background: var(--color-ink);
 }
 .pf-pref .pf-icon { transition: rotate 0.5s var(--ease-brand), border-color 0.3s; }
@@ -263,20 +263,18 @@
   .pf-pref:hover .pf-icon { rotate: -12deg; border-color: rgba(181, 18, 27, 0.5); }
 }
 
-.pf-select {
-  width: 100%;
-  appearance: none;
-  padding: 11px 40px 11px 16px;
-  border: 1px solid var(--color-line-2);
-  border-radius: 999px;
-  background: var(--color-charcoal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b5121b' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;
-  color: var(--color-white);
-  font-size: 14px;
-  font-weight: 600;
-  transition: border-color 0.3s, box-shadow 0.3s;
+/* Notifications: expand / collapse panel */
+.pf-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.4s var(--ease-brand), visibility 0.4s;
 }
-.pf-select:focus { outline: none; border-color: #b5121b; box-shadow: 0 0 0 4px rgba(181, 18, 27, 0.16); }
+.pf-expand[data-open='true'] { grid-template-rows: 1fr; visibility: visible; }
+.pf-expand > div { overflow: hidden; }
+.pf-manage .chev { color: #b5121b; transition: rotate 0.35s var(--ease-brand); }
+.pf-manage[aria-expanded='true'] .chev { rotate: 180deg; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pf-pref .pf-icon { transition: none; }
+  .pf-pref .pf-icon, .pf-expand, .pf-manage .chev { transition: none; }
 }

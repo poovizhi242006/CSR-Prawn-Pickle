@@ -22,55 +22,56 @@ const Bell = icon(
     <path d="M10 20a2 2 0 0 0 4 0" />
   </>,
 )
-const Globe = icon(
-  <>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
-  </>,
+const Chevron = (
+  <svg className="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m6 9 6 6 6-6" />
+  </svg>
 )
-function Column({ ico, title, text, children }: { ico: ReactNode; title: string; text: string; children: ReactNode }) {
+
+function Card({ ico, title, text, children }: { ico: ReactNode; title: string; text: string; children: ReactNode }) {
   return (
     <div className="pf-pref">
-      <span className="pf-icon">{ico}</span>
-      <div>
-        <h3 className="font-serif text-[22px] leading-tight font-semibold">{title}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-soft">{text}</p>
+      <div className="flex items-center gap-4">
+        <span className="pf-icon">{ico}</span>
+        <h3 className="font-serif text-[26px] leading-tight font-semibold">{title}</h3>
       </div>
-      <div className="mt-auto">{children}</div>
+      <p className="text-[15px] leading-relaxed text-soft md:min-h-[49px]">{text}</p>
+      <div className="mt-1">{children}</div>
     </div>
   )
 }
 
-/** Appearance, notifications and language. Only what the site really supports. */
+/** Appearance and notifications. Only what the site really supports. */
 export function Preferences() {
   const [notesOpen, setNotesOpen] = useState(false)
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      <Column ico={Palette} title="Appearance" text="Choose how CSR Prawn Pickle looks on your device.">
+    <div className="grid gap-5 md:grid-cols-2">
+      <Card ico={Palette} title="Appearance" text="Choose how CSR Prawn Pickle looks on your device.">
         <ThemeSwitch />
-        <p className="mt-2.5 text-xs text-mute">Saved on this device for every page.</p>
-      </Column>
+        <p className="mt-3 text-xs text-mute">Saved on this device and used on every page.</p>
+      </Card>
 
-      <Column ico={Bell} title="Notifications" text="Manage your notifications and stay updated.">
-        <button type="button" onClick={() => setNotesOpen((o) => !o)} aria-expanded={notesOpen} aria-controls="pf-notes" className={`${smallBtn} w-full`}>
-          {notesOpen ? 'Close' : 'Manage'}
+      <Card ico={Bell} title="Notifications" text="Manage your notifications and stay updated.">
+        <button
+          type="button"
+          onClick={() => setNotesOpen((o) => !o)}
+          aria-expanded={notesOpen}
+          aria-controls="pf-notes"
+          className={`${smallBtn} pf-manage inline-flex w-full items-center justify-center gap-2 py-3`}
+        >
+          Manage notifications
+          {Chevron}
         </button>
-        <div id="pf-notes" hidden={!notesOpen} className="mt-3 rounded-2xl border border-line p-4 text-xs leading-relaxed text-soft">
-          The website doesn’t send email or push notifications, so there is nothing to switch off. CSR confirms each order and shares delivery updates with you
-          on WhatsApp.
+        <div id="pf-notes" className="pf-expand" data-open={notesOpen} aria-hidden={!notesOpen}>
+          <div>
+            <p className="mt-3 rounded-2xl border border-line p-4 text-[13px] leading-relaxed text-soft">
+              The website doesn’t send email or push notifications, so there is nothing to switch on or off. CSR confirms each order and shares delivery
+              updates with you on WhatsApp.
+            </p>
+          </div>
         </div>
-      </Column>
-
-      <Column ico={Globe} title="Language" text="Select your preferred language.">
-        <label htmlFor="pf-lang" className="sr-only">
-          Language
-        </label>
-        <select id="pf-lang" className="pf-select" defaultValue="en">
-          <option value="en">English</option>
-        </select>
-        <p className="mt-2.5 text-xs text-mute">English is the only language available right now.</p>
-      </Column>
+      </Card>
     </div>
   )
 }
