@@ -30,3 +30,4 @@ dist-ssr
 
 # Firebase Hosting cache
 .firebase/
+!.env.emulator

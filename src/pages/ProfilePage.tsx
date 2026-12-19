@@ -18,6 +18,8 @@ import { Seal } from '../components/ui/Seal'
 import { formatPrice } from '../data/products'
 import type { CustomerDetails } from '../orders/order'
 import { EMPTY_DETAILS, forgetDetails, loadDetails, loadOrders, saveDetails } from '../orders/savedDetails'
+import { useMyOrders } from '../orders/directOrders'
+import { StatusPill } from '../components/profile/DirectOrdersList'
 import { cleanDetails, validateDetails, type DetailErrors } from '../orders/validation'
 
 const PROVIDER_LABEL: Record<string, string> = { password: 'Email and password', 'google.com': 'Google' }
@@ -101,8 +103,18 @@ export default function ProfilePage() {
   const [addrErrors, setAddrErrors] = useState<DetailErrors>({})
 
   // Orders sent from this device
-  const [orders] = useState(() => (uid ? loadOrders(uid) : []))
-  const latest = orders[0]
+  const [sentOrders] = useState(() => (uid ? loadOrders(uid) : []))
+  const { orders: placed } = useMyOrders(uid || undefined)
+  const sentLatest = sentOrders[0]
+  // Newest of: orders placed on the website, or WhatsApp messages sent from this device.
+  const placedLatest = placed[0]
+  const latest =
+    placedLatest && (!sentLatest || (placedLatest.createdAt ?? '') >= sentLatest.createdAt)
+      ? { ref: placedLatest.ref, createdAt: placedLatest.createdAt ?? '', lines: placedLatest.lines, subtotal: placedLatest.total, status: placedLatest.status as string | null }
+      : sentLatest
+        ? { ...sentLatest, status: null as string | null }
+        : undefined
+  const orders = { length: placed.length + sentOrders.length }
 
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -411,7 +423,7 @@ export default function ProfilePage() {
                       {latest.subtotal !== null && ` · ${formatPrice(latest.subtotal)}`}
                     </p>
                   </div>
-                  <span className="pf-status whitespace-nowrap text-blush">Sent on WhatsApp</span>
+                  {latest.status ? <StatusPill status={latest.status} /> : <span className="pf-status whitespace-nowrap text-blush">Sent on WhatsApp</span>}
                 </div>
               ) : (
                 <div className="pf-empty mt-6 flex flex-col items-center gap-3 px-6 py-9 text-center">

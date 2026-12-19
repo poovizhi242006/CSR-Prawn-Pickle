@@ -304,3 +304,53 @@
   background: linear-gradient(160deg, #ecc3b0, #f6d9ca);
   color: #8b0000;
 }
+
+/* ==========================================================================
+   Direct orders: status colours, status timeline, notifications
+   ========================================================================== */
+.pf-status[data-status] { color: var(--color-blush); }
+.pf-status[data-status='delivered'] { color: #2e7d4f; }
+.pf-status[data-status='cancelled'] { color: var(--color-mute); }
+.pf-order[data-focus='true'] { border-color: var(--color-crimson-hi); box-shadow: 0 0 0 3px rgba(181, 18, 27, 0.12); }
+
+.pf-timeline { display: flex; flex-direction: column; gap: 0; }
+.pf-timeline li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--color-mute);
+}
+.pf-timeline li + li::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: -9px;
+  height: 18px;
+  width: 1px;
+  background: var(--color-line-2);
+}
+.pf-timeline .dot {
+  position: relative;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-line-2);
+  background: var(--color-charcoal);
+}
+.pf-timeline li[data-done='true'] { color: var(--color-white); }
+.pf-timeline li[data-done='true'] .dot { border-color: var(--color-crimson-hi); background: var(--color-crimson-hi); }
+.pf-timeline li[data-done='true'] + li[data-done='true']::before { background: var(--color-crimson-hi); }
+.pf-timeline li[aria-current='step'] .label { font-weight: 700; }
+
+.nt-item {
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  transition: border-color 0.3s var(--ease-brand), background-color 0.3s var(--ease-brand);
+}
+.nt-item:hover { border-color: rgba(181, 18, 27, 0.45); }
+.nt-item[data-read='false'] { border-color: rgba(181, 18, 27, 0.4); background: color-mix(in srgb, var(--color-crimson-hi) 5%, var(--color-charcoal)); }
+.nt-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-crimson-hi); }

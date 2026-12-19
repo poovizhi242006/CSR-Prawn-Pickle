@@ -48,6 +48,12 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
  */
 export const WHATSAPP_NUMBER = ''
 
+/**
+ * Delivery charge in rupees added to direct orders, e.g. 60. null until CSR decides it:
+ * orders then show "Delivery: confirmed by CSR" and the total is an estimate.
+ */
+export const DELIVERY_CHARGE: number | null = null
+
 export const CONTACT = {
   whatsapp: '[WHATSAPP NUMBER]',
   phone: '[PHONE NUMBER]',

@@ -13,6 +13,9 @@ import IngredientsPage from './pages/IngredientsPage'
 import NotFoundPage from './pages/NotFoundPage'
 import OrderSentPage from './pages/OrderSentPage'
 import OrdersPage from './pages/OrdersPage'
+import NotificationsPage from './pages/NotificationsPage'
+import OrderPlacedPage from './pages/OrderPlacedPage'
+import OwnerOrdersPage from './pages/OwnerOrdersPage'
 import OurStoryPage from './pages/OurStoryPage'
 import PairingsPage from './pages/PairingsPage'
 import ProductDetailsPage from './pages/ProductDetailsPage'
@@ -45,6 +48,9 @@ const router = createBrowserRouter([
           { path: '/order-sent', element: <OrderSentPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/orders', element: <OrdersPage /> },
+          { path: '/order-placed/:ref', element: <OrderPlacedPage /> },
+          { path: '/notifications', element: <NotificationsPage /> },
+          { path: '/owner/orders', element: <OwnerOrdersPage /> },
         ],
       },
       { path: '/contact', element: <ContactPage /> },

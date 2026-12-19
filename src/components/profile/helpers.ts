@@ -13,7 +13,7 @@ export const formatDate = (value: string | null, withTime = false) =>
       })
     : '—'
 
-export const jarCount = (o: SavedOrder) => o.lines.reduce((n, l) => n + l.qty, 0)
+export const jarCount = (o: Pick<SavedOrder, 'lines'>) => o.lines.reduce((n, l) => n + l.qty, 0)
 
 /** A short confirmation that fades away by itself. */
 export function useToast() {

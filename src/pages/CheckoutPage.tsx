@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { useCart } from '../cart/useCart'
@@ -8,7 +8,11 @@ import { Field, WhatsAppIcon } from '../components/ui/FormField'
 import { inputClass as input } from '../components/ui/inputClass'
 import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
+import '../components/profile/profile.css'
+import { Seal } from '../components/ui/Seal'
 import { formatPrice, jarSize } from '../data/products'
+import { DELIVERY_CHARGE } from '../data/site'
+import { placeDirectOrder } from '../orders/directOrders'
 import { CheckoutSteps } from '../orders/CheckoutSteps'
 import { buildOrder, formatOrderMessage, hasWhatsAppNumber, whatsappUrl, type CustomerDetails } from '../orders/order'
 import { OrderSummary } from '../orders/OrderSummary'
@@ -17,6 +21,8 @@ import { cleanDetails, validateDetails, type DetailErrors } from '../orders/vali
 
 const sendBtn =
   'fx fx-solid group relative inline-flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-crimson-hi px-8 font-semibold text-[#feeee1] before:absolute before:inset-y-0 before:-left-[60%] before:w-[45%] before:-skew-x-[18deg] before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-[left] before:duration-700 before:ease-brand hover:bg-[#c0141e] hover:before:left-[120%]'
+const outlineBtn =
+  'fx fx-line inline-flex h-14 w-full items-center justify-center gap-3 rounded-full border border-line-2 px-8 font-semibold transition-colors hover:border-crimson-hi'
 const editLink = 'border-b border-crimson-hi pb-0.5 text-sm font-semibold transition-colors hover:text-blush'
 
 export default function CheckoutPage() {
@@ -31,6 +37,9 @@ export default function CheckoutPage() {
   const [errors, setErrors] = useState<DetailErrors>({})
   const [tried, setTried] = useState(false)
   const prefilled = !!(uid && loadDetails(uid))
+  const confirmDialog = useRef<HTMLDialogElement>(null)
+  const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
 
   const set = (k: keyof CustomerDetails) => (e: { target: { value: string } }) => {
     const next = { ...d, [k]: e.target.value }
@@ -89,13 +98,41 @@ export default function CheckoutPage() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }
 
-  const placeOrder = () => {
+  const keepDetails = (details: CustomerDetails) => {
+    if (!uid) return
+    if (remember) saveDetails(uid, details)
+    else forgetDetails(uid)
+  }
+
+  /** Direct order, step 1: show the summary to confirm. */
+  const openConfirm = () => {
+    if (!check()) return
+    setSaveError('')
+    confirmDialog.current?.showModal()
+  }
+
+  /** Direct order, step 2: save it. Only a saved order moves on to the confirmation screen. */
+  const confirmOrder = async () => {
+    if (!user || saving || !check()) return
+    const details = cleanDetails(d)
+    setSaving(true)
+    setSaveError('')
+    try {
+      const ref = await placeDirectOrder(user, buildOrder(cart.lines, cart.subtotal, details))
+      keepDetails(details)
+      confirmDialog.current?.close()
+      navigate(`/order-placed/${ref}`, { replace: true })
+      cart.clear()
+    } catch {
+      setSaveError('Your order could not be saved, so it has not been placed. Please check your connection and try again.')
+      setSaving(false)
+    }
+  }
+
+  const sendOnWhatsApp = () => {
     if (!check()) return
     const details = cleanDetails(d)
-    if (uid) {
-      if (remember) saveDetails(uid, details)
-      else forgetDetails(uid)
-    }
+    keepDetails(details)
     const order = buildOrder(cart.lines, cart.subtotal, details)
     const message = formatOrderMessage(order)
     const url = whatsappUrl(message)
@@ -132,7 +169,7 @@ export default function CheckoutPage() {
         intro={
           step === 'details'
             ? 'Tell us where your jars are going. You’ll review everything next.'
-            : 'Check your jars and details, then place your order on WhatsApp.'
+            : 'Check your jars and details, then place your order.'
         }
       />
 
@@ -266,12 +303,26 @@ export default function CheckoutPage() {
 
               <aside className="lg:sticky lg:top-28">
                 <OrderSummary lines={cart.lines} count={cart.count} subtotal={cart.subtotal} totalLabel="Estimated total">
-                  <button type="button" onClick={placeOrder} className={sendBtn}>
+                  <button type="button" onClick={openConfirm} className={sendBtn}>
+                    <span className="relative">Place Order</span>
+                    <span aria-hidden="true" className="relative">
+                      →
+                    </span>
+                  </button>
+                  <p className="text-center text-xs leading-relaxed text-soft">Saved to your account. You’ll see its status in My Orders.</p>
+
+                  <div className="flex items-center gap-3 text-[11px] tracking-[2px] text-mute uppercase" aria-hidden="true">
+                    <span className="h-px flex-1 bg-line" />
+                    or
+                    <span className="h-px flex-1 bg-line" />
+                  </div>
+
+                  <button type="button" onClick={sendOnWhatsApp} className={outlineBtn}>
                     <WhatsAppIcon />
-                    <span className="relative">Place Order on WhatsApp</span>
+                    <span>Order via WhatsApp</span>
                   </button>
                   <p className="text-center text-xs leading-relaxed text-soft">
-                    WhatsApp opens with your order typed in. Your order is confirmed only after CSR replies.
+                    Opens WhatsApp with your order typed in. A WhatsApp order is confirmed only after CSR replies.
                   </p>
                   {numberNote}
                 </OrderSummary>
@@ -280,6 +331,77 @@ export default function CheckoutPage() {
           )}
         </Container>
       </section>
+      <dialog
+        ref={confirmDialog}
+        className="pf-dialog"
+        aria-labelledby="co-confirm-title"
+        onCancel={(e) => saving && e.preventDefault()}
+        onClick={(e) => !saving && e.target === confirmDialog.current && confirmDialog.current?.close()}
+      >
+        <div className="flex flex-col gap-5 p-7 sm:p-8">
+          <div className="flex items-center gap-4">
+            <Seal size={50} variant="solid" />
+            <div>
+              <p className="text-[10px] font-bold tracking-[2.5px] text-blush uppercase">Final step</p>
+              <h2 id="co-confirm-title" className="font-serif text-3xl leading-tight font-semibold">
+                Confirm your order
+              </h2>
+            </div>
+          </div>
+
+          <ul className="flex flex-col gap-2 border-y border-line py-4 text-sm">
+            {cart.lines.map(({ product, qty, lineTotal }) => (
+              <li key={product.slug} className="flex justify-between gap-4">
+                <span>
+                  {product.name}
+                  {jarSize(product) && <span className="text-soft"> ({jarSize(product)})</span>} <span className="text-soft">× {qty}</span>
+                </span>
+                <span className="tabular-nums">{formatPrice(lineTotal)}</span>
+              </li>
+            ))}
+          </ul>
+
+          <dl className="flex flex-col gap-2 text-sm">
+            <div className="flex justify-between gap-4">
+              <dt className="text-soft">Subtotal</dt>
+              <dd className="tabular-nums">{formatPrice(cart.subtotal)}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-soft">Delivery</dt>
+              <dd>{DELIVERY_CHARGE === null ? 'Confirmed by CSR' : formatPrice(DELIVERY_CHARGE)}</dd>
+            </div>
+            <div className="flex justify-between gap-4 border-t border-line pt-3 text-base font-semibold">
+              <dt>Estimated total</dt>
+              <dd className="tabular-nums">{cart.subtotal === null ? 'To be confirmed' : formatPrice(cart.subtotal + (DELIVERY_CHARGE ?? 0))}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-soft">Deliver to</dt>
+              <dd className="text-right">
+                {d.name}, {d.city}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-soft">Payment</dt>
+              <dd className="text-right">Confirmed by CSR</dd>
+            </div>
+          </dl>
+
+          {saveError && (
+            <p role="alert" className="rounded-2xl border border-crimson-hi/50 px-4 py-3 text-sm text-blush">
+              {saveError}
+            </p>
+          )}
+
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <button type="button" disabled={saving} onClick={() => confirmDialog.current?.close()} className={`${outlineBtn} h-12 sm:flex-1 disabled:opacity-50`}>
+              Go back
+            </button>
+            <button type="button" disabled={saving} onClick={confirmOrder} className={`${sendBtn} h-12 sm:flex-[1.4] disabled:cursor-wait disabled:opacity-80`}>
+              <span className="relative">{saving ? 'Placing your order…' : 'Confirm order'}</span>
+            </button>
+          </div>
+        </div>
+      </dialog>
     </>
   )
 }

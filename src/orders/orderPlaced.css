@@ -1,0 +1,209 @@
+/* Full-screen order confirmation. Always crimson and burgundy, in both themes. */
+.op-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 48px 20px;
+  color: #feeee1;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 30%, rgba(181, 18, 27, 0.55), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 110%, #1a0508 0%, transparent 60%),
+    linear-gradient(160deg, #8b0000 0%, #5c001e 55%, #2a0710 100%);
+  animation: op-wipe 0.9s var(--ease-brand) both;
+}
+
+/* Soft light behind the emblem. */
+.op-glow {
+  position: fixed;
+  left: 50%;
+  top: 30%;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 170, 150, 0.16), transparent 62%);
+  pointer-events: none;
+  animation: op-fade 1.6s 0.4s ease both;
+}
+
+.op-body {
+  position: relative;
+  display: flex;
+  max-width: 620px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Emblem: stamped down, ring rippling out, check drawn last. */
+.op-emblem {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  margin-bottom: 34px;
+}
+.op-seal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 18px 40px rgba(20, 0, 4, 0.55));
+  animation: op-stamp 0.85s 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.op-seal-disc { fill: #feeee1; }
+.op-seal-line { fill: none; stroke: #8b0000; stroke-width: 1.4; }
+.op-seal-dash { stroke-dasharray: 3 5; opacity: 0.7; }
+.op-seal-ring-text {
+  fill: #8b0000;
+  font: 700 11.5px var(--font-sans, 'Manrope', sans-serif);
+  letter-spacing: 2.6px;
+}
+.op-seal-csr {
+  fill: #8b0000;
+  font: 700 46px var(--font-serif, 'Cormorant Garamond', serif);
+  letter-spacing: 1px;
+}
+.op-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 196, 180, 0.7);
+  box-shadow: 0 0 24px rgba(255, 120, 110, 0.35);
+  opacity: 0;
+  animation: op-ripple 2.8s 1.05s var(--ease-brand) infinite;
+}
+.op-ring-2 { animation-delay: 2.45s; }
+.op-check {
+  position: absolute;
+  right: 4px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #b5121b;
+  box-shadow: 0 0 0 4px #5c001e, 0 8px 22px rgba(20, 0, 4, 0.5);
+  animation: op-pop 0.5s 1.05s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.op-check svg { width: 24px; height: 24px; }
+.op-check path {
+  fill: none;
+  stroke: #feeee1;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: op-draw 0.45s 1.3s ease-out forwards;
+}
+
+.op-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(40px, 7vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  outline: none;
+}
+.op-title em { font-weight: 500; color: #ffc9bd; }
+.op-sub {
+  margin-top: 12px;
+  font-size: 18px;
+  color: rgba(254, 238, 225, 0.82);
+}
+
+.op-facts {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 34px;
+  border-block: 1px solid rgba(254, 238, 225, 0.2);
+}
+.op-facts > div { padding: 18px 10px; }
+.op-facts > div + div { border-left: 1px solid rgba(254, 238, 225, 0.2); }
+.op-facts dt {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(254, 238, 225, 0.6);
+}
+.op-facts dd {
+  margin-top: 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.op-note {
+  margin-top: 16px;
+  max-width: 440px;
+  font-size: 13px;
+  color: rgba(254, 238, 225, 0.66);
+}
+
+.op-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.op-btn {
+  display: inline-flex;
+  min-width: 200px;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 15px 28px;
+  font-weight: 600;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.op-btn-solid { background: #feeee1; color: #8b0000; }
+.op-btn-solid:hover { background: #fff; }
+.op-btn-line { border: 1px solid rgba(254, 238, 225, 0.55); color: #feeee1; }
+.op-btn-line:hover { border-color: #feeee1; background: rgba(254, 238, 225, 0.08); }
+.op-btn:focus-visible { outline: 2px solid #feeee1; outline-offset: 3px; }
+
+.op-in { animation: op-rise 0.7s var(--ease-brand) both; }
+
+/* Waiting for the order to load. */
+.op-wait-seal {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid rgba(254, 238, 225, 0.5);
+  font: 700 30px var(--font-serif, 'Cormorant Garamond', serif);
+  animation: op-breathe 1.6s ease-in-out infinite;
+}
+
+@media (max-width: 560px) {
+  .op-emblem { width: 140px; height: 140px; margin-bottom: 28px; }
+  .op-facts { grid-template-columns: 1fr; }
+  .op-facts > div { padding: 12px 6px; }
+  .op-facts > div + div { border-left: 0; border-top: 1px solid rgba(254, 238, 225, 0.2); }
+  .op-btn { width: 100%; }
+}
+
+@keyframes op-wipe { from { clip-path: circle(0% at 50% 38%); } to { clip-path: circle(150% at 50% 38%); } }
+@keyframes op-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes op-stamp {
+  0% { opacity: 0; transform: scale(1.9) rotate(-16deg); }
+  60% { opacity: 1; transform: scale(0.93) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes op-ripple {
+  0% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+@keyframes op-pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes op-draw { to { stroke-dashoffset: 0; } }
+@keyframes op-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes op-breathe { 50% { opacity: 0.45; transform: scale(0.94); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .op-screen, .op-glow, .op-seal, .op-check, .op-in, .op-wait-seal { animation: none; }
+  .op-ring { display: none; }
+  .op-check path { animation: none; stroke-dashoffset: 0; }
+}

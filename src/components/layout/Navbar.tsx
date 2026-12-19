@@ -6,6 +6,7 @@ import { BRAND, NAV_LINKS } from '../../data/site'
 import { Container } from '../ui/Container'
 import { Seal } from '../ui/Seal'
 import { AccountMenu } from './AccountMenu'
+import { NotificationBell } from './NotificationBell'
 
 const CartIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -82,6 +83,7 @@ export function Navbar() {
               </span>
             )}
           </Link>
+          {user && <NotificationBell uid={user.uid} onNavigate={close} />}
           {user ? (
             <AccountMenu user={user} onNavigate={close} />
           ) : (

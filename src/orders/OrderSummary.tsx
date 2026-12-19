@@ -1,3 +1,4 @@
+import { DELIVERY_CHARGE } from '../data/site'
 import type { ReactNode } from 'react'
 import type { CartLine } from '../cart/useCart'
 import { formatPrice } from '../data/products'
@@ -35,11 +36,11 @@ export function OrderSummary({ lines, count, subtotal, compact, totalLabel = 'Es
         </div>
         <div className="flex justify-between">
           <dt className="text-soft">Delivery charge</dt>
-          <dd className="text-right text-soft">Confirmed by CSR on WhatsApp</dd>
+          <dd className="text-right text-soft">{DELIVERY_CHARGE === null ? 'Confirmed by CSR' : formatPrice(DELIVERY_CHARGE)}</dd>
         </div>
       </dl>
       <p className="relative mt-4 rounded-2xl border border-line bg-ink/60 px-4 py-3 text-xs leading-relaxed text-soft">
-        This is an estimate. CSR confirms the final price, availability and delivery with you on WhatsApp. No payment is taken on this website.
+        This is an estimate. CSR confirms the final price, availability and delivery with you. No payment is taken on this website.
       </p>
       {children && <div className="relative mt-6 flex flex-col gap-4">{children}</div>}
     </div>

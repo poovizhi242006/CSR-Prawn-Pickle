@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// CSR Prawn Pickle: orders and in-app notifications.
+// - A customer creates their own order (status "placed") and reads only their own orders.
+// - Only owners change an order's status. An owner is an account whose uid has a document
+//   in /admins (added by hand in the Firebase console; the website cannot add one).
+// - Nothing is ever deleted from the website.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function validStatus(s) {
+      return s in ['placed', 'accepted', 'preparing', 'out-for-delivery', 'delivered', 'cancelled'];
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /orders/{orderId} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+             'ref', 'uid', 'email', 'channel', 'status', 'customer', 'lines',
+             'subtotal', 'deliveryCharge', 'total', 'payment', 'createdAt', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.ref == orderId
+        && request.resource.data.channel == 'direct'
+        && request.resource.data.status == 'placed'
+        && request.resource.data.payment == 'to-be-confirmed'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.lines is list
+        && request.resource.data.lines.size() > 0
+        && request.resource.data.lines.size() <= 50
+        && request.resource.data.customer.name is string
+        && request.resource.data.customer.phone is string
+        && request.resource.data.customer.address is string;
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && validStatus(request.resource.data.status)
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    match /users/{uid}/notifications/{nid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+
+      allow create: if signedIn()
+        && request.resource.data.read == false
+        && request.resource.data.createdAt == request.time
+        && (
+          // The customer's own "order placed" notice, written together with the order.
+          (request.auth.uid == uid
+            && nid == 'placed-' + request.resource.data.orderId
+            && request.resource.data.kind == 'placed'
+            && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.uid == uid)
+          ||
+          // A status update sent by an owner to the customer who placed the order.
+          (isAdmin()
+            && request.resource.data.kind == 'status'
+            && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.uid == uid)
+        );
+
+      // Customers can only mark their notices as read.
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+
+      allow delete: if false;
+    }
+  }
+}
