@@ -59,9 +59,9 @@
   transition: transform 0.25s var(--ease-brand), box-shadow 0.35s;
 }
 .auth-seal-disc span {
-  width: 70px; height: 70px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--color-white) 45%, transparent);
+  width: 70px; height: 70px; border-radius: 50%; border: 1px dashed rgba(254, 238, 225, 0.45);
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-serif); font-weight: 700; font-size: 24px; letter-spacing: 1px; color: var(--color-white);
+  font-family: var(--font-serif); font-weight: 700; font-size: 24px; letter-spacing: 1px; color: #FEEEE1;
 }
 .auth-seal-ring { position: absolute; inset: -14px; pointer-events: none; overflow: visible }
 .auth-seal-ring circle {
