@@ -70,6 +70,8 @@
 
 /* Hero visual: the arch */
 .h-visual { position: relative; justify-self: end; width: min(100%, 520px); perspective: 1200px; will-change: transform }
+/* Sits a little higher than the text column, so the arch clears the wave line at the bottom. */
+@media (min-width: 901px) { .h-visual { top: -60px } }
 @media (max-width: 900px) { .h-visual { justify-self: center; width: min(88%, 420px) } }
 .h-arch {
   position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #000; transform-style: preserve-3d;
