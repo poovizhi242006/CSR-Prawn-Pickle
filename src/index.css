@@ -197,6 +197,6 @@
   border-top: 2px solid #8B0000;
 }
 :root[data-theme='light'] .site-footer h2 { color: #8B0000; }
-:root[data-theme='light'] .site-footer .footer-mark { -webkit-text-stroke: 1px rgba(139, 0, 0, 0.28); }
+:root[data-theme='light'] .site-footer .footer-mark { color: #1A1212; -webkit-text-stroke: 0; }
 :root[data-theme='light'] .site-footer a:hover { color: #B5121B; }
 :root[data-theme='light'] .site-footer .border-line { border-color: rgba(139, 0, 0, 0.28); }

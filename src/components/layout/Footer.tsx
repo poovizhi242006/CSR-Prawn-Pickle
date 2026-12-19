@@ -58,9 +58,9 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="mt-20 text-center font-serif text-[clamp(52px,17vw,260px)] leading-[0.8] font-bold tracking-tight whitespace-nowrap text-transparent select-none footer-mark"
+          className="mt-20 text-center font-serif text-[clamp(30px,10.4vw,164px)] leading-[0.9] font-bold tracking-tight whitespace-nowrap text-transparent select-none footer-mark"
         >
-          CSR Prawn
+          CSR Prawn Pickle
         </p>
 
         <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[13px] text-mute">
