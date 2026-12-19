@@ -109,15 +109,13 @@
 .h-ready .h-spice { opacity: 1 }
 .h-fleck { position: absolute; bottom: -10px; border-radius: 40% 60% 55% 45%; opacity: 0; animation: h-drift var(--t) linear var(--d) infinite }
 @keyframes h-drift { 0% { transform: translate(0, 0) rotate(0); opacity: 0 } 15% { opacity: var(--o) } 85% { opacity: var(--o) } 100% { transform: translate(var(--sx), -260px) rotate(200deg); opacity: 0 } }
-/* Crowns the arch: centred on its top edge, half above and half inside. */
-.h-badge { position: absolute; left: calc(50% - 64px); top: -64px; z-index: 3; width: 128px; height: 128px; opacity: 0; transform: scale(0.6) rotate(-20deg); transition: opacity 0.6s, transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 1.3s }
+/* Sits centred in the dark crown of the arch, above the spoon. */
+.h-badge { position: absolute; left: calc(50% - 64px); top: 5.5%; z-index: 3; width: 128px; height: 128px; opacity: 0; transform: scale(0.6) rotate(-20deg); transition: opacity 0.6s, transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 1.3s }
 .h-ready .h-badge { opacity: 1; transform: none }
-/* A dark disc behind the words, so the arch's edge doesn't run through them. */
-.h-badge::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #121010 70%, #0d0d0d); box-shadow: 0 0 0 1px rgba(181, 18, 27, 0.45), 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 0, 0, 0.25) }
 .h-badge svg { width: 100%; height: 100%; animation: h-spin 30s linear infinite }
 .h-badge .core { position: absolute; inset: 34px; border-radius: 50%; background: #8b0000; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; font-size: 18px; box-shadow: 0 0 0 1px #5c001e }
 @keyframes h-spin { to { transform: rotate(360deg) } }
-@media (max-width: 900px) { .h-badge { left: calc(50% - 50px); top: -50px; width: 100px; height: 100px } .h-badge .core { inset: 26px; font-size: 15px } }
+@media (max-width: 900px) { .h-badge { left: calc(50% - 50px); top: 5%; width: 100px; height: 100px } .h-badge .core { inset: 26px; font-size: 15px } }
 .h-tag { position: absolute; left: 50%; bottom: -38px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; letter-spacing: 1px; color: #8a8a8a; padding: 6px 12px; border: 1px dashed #3a2a2c; border-radius: 999px; opacity: 0; transition: opacity 0.8s 2.4s }
 .h-ready .h-tag { opacity: 1 }
 @media (max-width: 520px) { .h-tag { white-space: normal; width: 90%; text-align: center } }
