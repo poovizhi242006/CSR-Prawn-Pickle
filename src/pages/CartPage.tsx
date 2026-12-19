@@ -20,16 +20,17 @@ export default function CartPage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow="Your cart"
         title={
           <>
             Order <em className="font-medium">summary</em>
           </>
         }
-        intro="Review your jars and quantities. You can browse and add to your cart without an account."
+        intro="Check your jars and quantities. No account is needed to shop."
       />
 
-      <section className="py-16 sm:py-20">
+      <section className="pt-8 pb-16 sm:pt-10 sm:pb-20">
         <Container>
           {cart.lines.length === 0 ? (
             <div className="mx-auto flex max-w-md flex-col items-center gap-6 py-10 text-center">

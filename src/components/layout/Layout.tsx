@@ -11,7 +11,8 @@ function useScrollOnNavigate() {
       document.getElementById(hash.slice(1))?.scrollIntoView()
       return
     }
-    window.scrollTo(0, 0)
+    // Jump straight to the top: the page-wide smooth scrolling would otherwise animate it.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, hash])
 }
 

@@ -29,6 +29,7 @@ export default function OrderSentPage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow={order ? `Order request ${order.ref}` : 'Order request'}
         title={
           <>
@@ -38,7 +39,7 @@ export default function OrderSentPage() {
         intro="Please send the prepared WhatsApp message to CSR Prawn Pickle. Our team will review your request and confirm product availability, final pricing, and delivery details."
       />
 
-      <section className="py-16 sm:py-20">
+      <section className="pt-8 pb-16 sm:pt-10 sm:pb-20">
         <Container>
           <CheckoutSteps current={3} />
           <p className="mb-10 flex gap-3 rounded-2xl border border-line border-l-2 border-l-crimson-hi bg-charcoal px-5 py-4 text-sm leading-relaxed text-soft">

@@ -41,7 +41,7 @@ export default function CheckoutPage() {
   if (cart.lines.length === 0) {
     return (
       <>
-        <PageHeader eyebrow="Checkout" title={<>Your cart is <em className="font-medium">empty</em></>} intro="Add a jar or two before continuing to your order." />
+        <PageHeader compact eyebrow="Checkout" title={<>Your cart is <em className="font-medium">empty</em></>} intro="Add a jar or two before continuing to your order." />
         <Container className="py-16">
           <ButtonLink to="/collection" arrow>
             Explore the collection
@@ -53,7 +53,7 @@ export default function CheckoutPage() {
   if (cart.unavailable.length > 0) {
     return (
       <>
-        <PageHeader eyebrow="Checkout" title={<>One jar is <em className="font-medium">unavailable</em></>} intro="Please remove out-of-stock jars from your cart, then continue." />
+        <PageHeader compact eyebrow="Checkout" title={<>One jar is <em className="font-medium">unavailable</em></>} intro="Please remove out-of-stock jars from your cart, then continue." />
         <Container className="py-16">
           <ButtonLink to="/cart" arrow>
             Back to cart
@@ -81,12 +81,12 @@ export default function CheckoutPage() {
     if (!check()) return
     setD(cleanDetails(d))
     setStep('review')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }
 
   const editDetails = () => {
     setStep('details')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }
 
   const placeOrder = () => {
@@ -116,6 +116,7 @@ export default function CheckoutPage() {
   return (
     <>
       <PageHeader
+        compact
         eyebrow="Checkout"
         title={
           step === 'details' ? (
@@ -130,12 +131,12 @@ export default function CheckoutPage() {
         }
         intro={
           step === 'details'
-            ? 'Tell us where your jars are going. Next you’ll review everything before WhatsApp opens.'
-            : 'Check your jars and delivery details. When everything looks right, place your order on WhatsApp.'
+            ? 'Tell us where your jars are going. You’ll review everything next.'
+            : 'Check your jars and details, then place your order on WhatsApp.'
         }
       />
 
-      <section className="py-14 sm:py-20">
+      <section className="pt-8 pb-16 sm:pt-10 sm:pb-20">
         <Container>
           <CheckoutSteps current={step === 'details' ? 1 : 2} />
 
