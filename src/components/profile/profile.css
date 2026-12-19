@@ -291,3 +291,16 @@
 @media (prefers-reduced-motion: reduce) {
   .pf-pref .pf-icon { transition: none; }
 }
+
+/* Cream theme: softer blush bands on the member card instead of deep crimson */
+:root[data-theme='light'] .pf-member .band-top {
+  background:
+    radial-gradient(90% 130% at 50% 0%, rgba(255, 248, 242, 0.75), transparent 70%),
+    linear-gradient(160deg, #f6d9ca, #ecc3b0);
+  color: #8b0000;
+}
+:root[data-theme='light'] .pf-member .band-top svg { opacity: 0.16; }
+:root[data-theme='light'] .pf-member .band-bottom {
+  background: linear-gradient(160deg, #ecc3b0, #f6d9ca);
+  color: #8b0000;
+}
