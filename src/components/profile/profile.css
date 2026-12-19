@@ -263,18 +263,31 @@
   .pf-pref:hover .pf-icon { rotate: -12deg; border-color: rgba(181, 18, 27, 0.5); }
 }
 
-/* Notifications: expand / collapse panel */
-.pf-expand {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows 0.4s var(--ease-brand), visibility 0.4s;
+/* Notifications: a quiet information panel */
+.pf-info {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border: 1px solid var(--color-line);
+  border-left: 2px solid #b5121b;
+  border-radius: 18px;
+  background: var(--color-charcoal);
 }
-.pf-expand[data-open='true'] { grid-template-rows: 1fr; visibility: visible; }
-.pf-expand > div { overflow: hidden; }
-.pf-manage .chev { color: #b5121b; transition: rotate 0.35s var(--ease-brand); }
-.pf-manage[aria-expanded='true'] .chev { rotate: 180deg; }
+.pf-info-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(181, 18, 27, 0.08);
+  color: #b5121b;
+}
+@media (max-width: 639px) {
+  .pf-info { flex-direction: column; gap: 10px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .pf-pref .pf-icon, .pf-expand, .pf-manage .chev { transition: none; }
+  .pf-pref .pf-icon { transition: none; }
 }

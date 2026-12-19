@@ -1,6 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { ThemeSwitch } from '../../theme/ThemeSwitch'
-import { smallBtn } from './helpers'
 import './profile.css'
 
 const icon = (d: ReactNode) => (
@@ -22,9 +21,11 @@ const Bell = icon(
     <path d="M10 20a2 2 0 0 0 4 0" />
   </>,
 )
-const Chevron = (
-  <svg className="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="m6 9 6 6 6-6" />
+/* A chat bubble, a quiet nod to WhatsApp, drawn in crimson. */
+const Chat = (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z" />
+    <path d="M8.5 10.5h7M8.5 13.5h4.5" />
   </svg>
 )
 
@@ -43,8 +44,6 @@ function Card({ ico, title, text, children }: { ico: ReactNode; title: string; t
 
 /** Appearance and notifications. Only what the site really supports. */
 export function Preferences() {
-  const [notesOpen, setNotesOpen] = useState(false)
-
   return (
     <div className="grid gap-5 md:grid-cols-2">
       <Card ico={Palette} title="Appearance" text="Choose how CSR Prawn Pickle looks on your device.">
@@ -52,24 +51,13 @@ export function Preferences() {
         <p className="mt-3 text-xs text-mute">Saved on this device and used on every page.</p>
       </Card>
 
-      <Card ico={Bell} title="Notifications" text="Manage your notifications and stay updated.">
-        <button
-          type="button"
-          onClick={() => setNotesOpen((o) => !o)}
-          aria-expanded={notesOpen}
-          aria-controls="pf-notes"
-          className={`${smallBtn} pf-manage inline-flex w-full items-center justify-center gap-2 py-3`}
-        >
-          Manage notifications
-          {Chevron}
-        </button>
-        <div id="pf-notes" className="pf-expand" data-open={notesOpen} aria-hidden={!notesOpen}>
-          <div>
-            <p className="mt-3 rounded-2xl border border-line p-4 text-[13px] leading-relaxed text-soft">
-              The website doesn’t send email or push notifications, so there is nothing to switch on or off. CSR confirms each order and shares delivery
-              updates with you on WhatsApp.
-            </p>
-          </div>
+      <Card ico={Bell} title="Notifications" text="Stay informed about your prawn pickle orders.">
+        <div className="pf-info">
+          <span className="pf-info-icon">{Chat}</span>
+          <p className="text-[14px] leading-relaxed text-soft">
+            Your order is confirmed directly through WhatsApp. CSR shares order and delivery updates with you through WhatsApp, keeping you informed at every
+            step.
+          </p>
         </div>
       </Card>
     </div>
