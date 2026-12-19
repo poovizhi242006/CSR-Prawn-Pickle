@@ -65,7 +65,7 @@ export const FOUNDER_NOTE = {
 
 /** Neutral headings only; the promises themselves come from CSR. */
 export const STORY_VALUES = [
-  { title: 'Our ingredients', text: '[What CSR uses, and why, supplied by CSR.]' },
-  { title: 'Our method', text: '[How CSR prepares its pickles, supplied by CSR.]' },
-  { title: 'Our promise', text: '[What customers can always expect from CSR, supplied by CSR.]' },
+  { title: 'Our ingredients', text: 'Fresh prawns, bold spices and pure gingelly oil, chosen for flavour first. Nothing goes into the jar that we would not serve at our own table.' },
+  { title: 'Our method', text: 'Small batches, slow cooking and patient marination, the way coastal kitchens have always done it. Every jar is made by hand, never rushed.' },
+  { title: 'Our promise', text: 'The same rich taste in every jar, packed fresh and sealed with care. If it is not good enough for our family, it is not good enough for yours.' },
 ]

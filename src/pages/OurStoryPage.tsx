@@ -168,14 +168,11 @@ export default function OurStoryPage() {
               </article>
             ))}
           </div>
-          <p className="mt-10 text-xs tracking-[1px] text-mute">
-            Text in [brackets] is a placeholder until CSR supplies its own.
-          </p>
         </Container>
       </section>
 
       {/* Closing */}
-      <section className="st-close">
+      <section className="st-close dark-island">
         <Container className="relative flex flex-col items-center gap-7 text-center">
           <Seal size={72} variant="solid" className="st-rv st-stamp" />
           <h2 className="st-rv font-serif text-[clamp(44px,6vw,84px)] leading-none font-semibold">

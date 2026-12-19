@@ -99,3 +99,10 @@
 /* Cream theme: the founder note keeps its burgundy box with warm cream lettering. */
 :root[data-theme='light'] .st-note { color: #FEEEE1; }
 :root[data-theme='light'] .st-note .text-blush\/80 { color: rgba(254, 238, 225, 0.75); }
+
+/* Cream theme: closing band text in cream white */
+:root[data-theme='light'] .st-close h2 { color: #FEEEE1 }
+:root[data-theme='light'] .st-close a.fx-line { color: #FEEEE1; border-color: rgba(254, 238, 225, 0.6) }
+@media (hover: hover) { :root[data-theme='light'] .st-close a.fx-line:hover { border-color: #FEEEE1 } }
+:root[data-theme='light'] .st-close a.fx-dark { background-color: #FEEEE1; color: #8B0000; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5) }
+@media (hover: hover) { :root[data-theme='light'] .st-close a.fx-dark:hover { background-color: #FFF8F2 } }
