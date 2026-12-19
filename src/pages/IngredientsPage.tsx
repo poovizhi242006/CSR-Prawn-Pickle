@@ -189,7 +189,7 @@ export default function IngredientsPage() {
         </section>
 
         <p className="mt-14 text-xs tracking-[1px] text-mute">
-          We only list ingredients CSR has confirmed. Heat and flavour are shown as in the collection. Photos are illustrative.
+          Ingredients shown are the typical ingredients of each pickle. Have a food allergy? Message us on WhatsApp before you order.
         </p>
       </Container>
     </div>

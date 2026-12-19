@@ -120,6 +120,9 @@ export default function ProductDetailsPage() {
                 ) : (
                   <p className="text-soft">[Ingredients list, supplied by CSR.]</p>
                 )}
+                {product.ingredients.length > 0 && (
+                  <p className="mt-3 text-xs text-mute">Have a food allergy? Message us on WhatsApp before you order.</p>
+                )}
               </div>
 
               {/* Pairings */}
