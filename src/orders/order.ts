@@ -9,6 +9,7 @@ export type CustomerDetails = {
   phone: string
   address: string
   city: string
+  state: string
   pincode: string
   notes: string
 }
@@ -64,7 +65,7 @@ export function formatOrderMessage(o: Order) {
     '*Delivery details*',
     `Name: ${c.name}`,
     `Phone: ${c.phone}`,
-    `Address: ${c.address}, ${c.city} – ${c.pincode}`,
+    `Address: ${c.address}, ${c.city}${c.state ? `, ${c.state}` : ''} – ${c.pincode}`,
     ...(c.notes ? [`Notes: ${c.notes}`] : []),
   ].join('\n')
 }

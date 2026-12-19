@@ -10,6 +10,8 @@ export type AuthUser = {
   /** e.g. ['password'] or ['google.com'] */
   providers: string[]
   createdAt: string | null
+  lastSignInAt: string | null
+  emailVerified: boolean
 }
 
 export const toAuthUser = (u: User): AuthUser => ({
@@ -19,6 +21,8 @@ export const toAuthUser = (u: User): AuthUser => ({
   photoURL: u.photoURL,
   providers: u.providerData.map((p) => p.providerId),
   createdAt: u.metadata.creationTime ?? null,
+  lastSignInAt: u.metadata.lastSignInTime ?? null,
+  emailVerified: u.emailVerified,
 })
 
 export type AuthContextValue = {

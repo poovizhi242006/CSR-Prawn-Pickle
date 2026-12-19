@@ -1,0 +1,318 @@
+/* Customer profile: a quiet member dashboard in the CSR style. No glow, thin crimson accents. */
+
+.pf-card {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: 28px;
+  background: var(--color-charcoal);
+  transition: border-color 0.4s var(--ease-brand), box-shadow 0.4s var(--ease-brand), translate 0.4s var(--ease-brand);
+}
+@media (hover: hover) {
+  .pf-card:hover { border-color: rgba(181, 18, 27, 0.45); }
+}
+:root[data-theme='light'] .pf-card { box-shadow: 0 18px 40px -32px rgba(92, 0, 30, 0.35); }
+
+/* Thin crimson rule across the top of each card */
+.pf-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 32px;
+  width: 56px;
+  height: 2px;
+  border-radius: 2px;
+  background: #b5121b;
+}
+
+/* Identity card */
+.pf-id {
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(139, 0, 0, 0.16), transparent 60%),
+    var(--color-charcoal);
+}
+.pf-id::before { left: 50%; translate: -50% 0; }
+@media (min-width: 1024px) {
+  .pf-id { position: sticky; top: 112px; }
+}
+
+.pf-avatar {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.pf-avatar .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(181, 18, 27, 0.7);
+  transition: rotate 1.2s var(--ease-brand), inset 0.5s var(--ease-brand);
+}
+.pf-avatar .face {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, #b5121b, #5c001e);
+  color: #feeee1;
+  box-shadow: 0 0 0 4px var(--color-charcoal), 0 0 0 5px rgba(181, 18, 27, 0.55);
+  transition: scale 0.5s var(--ease-brand);
+}
+@media (hover: hover) {
+  .pf-avatar:hover .ring { rotate: 120deg; inset: -6px; }
+  .pf-avatar:hover .face { scale: 1.04; }
+}
+
+.pf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid rgba(181, 18, 27, 0.55);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--color-blush);
+}
+.pf-badge i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8b0000;
+  box-shadow: inset 0 0 0 3px #b5121b;
+}
+
+/* Label/value rows with thin separators */
+.pf-row {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.pf-row:last-child { border-bottom: 0; }
+@media (min-width: 640px) {
+  .pf-row { grid-template-columns: 40px 1fr auto; }
+}
+.pf-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  color: #b5121b;
+}
+
+.pf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pf-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Orders */
+.pf-order {
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  transition: border-color 0.3s var(--ease-brand);
+}
+.pf-order[data-open='true'],
+.pf-order:hover { border-color: rgba(181, 18, 27, 0.45); }
+.pf-order-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-brand);
+}
+.pf-order[data-open='true'] .pf-order-body { grid-template-rows: 1fr; }
+.pf-order-body > div { overflow: hidden; }
+
+/* Empty states */
+.pf-empty {
+  border: 1px dashed var(--color-dash);
+  border-radius: 22px;
+}
+
+/* Toast */
+.pf-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px 14px 14px;
+  border-radius: 999px;
+  background: #1a1212;
+  color: #feeee1;
+  border: 1px solid rgba(181, 18, 27, 0.6);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  translate: -50% 0;
+  animation: pf-toast 0.5s var(--ease-brand) both;
+}
+.pf-toast .tick {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #b5121b;
+}
+@keyframes pf-toast {
+  from { opacity: 0; translate: -50% 18px; }
+}
+
+/* Sign-out dialog */
+.pf-dialog {
+  margin: auto;
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 28px;
+  background: var(--color-charcoal);
+  color: var(--color-white);
+}
+.pf-dialog[open] { animation: pf-pop 0.45s var(--ease-brand) both; }
+.pf-dialog::backdrop {
+  background: rgba(10, 4, 6, 0.55);
+  backdrop-filter: blur(4px);
+}
+@keyframes pf-pop {
+  from { opacity: 0; scale: 0.94; translate: 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-toast, .pf-dialog[open] { animation: none; }
+  .pf-avatar .ring, .pf-avatar .face, .pf-order-body { transition: none; }
+}
+
+/* ==========================================================================
+   Profile v2: crimson member card, coastal line art, preferences
+   ========================================================================== */
+
+/* Gentle lift on hover for the information cards */
+@media (hover: hover) {
+  .pf-lift:hover { translate: 0 -3px; box-shadow: 0 26px 50px -34px rgba(92, 0, 30, 0.45); }
+}
+
+/* Member card: crimson top and bottom bands around a cream body */
+.pf-member {
+  overflow: hidden;
+  padding: 0;
+}
+.pf-member::before { display: none; }
+.pf-member .band-top {
+  position: relative;
+  height: 118px;
+  background:
+    radial-gradient(90% 120% at 50% 0%, rgba(181, 18, 27, 0.9), transparent 70%),
+    linear-gradient(160deg, #8b0000, #5c001e);
+}
+.pf-member .band-top { color: #feeee1; }
+.pf-member .band-top svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.28; }
+.pf-member .band-bottom {
+  background: linear-gradient(160deg, #5c001e, #8b0000);
+  color: #feeee1;
+}
+.pf-member .pf-avatar { margin-top: -66px; }
+.pf-member .pf-avatar .face {
+  box-shadow: 0 0 0 4px var(--color-charcoal), 0 0 0 5.5px #c9a36a, 0 14px 30px -12px rgba(92, 0, 30, 0.6);
+}
+.pf-member .pf-avatar .ring { border-color: rgba(201, 163, 106, 0.85); }
+@media (min-width: 1024px) {
+  .pf-member { position: sticky; top: 112px; }
+}
+
+/* Very light coastal line art behind the page */
+.pf-decor {
+  position: absolute;
+  pointer-events: none;
+  color: #8b0000;
+  opacity: 0.07;
+}
+:root[data-theme='dark'] .pf-decor { color: #b5121b; opacity: 0.12; }
+
+/* Settings columns */
+.pf-pref {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--color-line);
+  border-radius: 22px;
+  background: var(--color-ink);
+}
+.pf-pref .pf-icon { transition: rotate 0.5s var(--ease-brand), border-color 0.3s; }
+@media (hover: hover) {
+  .pf-pref:hover .pf-icon { rotate: -12deg; border-color: rgba(181, 18, 27, 0.5); }
+}
+
+/* Light / dark switch with a sliding indicator */
+.pf-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--color-line-2);
+  border-radius: 999px;
+}
+.pf-seg .thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: #b5121b;
+  transition: translate 0.45s var(--ease-brand);
+}
+.pf-seg[data-value='dark'] .thumb { translate: 100% 0; }
+.pf-seg button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.pf-seg button[aria-checked='true'] { color: #feeee1; }
+.pf-seg button:focus-visible { outline: 2px solid #b5121b; outline-offset: 3px; }
+
+.pf-select {
+  width: 100%;
+  appearance: none;
+  padding: 11px 40px 11px 16px;
+  border: 1px solid var(--color-line-2);
+  border-radius: 999px;
+  background: var(--color-charcoal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b5121b' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.pf-select:focus { outline: none; border-color: #b5121b; box-shadow: 0 0 0 4px rgba(181, 18, 27, 0.16); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-seg .thumb, .pf-pref .pf-icon { transition: none; }
+}

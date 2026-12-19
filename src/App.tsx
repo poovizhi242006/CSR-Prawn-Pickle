@@ -12,6 +12,7 @@ import HomePage from './pages/HomePage'
 import IngredientsPage from './pages/IngredientsPage'
 import NotFoundPage from './pages/NotFoundPage'
 import OrderSentPage from './pages/OrderSentPage'
+import OrdersPage from './pages/OrdersPage'
 import OurStoryPage from './pages/OurStoryPage'
 import PairingsPage from './pages/PairingsPage'
 import ProductDetailsPage from './pages/ProductDetailsPage'
@@ -43,6 +44,7 @@ const router = createBrowserRouter([
           { path: '/checkout', element: <CheckoutPage /> },
           { path: '/order-sent', element: <OrderSentPage /> },
           { path: '/profile', element: <ProfilePage /> },
+          { path: '/orders', element: <OrdersPage /> },
         ],
       },
       { path: '/contact', element: <ContactPage /> },

@@ -9,7 +9,7 @@ import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import { buildOrder, formatOrderMessage, hasWhatsAppNumber, whatsappUrl, type CustomerDetails } from '../orders/order'
 import { OrderSummary } from '../orders/OrderSummary'
-import { EMPTY_DETAILS, forgetDetails, loadDetails, rememberSentOrder, saveDetails } from '../orders/savedDetails'
+import { EMPTY_DETAILS, forgetDetails, loadDetails, recordOrder, rememberSentOrder, saveDetails } from '../orders/savedDetails'
 import { cleanDetails, validateDetails, type DetailErrors } from '../orders/validation'
 
 export default function CheckoutPage() {
@@ -73,6 +73,7 @@ export default function CheckoutPage() {
     const message = formatOrderMessage(order)
     const url = whatsappUrl(message)
     rememberSentOrder({ ref: order.ref, message, url })
+    if (uid) recordOrder(uid, order, url)
     // Opened straight from the click, so browsers don't treat it as a pop-up.
     window.open(url, '_blank', 'noopener,noreferrer')
     navigate('/order-sent', { replace: true })
@@ -110,9 +111,12 @@ export default function CheckoutPage() {
                   <textarea id={id} aria-describedby={db} aria-invalid={!!errors.address} rows={3} className={`${input(errors.address)} resize-none`} autoComplete="street-address" value={d.address} onChange={set('address')} />
                 )}
               </Field>
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-6 sm:grid-cols-3">
                 <Field label="City / town" error={errors.city}>
                   {(id, db) => <input id={id} aria-describedby={db} aria-invalid={!!errors.city} className={input(errors.city)} autoComplete="address-level2" value={d.city} onChange={set('city')} />}
+                </Field>
+                <Field label="State" error={errors.state}>
+                  {(id, db) => <input id={id} aria-describedby={db} aria-invalid={!!errors.state} className={input(errors.state)} autoComplete="address-level1" placeholder="Tamil Nadu" value={d.state} onChange={set('state')} />}
                 </Field>
                 <Field label="PIN code" error={errors.pincode}>
                   {(id, db) => (

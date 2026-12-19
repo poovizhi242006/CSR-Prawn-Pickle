@@ -191,7 +191,7 @@
 :root[data-theme='light'] .theme-glow { opacity: 0.35; }
 
 /* Footer: black in dark theme; deep cream with crimson accents in the cream theme. */
-.footer-mark { -webkit-text-stroke: 1px #2c2c2c; }
+.footer-mark { color: var(--color-white); -webkit-text-stroke: 0; }
 :root[data-theme='light'] .site-footer {
   background: linear-gradient(180deg, #F9E3D2, #F4D7C2);
   border-top: 2px solid #8B0000;
@@ -200,3 +200,17 @@
 :root[data-theme='light'] .site-footer .footer-mark { color: #1A1212; -webkit-text-stroke: 0; }
 :root[data-theme='light'] .site-footer a:hover { color: #B5121B; }
 :root[data-theme='light'] .site-footer .border-line { border-color: rgba(139, 0, 0, 0.28); }
+
+/* Navbar account menu (avatar dropdown) */
+.acct-menu {
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.55);
+  transform-origin: top right;
+  animation: acct-in 0.28s var(--ease-brand) both;
+}
+:root[data-theme='light'] .acct-menu { box-shadow: 0 24px 48px -26px rgba(92, 0, 30, 0.4); }
+@keyframes acct-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acct-menu { animation: none; }
+}

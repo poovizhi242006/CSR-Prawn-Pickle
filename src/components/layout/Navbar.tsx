@@ -5,7 +5,7 @@ import { useAuth } from '../../auth/useAuth'
 import { BRAND, NAV_LINKS } from '../../data/site'
 import { Container } from '../ui/Container'
 import { Seal } from '../ui/Seal'
-import { ThemeToggle } from '../../theme/ThemeToggle'
+import { AccountMenu } from './AccountMenu'
 
 const CartIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -22,7 +22,6 @@ export function Navbar() {
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
   const { user, loading } = useAuth()
-  const initial = (user?.displayName || user?.email || '?').trim().charAt(0).toUpperCase()
 
   // Transparent over the hero, frosted black once the page scrolls.
   useEffect(() => {
@@ -75,7 +74,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <ThemeToggle className={iconBtn} />
           <Link to="/cart" onClick={close} className={iconBtn} aria-label={`Cart, ${cartCount} items`}>
             <CartIcon />
             {cartCount > 0 && (
@@ -85,14 +83,7 @@ export function Navbar() {
             )}
           </Link>
           {user ? (
-            <Link
-              to="/profile"
-              onClick={close}
-              aria-label="My account"
-              className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-crimson font-serif text-lg font-semibold shadow-[0_0_0_1px_var(--color-crimson-hi)] transition-shadow duration-300 hover:shadow-[0_0_0_2px_var(--color-crimson-hi)]"
-            >
-              {user.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" /> : initial}
-            </Link>
+            <AccountMenu user={user} onNavigate={close} />
           ) : (
             <Link
               to="/sign-in"
@@ -135,10 +126,15 @@ export function Navbar() {
               {l.label}
             </NavLink>
           ))}
+          {user && (
+            <Link to="/orders" onClick={close} className="fx fx-line mt-8 inline-flex justify-center rounded-full border border-line-2 px-8 py-4 font-semibold">
+              My orders
+            </Link>
+          )}
           <Link
             to={user ? '/profile' : '/sign-in'}
             onClick={close}
-            className="fx fx-solid fx-sweep mt-8 inline-flex justify-center rounded-full bg-crimson-hi px-8 py-4 font-semibold"
+            className={`fx fx-solid fx-sweep inline-flex justify-center rounded-full bg-crimson-hi px-8 py-4 font-semibold ${user ? 'mt-3' : 'mt-8'}`}
           >
             {user ? 'My account' : 'Sign in'}
           </Link>
