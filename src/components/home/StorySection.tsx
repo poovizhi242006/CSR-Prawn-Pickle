@@ -9,9 +9,9 @@ import { SectionHead } from './SectionHead'
 // Photos come from the Our Story page: the coast, the kitchen, and the jar.
 const photo = (i: number) => STORY_CHAPTERS[i]?.image
 const CHAPTERS = [
-  { n: '01', kicker: 'Chapter one', title: 'Where it began', text: '[Origin of CSR Prawn Pickle, in two or three sentences, supplied by the business.]', image: photo(0) },
-  { n: '02', kicker: 'Chapter two', title: 'How every jar is made', text: '[Your real preparation approach, in a few sentences, supplied by the business.]', image: photo(1) },
-  { n: '03', kicker: 'Chapter three', title: 'What makes it ours', text: '[What sets CSR apart, in your own words.]', image: photo(2) },
+  { n: '01', kicker: 'Chapter one', title: STORY_CHAPTERS[0].title, text: STORY_CHAPTERS[0].text, image: photo(0) },
+  { n: '02', kicker: 'Chapter two', title: STORY_CHAPTERS[1].title, text: STORY_CHAPTERS[1].text, image: photo(1) },
+  { n: '03', kicker: 'Chapter three', title: STORY_CHAPTERS[2].title, text: STORY_CHAPTERS[2].text, image: photo(2) },
 ]
 
 /** Our Story: the photo stays put while short chapters scroll past and light up. */
@@ -71,7 +71,6 @@ export function StorySection() {
                   <img key={c.n} src={themedSrc(c.image, theme)} alt="" loading="lazy" className={i === current ? 'is-on' : ''} />
                 ) : null,
               )}
-              <span className="h-story-tag">Illustrative image</span>
             </div>
             <div className="h-chap-num" aria-hidden="true">
               <span className={out ? 'is-out' : ''}>{CHAPTERS[shown].n}</span>

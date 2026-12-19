@@ -52,11 +52,6 @@ export default function ProductDetailsPage() {
                   label={`Product photo ${index + 1}`}
                   className="aspect-[4/5] rounded-[28px] border border-line"
                 />
-                {product.illustrativeImage && (
-                  <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-ink/70 px-3 py-1.5 text-[10px] tracking-[1.5px] text-soft uppercase backdrop-blur-sm">
-                    Illustrative image
-                  </span>
-                )}
               </div>
               {product.images.length > 1 && (
                 <div className="grid grid-cols-4 gap-3">

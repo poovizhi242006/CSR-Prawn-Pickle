@@ -62,14 +62,6 @@ function useThread(journey: RefObject<HTMLElement | null>) {
   }, [journey])
 }
 
-function IllustrativeTag() {
-  return (
-    <span className="dark-island absolute top-3 left-3 z-[2] rounded-full bg-black/60 px-3 py-1 text-[10px] font-semibold tracking-[1.5px] text-soft uppercase backdrop-blur">
-      Illustrative image
-    </span>
-  )
-}
-
 export default function OurStoryPage() {
   const theme = useTheme()
   const page = useRef<HTMLDivElement>(null)
@@ -97,7 +89,6 @@ export default function OurStoryPage() {
           </div>
           <figure className="st-hero-photo">
             <img src={theme === 'light' ? heroCream : heroSpoon} alt="A spoonful of crimson prawn pickle lifted from the jar" />
-            <IllustrativeTag />
           </figure>
         </Container>
       </header>
@@ -123,7 +114,6 @@ export default function OurStoryPage() {
                 </span>
                 <div className="st-photo">
                   <ProductImage src={c.image} alt={c.imageLabel} label={c.imageLabel} className="h-full w-full" />
-                  {c.image && c.illustrative && <IllustrativeTag />}
                 </div>
                 <div className="st-copy">
                   <span className="st-num" aria-hidden="true">
@@ -179,7 +169,7 @@ export default function OurStoryPage() {
             ))}
           </div>
           <p className="mt-10 text-xs tracking-[1px] text-mute">
-            Text in [brackets] and photos marked “Illustrative image” are placeholders until CSR supplies its own.
+            Text in [brackets] is a placeholder until CSR supplies its own.
           </p>
         </Container>
       </section>

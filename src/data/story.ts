@@ -20,8 +20,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   {
     n: '01',
     kicker: 'The coast',
-    title: 'Where it begins',
-    text: '[Where CSR’s prawns and seafood come from, and how the brand began. Two or three sentences, supplied by CSR.]',
+    title: 'Where the flavour begins.',
+    text: 'Every great flavour has a beginning, and ours starts by the sea. Inspired by the richness of coastal life and the goodness of fresh prawns, our journey begins with a love for unforgettable seafood flavours.',
     image: '/story/coast.webp',
     imageLabel: 'Story photo · the coast',
     illustrative: true,
@@ -29,8 +29,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   {
     n: '02',
     kicker: 'The kitchen',
-    title: 'How every batch is made',
-    text: '[CSR’s real preparation approach: how the pickle is made, in a few sentences, supplied by CSR.]',
+    title: 'Where the magic happens.',
+    text: 'This is where the real magic begins! Juicy prawns meet bold spices, rich masala and a burst of coastal flavour. Every ingredient adds its own character, creating a taste that makes you come back for more.',
     image: '/products/chilli-prawn-pickle.webp',
     imageLabel: 'Story photo · the kitchen',
     illustrative: true,
@@ -38,8 +38,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   {
     n: '03',
     kicker: 'The jar',
-    title: 'Sealed with care',
-    text: '[How the pickle is packed and what goes into every jar, supplied by CSR.]',
+    title: 'A little jar, a lot of flavour.',
+    text: 'All that delicious goodness comes together in one jar. Rich in flavour and full of character, every spoonful brings you closer to the taste of the coast. Something special is always waiting to be opened!',
     image: heroSpoon,
     imageLabel: 'Story photo · the jar',
     illustrative: true,
@@ -47,8 +47,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   {
     n: '04',
     kicker: 'Your table',
-    title: 'Where the story ends, deliciously',
-    text: '[How CSR wants customers to enjoy its pickles at home, supplied by CSR.]',
+    title: 'Where the story becomes yours.',
+    text: 'From steaming hot rice to your favourite homemade meals, our prawn pickle makes every serving more exciting. Open the jar, take a spoonful and enjoy a little coastal magic right at your table!',
     image: '/products/prawn-pickle.webp',
     imageLabel: 'Story photo · the table',
     illustrative: true,
