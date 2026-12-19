@@ -136,7 +136,7 @@ export default function OurStoryPage() {
             <span className="st-quote-mark" aria-hidden="true">
               “
             </span>
-            <blockquote className="relative font-serif text-[clamp(28px,3.4vw,46px)] leading-[1.15] font-medium">
+            <blockquote className="relative max-w-[980px] font-serif text-[clamp(22px,2.3vw,32px)] leading-[1.4] font-medium">
               {FOUNDER_NOTE.quote}
             </blockquote>
             <figcaption className="relative mt-10 flex items-center gap-4">

@@ -14,7 +14,8 @@ export type StoryChapter = {
   illustrative?: boolean
 }
 
-export const STORY_INTRO = '[A two-line introduction to CSR Prawn Pickle, in the business’s own words.]'
+export const STORY_INTRO =
+  'Bringing the richness of coastal flavours and the goodness of prawns to your table. Every jar is an invitation to discover a little more flavour in every meal.'
 
 export const STORY_CHAPTERS: StoryChapter[] = [
   {
@@ -56,7 +57,8 @@ export const STORY_CHAPTERS: StoryChapter[] = [
 ]
 
 export const FOUNDER_NOTE = {
-  quote: '[A short note from the founder, in their own words.]',
+  quote:
+    'At CSR Prawn Pickle, we believe great food brings people together. Our love for prawns and coastal flavours inspired us to create something special that brings happiness to every dining table. Every jar carries our passion for flavour and our wish to make your meals a little more memorable. Thank you for being part of our journey!',
   name: '[FOUNDER NAME]',
   role: '[ROLE], CSR Prawn Pickle',
 }
