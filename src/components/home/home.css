@@ -252,3 +252,13 @@
 :root[data-theme='light'] .h-hero .glow { opacity: 0.28 }
 :root[data-theme='light'] .h-main .grade { background: linear-gradient(to top, rgba(60, 20, 10, 0.12), transparent 22%) }
 :root[data-theme='light'] .h-vignette { background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 60%, rgba(60, 20, 10, 0.12)) }
+.h-bubble .m { color: #d9b8be }
+
+/* Cream theme: the WhatsApp phone becomes ivory with a burgundy edge and a warm cream bubble. */
+:root[data-theme='light'] .h-phone { background: #FFF8F2; border-color: rgba(92, 0, 30, 0.3); box-shadow: 0 40px 80px -30px rgba(92, 0, 30, 0.35), 0 0 0 6px rgba(139, 0, 0, 0.04) }
+:root[data-theme='light'] .h-bubble { background: #FBE7D8; border-color: rgba(181, 18, 27, 0.35); box-shadow: inset 3px 0 0 #B5121B }
+:root[data-theme='light'] .h-bubble .m { color: var(--color-soft) }
+
+/* Cream theme: the burgundy closing band keeps its red; its button turns cream with crimson text. */
+:root[data-theme='light'] .h-cta a.fx-dark { background-color: #FEEEE1; color: #8B0000; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5) }
+@media (hover: hover) { :root[data-theme='light'] .h-cta a.fx-dark:hover { background-color: #FFF8F2 } }

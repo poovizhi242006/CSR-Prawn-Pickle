@@ -93,7 +93,7 @@ export function OrderingSection() {
                 {LINES.map((l, i) => (
                   <span
                     key={i}
-                    className={`l ${l.strong ? 'font-bold' : ''} ${l.muted ? 'text-[#d9b8be]' : ''}`}
+                    className={`l ${l.strong ? 'font-bold' : ''} ${l.muted ? 'm' : ''}`}
                     style={{ transitionDelay: `${0.3 + i * 0.17}s` }}
                   >
                     {l.text}

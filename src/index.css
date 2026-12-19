@@ -50,7 +50,7 @@
 
 /* Dark islands: crimson, burgundy and black surfaces keep the original light-on-dark
    colours inside them in either theme (button text, badges, the burgundy CTA band…). */
-:root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .h-phone, .ct-wa, .dark-island) {
+:root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .ct-wa, .dark-island) {
   --color-ink: #0D0D0D;
   --color-charcoal: #1A1A1A;
   --color-line: #2A2A2A;
@@ -66,7 +66,7 @@
   html {
     scroll-behavior: smooth;
   }
-  :root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .h-phone, .ct-wa, .dark-island) {
+  :root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .ct-wa, .dark-island) {
     color: #fff;
   }
   body {
@@ -189,3 +189,14 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; animation-timing-function: ease; }
 
 :root[data-theme='light'] .theme-glow { opacity: 0.35; }
+
+/* Footer: black in dark theme; deep cream with crimson accents in the cream theme. */
+.footer-mark { -webkit-text-stroke: 1px #2c2c2c; }
+:root[data-theme='light'] .site-footer {
+  background: linear-gradient(180deg, #F9E3D2, #F4D7C2);
+  border-top: 2px solid #8B0000;
+}
+:root[data-theme='light'] .site-footer h2 { color: #8B0000; }
+:root[data-theme='light'] .site-footer .footer-mark { -webkit-text-stroke: 1px rgba(139, 0, 0, 0.28); }
+:root[data-theme='light'] .site-footer a:hover { color: #B5121B; }
+:root[data-theme='light'] .site-footer .border-line { border-color: rgba(139, 0, 0, 0.28); }

@@ -7,7 +7,7 @@ const YEAR = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className="dark-island overflow-hidden border-t border-line bg-[#050505] pt-20 pb-9">
+    <footer className="site-footer overflow-hidden border-t border-line bg-[#050505] pt-20 pb-9">
       <Container>
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
@@ -58,7 +58,7 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="mt-20 text-center font-serif text-[clamp(52px,17vw,260px)] leading-[0.8] font-bold tracking-tight whitespace-nowrap text-transparent select-none [-webkit-text-stroke:1px_#2c2c2c]"
+          className="mt-20 text-center font-serif text-[clamp(52px,17vw,260px)] leading-[0.8] font-bold tracking-tight whitespace-nowrap text-transparent select-none footer-mark"
         >
           CSR Prawn
         </p>
