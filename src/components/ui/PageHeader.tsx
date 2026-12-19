@@ -14,7 +14,7 @@ export function PageHeader({ eyebrow, title, intro }: PageHeaderProps) {
     <header className="relative overflow-hidden border-b border-line pt-36 pb-16 sm:pt-44 sm:pb-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(139,0,0,0.25),transparent_65%)]"
+        className="theme-glow pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(139,0,0,0.25),transparent_65%)]"
       />
       <Container className="relative flex flex-col gap-5">
         <Eyebrow>{eyebrow}</Eyebrow>

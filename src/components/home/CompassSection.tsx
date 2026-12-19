@@ -76,19 +76,19 @@ export function CompassSection() {
         <div className="h-compass-grid">
           <div className="h-dial h-rv" ref={dial}>
             <svg className="face" viewBox="0 0 560 560" aria-hidden="true">
-              <circle cx="280" cy="280" r="250" fill="#111" stroke="#2A2A2A" />
+              <circle cx="280" cy="280" r="250" fill="var(--color-deep)" stroke="var(--color-line)" />
               <circle cx="280" cy="280" r="200" fill="none" stroke="#5C001E" strokeDasharray="2 9" />
-              <circle cx="280" cy="280" r="120" fill="none" stroke="#242424" />
+              <circle cx="280" cy="280" r="120" fill="none" stroke="var(--color-line)" />
               <g className="ticks" style={{ transform: `rotate(${-rotation / 6}deg)` }}>
                 {TICKS.map((t, i) => (
-                  <line key={i} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke={t.major ? '#B5121B' : '#3a3a3a'} strokeWidth={t.major ? 2 : 1} />
+                  <line key={i} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke={t.major ? '#B5121B' : 'var(--color-line-2)'} strokeWidth={t.major ? 2 : 1} />
                 ))}
               </g>
             </svg>
             <div className={`h-needle ${calibrating ? 'is-calibrating' : ''}`} style={{ transform: `rotate(${rotation}deg)` }} aria-hidden="true">
               <svg viewBox="0 0 22 348" preserveAspectRatio="none">
                 <path d="M11 0 L19 174 L11 162 L3 174 Z" fill="#B5121B" />
-                <path d="M11 348 L17 174 L11 186 L5 174 Z" fill="#3A3A3A" />
+                <path d="M11 348 L17 174 L11 186 L5 174 Z" fill="var(--color-line-2)" />
               </svg>
             </div>
             <div className="h-hub" aria-hidden="true" />

@@ -88,7 +88,7 @@ export default function PairingsPage() {
 
   return (
     <section className="relative overflow-hidden pt-32 pb-24 sm:pt-40">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(92,0,30,0.45),transparent_65%)]" />
+      <div aria-hidden="true" className="theme-glow pointer-events-none absolute -top-40 left-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(92,0,30,0.45),transparent_65%)]" />
       <Container className="relative">
         <div className="mb-12 flex flex-col gap-4">
           <Eyebrow>Perfect food pairings</Eyebrow>

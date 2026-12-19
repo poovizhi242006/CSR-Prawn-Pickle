@@ -145,7 +145,7 @@ export default function IngredientsPage() {
                   ))}
                 </ul>
               ) : (
-                <p className="rounded-2xl border border-dashed border-[#3a2a2c] bg-black/20 p-4 text-[15px] leading-relaxed text-soft italic">
+                <p className="rounded-2xl border border-dashed border-dash bg-deep p-4 text-[15px] leading-relaxed text-soft italic">
                   [Ingredients of {product.name}, supplied by CSR.] They’ll appear around the jar once confirmed.
                 </p>
               )}

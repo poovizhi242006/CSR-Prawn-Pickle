@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } fr
 import heroVideoMp4 from '../../assets/hero-rise.mp4'
 import heroVideoWebm from '../../assets/hero-rise.webm'
 import heroImage from '../../assets/hero-spoon.webp'
+import heroCream from '../../assets/hero-spoon-cream.webp'
+import { useTheme } from '../../theme/theme'
 import { BRAND } from '../../data/site'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ButtonLink } from '../ui/Button'
@@ -33,7 +35,9 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
   const video = useRef<HTMLVideoElement>(null)
   const [phase, setPhase] = useState<VideoPhase>('waiting')
   const [skipVideo] = useState(saveData)
-  const showVideo = !reduce && !skipVideo && phase !== 'done'
+  // The rising-spoon video was shot on black; the cream theme shows its cream still instead.
+  const cream = useTheme() === 'light'
+  const showVideo = !reduce && !skipVideo && !cream && phase !== 'done'
   const visual = useRef<HTMLDivElement>(null)
   const arch = useRef<HTMLDivElement>(null)
   const text = useRef<HTMLDivElement>(null)
@@ -49,7 +53,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
       )
     }, 450)
     return () => window.clearTimeout(t)
-  }, [ready, phase])
+  }, [ready, phase, cream])
 
   // Scroll: the visual drifts up, settles smaller and dims; the headline lifts away.
   useEffect(() => {
@@ -132,10 +136,10 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
             {BRAND.intro}
           </p>
           <div className="h-fade h-f3 mt-9 flex flex-wrap gap-3.5">
-            <ButtonLink to="/collection" arrow>
+            <ButtonLink to="/collection" variant="ruby" arrow>
               Explore the collection
             </ButtonLink>
-            <ButtonLink to="/flavour-compass" variant="ghost">
+            <ButtonLink to="/flavour-compass" variant="rubyDark">
               Find your flavour
             </ButtonLink>
           </div>
@@ -149,9 +153,9 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
         <div className="h-visual" ref={visual}>
           <div className="h-arch" ref={arch}>
             <div className={`h-layer h-main ${showVideo ? 'is-playing' : ''}`} data-depth="9">
-              <img src={heroImage} alt="A brass spoon lifting glossy prawn pickle from an open glass jar, with a drip of chilli oil" fetchPriority="high" />
+              <img src={cream ? heroCream : heroImage} alt="A brass spoon lifting glossy prawn pickle from an open glass jar, with a drip of chilli oil" fetchPriority="high" />
               {/* Signature: the spoon rises out of the jar as the light comes up, then dissolves into the still photo above. */}
-              {!reduce && !skipVideo && (
+              {!reduce && !skipVideo && !cream && (
                 <video
                   ref={video}
                   className={`h-video ${phase === 'done' ? 'is-done' : ''}`}
@@ -200,7 +204,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
               <defs>
                 <path id="h-circ" d="M64 64 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0" />
               </defs>
-              <text fill="#B8B8B8" fontFamily="Manrope" fontSize="9.5" fontWeight="600" letterSpacing="3.2">
+              <text fill="var(--color-soft)" fontFamily="Manrope" fontSize="9.5" fontWeight="600" letterSpacing="3.2">
                 <textPath href="#h-circ">CSR PRAWN PICKLE · PREMIUM PRAWN PICKLES ·</textPath>
               </text>
             </svg>

@@ -23,7 +23,7 @@ export function Field({ label, error, hint, children }: FieldProps) {
       </label>
       {children(id, error || hint ? msg : undefined)}
       {(error || hint) && (
-        <span id={msg} className={`text-xs ${error ? 'text-[#ff8a8a]' : 'text-mute'}`} role={error ? 'alert' : undefined}>
+        <span id={msg} className={`text-xs ${error ? 'text-error' : 'text-mute'}`} role={error ? 'alert' : undefined}>
           {error || hint}
         </span>
       )}

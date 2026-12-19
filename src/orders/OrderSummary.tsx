@@ -8,7 +8,7 @@ type Props = { lines: CartLine[]; count: number; subtotal: number | null; compac
 export function OrderSummary({ lines, count, subtotal, compact, children }: Props) {
   return (
     <div className="relative overflow-hidden rounded-[28px] border border-crimson/60 bg-charcoal p-7 shadow-[0_30px_80px_-30px_rgba(139,0,0,0.45)]">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(181,18,27,0.22),transparent_65%)]" />
+      <div aria-hidden="true" className="theme-glow pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(181,18,27,0.22),transparent_65%)]" />
       <h2 className="relative font-serif text-3xl font-semibold">Your order</h2>
 
       {compact && (

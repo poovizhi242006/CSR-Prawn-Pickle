@@ -2,7 +2,7 @@ import { Container } from '../ui/Container'
 import { CONTACT } from '../../data/site'
 import { SectionHead } from './SectionHead'
 
-const icon = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: '#fff', strokeWidth: 1.6, 'aria-hidden': true } as const
+const icon = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true } as const
 
 const STEPS = [
   {
@@ -55,7 +55,7 @@ const LINES: { text: string; strong?: boolean; muted?: boolean }[] = [
 /** How Ordering Works: three steps joined by a drawing line, beside a live-building WhatsApp message. */
 export function OrderingSection() {
   return (
-    <section className="h-sec bg-[#0a0a0a]" id="ordering">
+    <section className="h-sec bg-deep" id="ordering">
       <Container>
         <SectionHead
           eyebrow="How ordering works"
@@ -81,7 +81,7 @@ export function OrderingSection() {
           </div>
 
           <div className="h-phone h-rv h-d2" data-reveal role="img" aria-label="Example WhatsApp order message">
-            <div className="flex items-center gap-2.5 border-b border-[#222] px-1.5 pt-2 pb-3.5">
+            <div className="flex items-center gap-2.5 border-b border-line px-1.5 pt-2 pb-3.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-crimson font-serif text-xs font-bold">CSR</span>
               <div>
                 <div className="text-sm font-semibold">CSR Prawn Pickle</div>

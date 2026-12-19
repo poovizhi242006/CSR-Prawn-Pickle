@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
-type Variant = 'primary' | 'ghost' | 'dark'
+type Variant = 'primary' | 'ghost' | 'dark' | 'ruby' | 'rubyDark'
 
 const base =
   'group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-8 py-4 text-[15px] font-semibold fx disabled:cursor-default disabled:opacity-60'
@@ -12,6 +12,9 @@ const variants: Record<Variant, string> = {
     'fx-solid bg-crimson-hi text-white hover:bg-[#c0141e] before:absolute before:inset-y-0 before:-left-[60%] before:w-[45%] before:-skew-x-[18deg] before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-[left] before:duration-700 before:ease-brand hover:before:left-[120%]',
   ghost: 'fx-line border border-white/60 text-white',
   dark: 'fx-dark bg-ink text-white hover:bg-black',
+  // Ruby glass (see index.css .rg / .rg-dark)
+  ruby: 'rg',
+  rubyDark: 'rg-dark',
 }
 
 const Arrow = () => (

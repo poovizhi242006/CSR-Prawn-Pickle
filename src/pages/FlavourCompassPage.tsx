@@ -21,6 +21,7 @@ import { FLAVOURS, type FlavourId } from '../data/flavours'
 import { HEAT_LEVELS, type HeatLevel } from '../data/heat'
 import { formatPrice, PRODUCTS } from '../data/products'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { themedSrc, useTheme } from '../theme/theme'
 
 const QUESTIONS = ['How much heat can you handle?', 'Prawn, seafood or chicken?', 'Which flavour calls you?', 'What will you eat it with?']
 const RESULT = 4
@@ -51,6 +52,7 @@ const shareText = (name: string, score: number, url: string) =>
   `My CSR Flavour Compass points to ${name}${score >= STRONG ? ` (${score}% match)` : ''}. Find yours: ${url}`
 
 export default function FlavourCompassPage() {
+  const theme = useTheme()
   const reduce = useReducedMotion()
   const [params, setParams] = useSearchParams()
   const [initial] = useState(() => answersFromParams(params))
@@ -174,7 +176,7 @@ export default function FlavourCompassPage() {
                   </span>
                   <div className="flex gap-2" aria-hidden="true">
                     {QUESTIONS.map((_, i) => (
-                      <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-crimson-hi' : 'bg-[#2a2a2a]'}`} />
+                      <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-crimson-hi' : 'bg-line'}`} />
                     ))}
                   </div>
                   <h2 className="mt-2 font-serif text-4xl leading-tight font-semibold sm:text-5xl">{QUESTIONS[step]}</h2>
@@ -226,9 +228,9 @@ export default function FlavourCompassPage() {
                         aria-pressed={answers.type === t.id}
                         onClick={() => answer({ type: t.id }, t.angle)}
                       >
-                        <span className="relative block aspect-[4/3] overflow-hidden bg-[#151111]">
+                        <span className="relative block aspect-[4/3] overflow-hidden bg-photo">
                           {t.img ? (
-                            <img src={t.img} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                            <img src={themedSrc(t.img, theme)} alt="" className="absolute inset-0 h-full w-full object-cover" />
                           ) : (
                             <span className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle,rgba(139,0,0,0.35),transparent_65%)] font-serif text-6xl text-blush">?</span>
                           )}

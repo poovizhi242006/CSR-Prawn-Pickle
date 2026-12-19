@@ -1,5 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import heroSpoon from '../assets/hero-spoon.webp'
+import heroCream from '../assets/hero-spoon-cream.webp'
+import { useTheme } from '../theme/theme'
 import { ProductImage } from '../components/product/ProductImage'
 import '../components/story/story.css'
 import { ButtonLink } from '../components/ui/Button'
@@ -62,13 +64,14 @@ function useThread(journey: RefObject<HTMLElement | null>) {
 
 function IllustrativeTag() {
   return (
-    <span className="absolute top-3 left-3 z-[2] rounded-full bg-black/60 px-3 py-1 text-[10px] font-semibold tracking-[1.5px] text-soft uppercase backdrop-blur">
+    <span className="dark-island absolute top-3 left-3 z-[2] rounded-full bg-black/60 px-3 py-1 text-[10px] font-semibold tracking-[1.5px] text-soft uppercase backdrop-blur">
       Illustrative image
     </span>
   )
 }
 
 export default function OurStoryPage() {
+  const theme = useTheme()
   const page = useRef<HTMLDivElement>(null)
   const journey = useRef<HTMLOListElement>(null)
   useReveal(page)
@@ -93,7 +96,7 @@ export default function OurStoryPage() {
             </a>
           </div>
           <figure className="st-hero-photo">
-            <img src={heroSpoon} alt="A spoonful of crimson prawn pickle lifted from the jar" />
+            <img src={theme === 'light' ? heroCream : heroSpoon} alt="A spoonful of crimson prawn pickle lifted from the jar" />
             <IllustrativeTag />
           </figure>
         </Container>

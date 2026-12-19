@@ -7,7 +7,7 @@ import { Container } from '../ui/Container'
 import { SectionHead } from './SectionHead'
 
 const Arrow = ({ dir }: { dir: 'left' | 'right' }) => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.6" aria-hidden="true">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
     <path d={dir === 'left' ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'} />
   </svg>
 )

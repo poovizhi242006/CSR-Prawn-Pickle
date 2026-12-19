@@ -67,7 +67,7 @@ export default function ProfilePage() {
             {user.photoURL ? (
               <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="h-24 w-24 rounded-full border border-burgundy object-cover" />
             ) : (
-              <span aria-hidden="true" className="flex h-24 w-24 items-center justify-center rounded-full bg-crimson font-serif text-4xl font-semibold shadow-[0_0_0_6px_#1a1a1a,0_0_0_7px_#5c001e]">
+              <span aria-hidden="true" className="flex h-24 w-24 items-center justify-center rounded-full bg-crimson font-serif text-4xl font-semibold shadow-[0_0_0_6px_var(--color-charcoal),0_0_0_7px_#5c001e]">
                 {initial}
               </span>
             )}

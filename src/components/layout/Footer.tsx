@@ -7,7 +7,7 @@ const YEAR = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-line bg-[#050505] pt-20 pb-9">
+    <footer className="dark-island overflow-hidden border-t border-line bg-[#050505] pt-20 pb-9">
       <Container>
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
@@ -63,7 +63,7 @@ export function Footer() {
           CSR Prawn
         </p>
 
-        <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-[#1a1a1a] pt-6 text-[13px] text-mute">
+        <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[13px] text-mute">
           <span>© {YEAR} {BRAND.name}</span>
           <span>Prices are estimates until confirmed on WhatsApp.</span>
         </div>

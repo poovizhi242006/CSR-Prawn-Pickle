@@ -6,7 +6,7 @@
   background:
     radial-gradient(ellipse at 22% 40%, rgba(92, 0, 30, 0.5), transparent 60%),
     radial-gradient(ellipse at 90% 100%, rgba(139, 0, 0, 0.18), transparent 55%),
-    #0a0a0a;
+    var(--color-deep);
 }
 
 .fc-grid {
@@ -37,7 +37,7 @@
 
 /* Flavour points are only clickable on the flavour step. */
 .fc-dial .h-pt:disabled { cursor: default; opacity: 0.55; }
-.fc-dial .h-pt:disabled:hover { border-color: #3a3a3a; transform: translate(-50%, -50%); }
+.fc-dial .h-pt:disabled:hover { border-color: var(--color-line-2); transform: translate(-50%, -50%); }
 .fc-dial .h-pt[aria-pressed='true']:disabled { opacity: 1; }
 
 /* The needle spins harder for the final reveal. */
@@ -110,7 +110,7 @@
 .fc-heat .col {
   width: 100%;
   border-radius: 12px 12px 6px 6px;
-  background: #222;
+  background: var(--color-line);
   height: var(--h);
   transition: background 0.45s var(--ease-brand), box-shadow 0.45s var(--ease-brand), transform 0.3s var(--ease-brand);
 }
@@ -119,15 +119,15 @@
   background: linear-gradient(to top, #5c001e, #b5121b);
   box-shadow: 0 0 calc(var(--lvl) * 6px) rgba(181, 18, 27, 0.45);
 }
-.fc-heat button:focus-visible .col { outline: 2px solid #fff; outline-offset: 3px; }
+.fc-heat button:focus-visible .col { outline: 2px solid var(--color-white); outline-offset: 3px; }
 
 /* Option cards (type, meal). */
 .fc-option {
   position: relative;
   overflow: hidden;
   border-radius: 22px;
-  border: 1px solid #2a2a2a;
-  background: #141414;
+  border: 1px solid var(--color-line);
+  background: var(--color-charcoal);
   text-align: left;
   transition: border-color 0.35s, transform 0.35s var(--ease-brand), box-shadow 0.35s;
   cursor: pointer;
@@ -160,3 +160,12 @@
   .fc-seal.is-on { opacity: 1; }
   .fc-searching { display: none; }
 }
+
+/* Cream theme: softer, warmer glows. */
+:root[data-theme='light'] .fc-page {
+  background:
+    radial-gradient(ellipse at 22% 40%, rgba(181, 18, 27, 0.1), transparent 60%),
+    radial-gradient(ellipse at 90% 100%, rgba(181, 18, 27, 0.06), transparent 55%),
+    var(--color-deep);
+}
+:root[data-theme='light'] .fc-glow { background: radial-gradient(circle, rgba(181, 18, 27, 0.32), rgba(139, 0, 0, 0.1) 45%, transparent 68%); }

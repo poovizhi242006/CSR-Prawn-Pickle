@@ -14,29 +14,31 @@
 .ct-wa-rings i:nth-child(3) { animation-delay: 3s }
 @keyframes ct-ring { from { transform: scale(1); opacity: 0.9 } to { transform: scale(7); opacity: 0 } }
 
-.ct-wa-btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 26px; border-radius: 999px; background: #0d0d0d; color: #fff; font-weight: 600; font-size: 15px; transition: transform 0.35s var(--ease-brand), box-shadow 0.35s, background 0.35s }
+.ct-wa-btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 26px; border-radius: 999px; background: var(--color-ink); color: var(--color-white); font-weight: 600; font-size: 15px; transition: transform 0.35s var(--ease-brand), box-shadow 0.35s, background 0.35s }
 .ct-wa-btn:hover { background: #000 }
 .ct-wa-btn span:last-child { transition: transform 0.3s var(--ease-brand) }
 .ct-wa-btn:hover span:last-child { transform: translateX(4px) }
 
 /* Detail tiles */
-.ct-tile { position: relative; display: flex; align-items: flex-start; gap: 16px; padding: 22px; border-radius: 22px; background: #1a1a1a; border: 1px solid #2a2a2a; transition: border-color 0.35s, transform 0.35s var(--ease-brand), box-shadow 0.35s }
+.ct-tile { position: relative; display: flex; align-items: flex-start; gap: 16px; padding: 22px; border-radius: 22px; background: var(--color-charcoal); border: 1px solid var(--color-line); transition: border-color 0.35s, transform 0.35s var(--ease-brand), box-shadow 0.35s }
 .ct-tile.is-link:hover { border-color: rgba(181, 18, 27, 0.6); transform: translateY(-3px); box-shadow: 0 20px 50px -24px rgba(139, 0, 0, 0.7) }
 .ct-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: #b5121b; background: rgba(139, 0, 0, 0.14); border: 1px solid rgba(181, 18, 27, 0.35); transition: background 0.35s, color 0.35s }
-.ct-tile.is-link:hover .ct-icon { background: #b5121b; color: #fff }
-.ct-arrow { position: absolute; right: 20px; top: 20px; color: #8a8a8a; transition: transform 0.3s var(--ease-brand), color 0.3s }
-.ct-tile.is-link:hover .ct-arrow { transform: translateX(4px); color: #fff }
+.ct-tile.is-link:hover .ct-icon { background: #b5121b; color: var(--color-white) }
+.ct-arrow { position: absolute; right: 20px; top: 20px; color: var(--color-mute); transition: transform 0.3s var(--ease-brand), color 0.3s }
+.ct-tile.is-link:hover .ct-arrow { transform: translateX(4px); color: var(--color-white) }
 
-.ct-social { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #2a2a2a; font-size: 12px; font-weight: 700; color: #b8b8b8; transition: border-color 0.3s, color 0.3s, background 0.3s }
-.ct-social:hover { border-color: #b5121b; color: #fff; background: rgba(181, 18, 27, 0.15) }
+.ct-social { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--color-line); font-size: 12px; font-weight: 700; color: var(--color-soft); transition: border-color 0.3s, color 0.3s, background 0.3s }
+.ct-social:hover { border-color: #b5121b; color: var(--color-white); background: rgba(181, 18, 27, 0.15) }
 
 /* Message form */
-.ct-form { padding: clamp(28px, 4vw, 48px); border-radius: 28px; background: linear-gradient(180deg, #161616, #111); border: 1px solid #2a2a2a; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03) }
-.ct-chip { cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 1px solid #2a2a2a; background: #1a1a1a; font-size: 13px; color: #b8b8b8; transition: border-color 0.3s, background 0.3s, color 0.3s }
-.ct-chip:hover { border-color: #5c001e; color: #fff }
-.ct-chip.is-on { border-color: #b5121b; background: rgba(181, 18, 27, 0.16); color: #fff }
-.ct-chip:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: 3px }
+.ct-form { padding: clamp(28px, 4vw, 48px); border-radius: 28px; background: linear-gradient(180deg, var(--color-charcoal), var(--color-deep)); border: 1px solid var(--color-line); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-white) 3%, transparent) }
+.ct-chip { cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-charcoal); font-size: 13px; color: var(--color-soft); transition: border-color 0.3s, background 0.3s, color 0.3s }
+.ct-chip:hover { border-color: #5c001e; color: var(--color-white) }
+.ct-chip.is-on { border-color: #b5121b; background: rgba(181, 18, 27, 0.16); color: var(--color-white) }
+.ct-chip:has(input:focus-visible) { outline: 2px solid var(--color-white); outline-offset: 3px }
 
 @media (prefers-reduced-motion: reduce) {
   .ct-wa-rings i { animation: none; opacity: 0 }
 }
+
+:root[data-theme='light'] .ct-glow { opacity: 0.3 }

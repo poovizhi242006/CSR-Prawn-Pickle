@@ -150,7 +150,7 @@ export default function ProductDetailsPage() {
       </section>
 
       {/* The Story Behind the Jar */}
-      <section className="border-y border-line bg-[#0a0a0a] py-24">
+      <section className="border-y border-line bg-deep py-24">
         <Container>
           <Eyebrow>The story behind the jar</Eyebrow>
           <h2 className="mt-5 mb-12 font-serif text-5xl leading-none font-semibold">

@@ -141,7 +141,7 @@ export default function CheckoutPage() {
                 </button>
                 <p className="text-center text-xs leading-relaxed text-soft">WhatsApp opens with your order typed in. Just press send.</p>
                 {!hasWhatsAppNumber && (
-                  <p className="rounded-2xl border border-dashed border-[#555] px-4 py-3 text-center text-xs text-soft">
+                  <p className="rounded-2xl border border-dashed border-ghost px-4 py-3 text-center text-xs text-soft">
                     [WHATSAPP NUMBER] not set yet. Until it is, WhatsApp will ask who to send the message to.
                   </p>
                 )}

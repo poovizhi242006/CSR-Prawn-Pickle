@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { STORY_CHAPTERS } from '../../data/story'
+import { themedSrc, useTheme } from '../../theme/theme'
 import { ButtonLink } from '../ui/Button'
 import { Container } from '../ui/Container'
 import { SectionHead } from './SectionHead'
@@ -15,6 +16,7 @@ const CHAPTERS = [
 
 /** Our Story: the photo stays put while short chapters scroll past and light up. */
 export function StorySection() {
+  const theme = useTheme()
   const [current, setCurrent] = useState(0)
   const [shown, setShown] = useState(0)
   const [out, setOut] = useState(false)
@@ -66,7 +68,7 @@ export function StorySection() {
             <div className="h-story-photos">
               {CHAPTERS.map((c, i) =>
                 c.image ? (
-                  <img key={c.n} src={c.image} alt="" loading="lazy" className={i === current ? 'is-on' : ''} />
+                  <img key={c.n} src={themedSrc(c.image, theme)} alt="" loading="lazy" className={i === current ? 'is-on' : ''} />
                 ) : null,
               )}
               <span className="h-story-tag">Illustrative image</span>
