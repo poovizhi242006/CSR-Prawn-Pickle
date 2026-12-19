@@ -50,7 +50,7 @@
 
 /* Dark islands: crimson, burgundy and black surfaces keep the original light-on-dark
    colours inside them in either theme (button text, badges, the burgundy CTA band…). */
-:root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .ct-wa, .dark-island) {
+:root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .ct-wa, .st-note, .h-story-tag, .dark-island) {
   --color-ink: #0D0D0D;
   --color-charcoal: #1A1A1A;
   --color-line: #2A2A2A;
@@ -66,7 +66,7 @@
   html {
     scroll-behavior: smooth;
   }
-  :root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .ct-wa, .dark-island) {
+  :root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .ct-wa, .st-note, .h-story-tag, .dark-island) {
     color: #fff;
   }
   body {

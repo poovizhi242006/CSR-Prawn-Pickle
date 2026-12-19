@@ -95,3 +95,7 @@
 
 /* The arch's curved top would clip the "Illustrative image" tag, so it sits at the bottom instead. */
 .st-hero-photo > span { top: auto; bottom: 16px; left: 50%; transform: translateX(-50%); white-space: nowrap }
+
+/* Cream theme: the founder note keeps its burgundy box with warm cream lettering. */
+:root[data-theme='light'] .st-note { color: #FEEEE1; }
+:root[data-theme='light'] .st-note .text-blush\/80 { color: rgba(254, 238, 225, 0.75); }

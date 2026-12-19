@@ -40,5 +40,6 @@ export const useTheme = () => useSyncExternalStore(subscribe, getTheme, () => 'l
 export function themedSrc(src: string | undefined, theme: Theme) {
   if (!src || theme === 'dark') return src
   if (src === heroSpoon) return heroCream
+  if (src === '/story/coast.webp') return '/story/coast-cream.webp'
   return src.replace(/^\/products\//, '/products-cream/').replace(/^\/meals\//, '/meals-cream/')
 }
