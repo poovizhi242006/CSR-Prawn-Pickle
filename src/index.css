@@ -50,7 +50,7 @@
 
 /* Dark islands: crimson, burgundy and black surfaces keep the original light-on-dark
    colours inside them in either theme (button text, badges, the burgundy CTA band…). */
-:root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .rg, .rg-dark, .auth-primary, .h-cta, .h-phone, .ct-wa, .dark-island) {
+:root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .h-phone, .ct-wa, .dark-island) {
   --color-ink: #0D0D0D;
   --color-charcoal: #1A1A1A;
   --color-line: #2A2A2A;
@@ -66,7 +66,7 @@
   html {
     scroll-behavior: smooth;
   }
-  :root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .rg, .rg-dark, .auth-primary, .h-cta, .h-phone, .ct-wa, .dark-island) {
+  :root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .h-phone, .ct-wa, .dark-island) {
     color: #fff;
   }
   body {
@@ -123,92 +123,38 @@
 }
 
 /* ==========================================================================
-   Premium button interactions — one reusable system for the whole site.
-   .fx        every interactive button (lift, press, focus ring)
-   .fx-solid  crimson filled buttons (soft glow that deepens on hover)
-   .fx-dark   black buttons sitting on crimson (crimson-rim glow)
-   .fx-line   outline buttons (border glows, faint crimson light inside)
-   .fx-icon   round icon buttons (circular glow, gentle icon nudge)
-   .fx-sweep  adds the crimson light sweep to buttons that do not have one
-   Only transitions are used, never `animation`, so entrance animations on
-   the same elements keep working. Selectors use the element name so they
-   outrank single-class reveal rules while keeping their opacity/transform
-   transitions in the list.
+   Button interactions — clean and glow-free, reusable across the site.
+   .fx        gentle lift on hover, press on click, clear keyboard focus
+   .fx-line   outline buttons: border turns crimson on hover
+   .fx-icon   round icon buttons: border turns crimson, icon nudges
+   .fx-sweep  light sweep across crimson buttons that lack one
+   Transitions only (never `animation`), so entrance animations keep working.
    ========================================================================== */
 :is(a, button, span).fx {
   transition:
-    box-shadow 0.35s var(--ease-brand),
-    translate 0.35s var(--ease-brand),
-    scale 0.35s var(--ease-brand),
-    background-color 0.35s var(--ease-brand),
-    border-color 0.35s var(--ease-brand),
-    color 0.35s var(--ease-brand),
+    translate 0.3s var(--ease-brand),
+    scale 0.3s var(--ease-brand),
+    background-color 0.3s var(--ease-brand),
+    border-color 0.3s var(--ease-brand),
+    color 0.3s var(--ease-brand),
     opacity 0.9s var(--ease-brand),
     transform 0.9s var(--ease-brand);
   -webkit-tap-highlight-color: transparent;
 }
 :is(a, button).fx:active:not(:disabled) { translate: 0 0; scale: 0.97; transition-duration: 0.12s; }
-:is(a, button).fx:focus-visible {
-  outline: 2px solid var(--color-white);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(181, 18, 27, 0.45), 0 0 28px -4px rgba(181, 18, 27, 0.8);
-}
-
-/* Filled crimson */
-:is(a, button).fx-solid:not(:disabled) {
-  box-shadow: 0 0 0 1px rgba(214, 32, 42, 0.35), 0 8px 24px -10px rgba(181, 18, 27, 0.75);
-}
-/* Black on crimson */
-:is(a, button).fx-dark:not(:disabled) {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 10px 28px -12px rgba(0, 0, 0, 0.8);
-}
+:is(a, button).fx:focus-visible { outline: 2px solid var(--color-white); outline-offset: 3px; }
 
 @media (hover: hover) {
-  :is(a, button).fx:hover:not(:disabled) { translate: 0 -2px; scale: 1.02; }
-  :is(a, button).fx-icon:hover:not(:disabled) { translate: 0 0; scale: 1.06; }
-
-  :is(a, button).fx-solid:hover:not(:disabled) {
-    box-shadow:
-      0 0 0 1px rgba(236, 52, 60, 0.55),
-      0 14px 34px -10px rgba(181, 18, 27, 0.95),
-      0 0 42px -8px rgba(214, 32, 42, 0.6);
-  }
-  :is(a, button).fx-dark:hover:not(:disabled) {
-    box-shadow:
-      0 0 0 1px rgba(255, 90, 90, 0.35),
-      0 16px 38px -12px rgba(0, 0, 0, 0.9),
-      0 0 36px -6px rgba(255, 60, 60, 0.4);
-  }
-  :is(a, button).fx-line:hover:not(:disabled) {
-    border-color: #b5121b;
-    background-color: rgba(181, 18, 27, 0.1);
-    color: var(--color-white);
-    box-shadow:
-      0 0 0 1px rgba(181, 18, 27, 0.4),
-      0 0 26px -6px rgba(181, 18, 27, 0.75),
-      inset 0 0 18px rgba(181, 18, 27, 0.2);
-  }
-  :is(a, button).fx-icon:hover:not(:disabled) {
-    border-color: #b5121b;
-    background-color: rgba(181, 18, 27, 0.12);
-    color: var(--color-white);
-    box-shadow: 0 0 22px -4px rgba(181, 18, 27, 0.8), inset 0 0 12px rgba(181, 18, 27, 0.25);
-  }
-  /* "View details" inside a whole-card link glows when the card is hovered */
-  .group:hover .fx-card-btn {
-    background-color: #c0141e;
-    box-shadow: 0 0 0 1px rgba(236, 52, 60, 0.5), 0 10px 28px -10px rgba(181, 18, 27, 0.95), 0 0 34px -8px rgba(214, 32, 42, 0.55);
-  }
-}
-.fx-card-btn { transition: background-color 0.35s var(--ease-brand), box-shadow 0.35s var(--ease-brand); }
-
-/* Icons and arrows inside buttons move a little */
-.fx-icon svg { transition: translate 0.35s var(--ease-brand), scale 0.35s var(--ease-brand); }
-@media (hover: hover) {
-  .fx-icon:hover:not(:disabled) svg { scale: 1.1; }
+  :is(a, button).fx:hover:not(:disabled) { translate: 0 -2px; }
+  :is(a, button).fx-icon:hover:not(:disabled) { translate: 0 0; border-color: #b5121b; color: var(--color-white); }
+  :is(a, button).fx-line:hover:not(:disabled) { border-color: #b5121b; color: var(--color-white); }
+  .group:hover .fx-card-btn { background-color: #c0141e; }
   .fx:hover .fx-arrow { translate: 4px 0; }
+  .fx-icon:hover:not(:disabled) svg { scale: 1.08; }
 }
-.fx-arrow { display: inline-block; transition: translate 0.35s var(--ease-brand); }
+.fx-card-btn { transition: background-color 0.3s var(--ease-brand); }
+.fx-arrow { display: inline-block; transition: translate 0.3s var(--ease-brand); }
+.fx-icon svg { transition: scale 0.3s var(--ease-brand), rotate 0.5s var(--ease-brand); }
 .fx-icon:active:not(:disabled) { scale: 0.92; }
 
 /* Light sweep for crimson buttons that lack one */
@@ -231,151 +177,6 @@
 @media (prefers-reduced-motion: reduce) {
   :is(a, button).fx, :is(a, button).fx:hover, :is(a, button).fx:active, .fx-icon svg, .fx-arrow { translate: none !important; scale: none !important; }
   .fx-sweep::after { display: none; }
-}
-
-/* ==========================================================================
-   Ruby glass buttons — a polished, lit-from-within glass pill.
-   .rg        primary: bright ruby glass
-   .rg-dark   secondary: smoked ruby glass with a lit crimson outline
-   Layers: base gradient body · inset rim light + bevels · ::before curved
-   top gloss · ::after moving reflection (hover). Transitions only.
-   ========================================================================== */
-:is(a, button).rg,
-:is(a, button).rg-dark {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 999px;
-  color: #fff6ef;
-  letter-spacing: 0.2px;
-  text-shadow: 0 1px 1px rgba(40, 0, 6, 0.55);
-}
-:is(a, button).rg {
-  border: 1px solid rgba(255, 128, 128, 0.55);
-  background:
-    radial-gradient(120% 95% at 50% 125%, rgba(255, 74, 74, 0.6), transparent 62%),
-    linear-gradient(180deg, #d01a24 0%, #b5121b 38%, #8b0000 72%, #5c001e 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 226, 222, 0.6),
-    inset 0 0 0 1px rgba(255, 70, 70, 0.35),
-    inset 0 -7px 14px rgba(50, 0, 10, 0.6),
-    0 0 0 1px #2a0008,
-    0 12px 22px -8px rgba(0, 0, 0, 0.9),
-    0 0 26px -6px rgba(181, 18, 27, 0.55);
-}
-:is(a, button).rg-dark {
-  border: 1px solid rgba(181, 18, 27, 0.75);
-  background:
-    radial-gradient(120% 95% at 50% 125%, rgba(181, 18, 27, 0.35), transparent 62%),
-    linear-gradient(180deg, #3d0712 0%, #22030a 45%, #120105 75%, #0d0d0d 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 170, 170, 0.28),
-    inset 0 0 0 1px rgba(181, 18, 27, 0.35),
-    inset 0 -6px 12px rgba(0, 0, 0, 0.7),
-    0 0 0 1px #1a0005,
-    0 12px 22px -8px rgba(0, 0, 0, 0.9),
-    0 0 20px -8px rgba(181, 18, 27, 0.45);
-}
-
-/* Curved glass highlight across the top half */
-:is(a, button):is(.rg, .rg-dark)::before {
-  content: "";
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 2px;
-  height: 44%;
-  border-radius: 999px 999px 50% 50% / 999px 999px 26% 26%;
-  background: linear-gradient(180deg, rgba(255, 238, 230, 0.42), rgba(255, 220, 210, 0.08) 55%, transparent 90%);
-  opacity: 0.8;
-  pointer-events: none;
-  z-index: -1;
-  transition: opacity 0.4s var(--ease-brand);
-}
-:is(a, button).rg-dark::before { background: linear-gradient(180deg, rgba(255, 200, 200, 0.22), rgba(255, 255, 255, 0.03) 85%, transparent); }
-
-/* Moving reflection that glides across the glass on hover */
-:is(a, button):is(.rg, .rg-dark)::after {
-  content: "";
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: -45%;
-  width: 32%;
-  transform: skewX(-20deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 236, 230, 0.4) 50%, transparent);
-  opacity: 0;
-  pointer-events: none;
-  z-index: -1;
-  transition: left 0.9s var(--ease-brand), opacity 0.3s;
-}
-
-@media (hover: hover) {
-  :is(a, button).rg:hover {
-    color: #fff;
-    text-shadow: 0 1px 1px rgba(40, 0, 6, 0.5), 0 0 10px rgba(255, 210, 200, 0.45);
-    border-color: rgba(255, 160, 160, 0.8);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 236, 232, 0.75),
-      inset 0 0 0 1px rgba(255, 96, 96, 0.7),
-      inset 0 0 18px rgba(255, 70, 70, 0.35),
-      inset 0 -7px 14px rgba(50, 0, 10, 0.55),
-      0 0 0 1px #2a0008,
-      0 18px 28px -10px rgba(0, 0, 0, 0.95),
-      0 0 40px -6px rgba(214, 32, 42, 0.75);
-  }
-  :is(a, button).rg-dark:hover {
-    color: #fff;
-    text-shadow: 0 0 10px rgba(255, 190, 180, 0.4);
-    border-color: #d6202a;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 180, 180, 0.4),
-      inset 0 0 0 1px rgba(214, 32, 42, 0.6),
-      inset 0 0 18px rgba(181, 18, 27, 0.35),
-      inset 0 -6px 12px rgba(0, 0, 0, 0.6),
-      0 0 0 1px #1a0005,
-      0 18px 28px -10px rgba(0, 0, 0, 0.95),
-      0 0 32px -6px rgba(214, 32, 42, 0.6);
-  }
-  :is(a, button):is(.rg, .rg-dark):hover::after { left: 125%; opacity: 1; }
-  :is(a, button):is(.rg, .rg-dark):hover::before { opacity: 1; }
-}
-
-/* Pressed glass: sinks a touch and glows brighter inside */
-:is(a, button).rg:active {
-  box-shadow:
-    inset 0 2px 6px rgba(50, 0, 10, 0.55),
-    inset 0 0 0 1px rgba(255, 110, 110, 0.85),
-    inset 0 0 26px rgba(255, 90, 90, 0.55),
-    0 0 0 1px #2a0008,
-    0 6px 14px -6px rgba(0, 0, 0, 0.9),
-    0 0 30px -6px rgba(214, 32, 42, 0.7);
-}
-:is(a, button).rg-dark:active {
-  box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.6),
-    inset 0 0 0 1px rgba(214, 32, 42, 0.8),
-    inset 0 0 24px rgba(181, 18, 27, 0.5),
-    0 0 0 1px #1a0005,
-    0 6px 14px -6px rgba(0, 0, 0, 0.9);
-}
-:is(a, button):is(.rg, .rg-dark):focus-visible {
-  outline: 2px solid var(--color-white);
-  outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  :is(a, button):is(.rg, .rg-dark)::after { display: none; }
-}
-
-/* On cream, glass and glow shadows are lighter so nothing looks heavy. */
-:root[data-theme='light'] :is(a, button).rg:not(:hover):not(:active) {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 226, 222, 0.6),
-    inset 0 0 0 1px rgba(255, 70, 70, 0.35),
-    inset 0 -7px 14px rgba(50, 0, 10, 0.5),
-    0 0 0 1px rgba(92, 0, 30, 0.6),
-    0 10px 20px -8px rgba(92, 0, 30, 0.45),
-    0 0 22px -8px rgba(181, 18, 27, 0.45);
 }
 
 /* Theme switch button: sun / moon swap */
