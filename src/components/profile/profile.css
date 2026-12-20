@@ -220,15 +220,15 @@
 .pf-member .band-top {
   position: relative;
   height: 118px;
-  /* Dark theme: a soft dusty wine that sits gently on the black page. */
+  /* Dark theme: a soft crimson, in the brand's red family but gentler than the buttons. */
   background:
-    radial-gradient(90% 130% at 50% 0%, rgba(242, 214, 220, 0.14), transparent 70%),
-    linear-gradient(160deg, #6a3440, #4a2530);
+    radial-gradient(90% 130% at 50% 0%, rgba(214, 70, 78, 0.32), transparent 70%),
+    linear-gradient(160deg, #76202a, #4a121b);
 }
 .pf-member .band-top { color: #f6e2e5; }
 .pf-member .band-top svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.2; }
 .pf-member .band-bottom {
-  background: linear-gradient(160deg, #4a2530, #6a3440);
+  background: linear-gradient(160deg, #4a121b, #76202a);
   color: #f6e2e5;
 }
 .pf-member .pf-avatar { margin-top: -66px; }
