@@ -1,6 +1,7 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import { rememberSteps, restoreSteps } from '../orders/stepsInPlace'
 import { useCart } from '../cart/useCart'
 import { ProductImage } from '../components/product/ProductImage'
 import { ButtonLink } from '../components/ui/Button'
@@ -33,6 +34,14 @@ export default function CheckoutPage() {
   const uid = user?.uid ?? ''
 
   const [step, setStep] = useState<'details' | 'review'>('details')
+  // Moving between Delivery details and Review keeps the progress tracker where it was on screen.
+  // (Skips the first render: arriving from the cart is handled by the page-change scroll.)
+  const stepShown = useRef(false)
+  useLayoutEffect(() => {
+    if (stepShown.current) restoreSteps()
+    stepShown.current = true
+  }, [step])
+
   const [d, setD] = useState<CustomerDetails>(() => (uid && loadDetails(uid)) || { ...EMPTY_DETAILS, name: user?.displayName ?? '' })
   const [remember, setRemember] = useState(true)
   const [errors, setErrors] = useState<DetailErrors>({})
@@ -94,13 +103,13 @@ export default function CheckoutPage() {
     e.preventDefault()
     if (!check()) return
     setD(cleanDetails(d))
+    rememberSteps()
     setStep('review')
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }
 
   const editDetails = () => {
+    rememberSteps()
     setStep('details')
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }
 
   const keepDetails = (details: CustomerDetails) => {

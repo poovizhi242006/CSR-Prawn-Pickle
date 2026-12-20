@@ -1,6 +1,6 @@
 import { collection, limit, onSnapshot, orderBy, query } from 'firebase/firestore'
-import { useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
 import { db } from '../../lib/firebase'
 import { chime, systemNotify } from '../../orders/liveNotify'
@@ -19,20 +19,13 @@ export function LiveOrderAlert() {
   const { user } = useAuth()
   const uid = user?.uid
   const navigate = useNavigate()
-  const { pathname } = useLocation()
-  const path = useRef(pathname)
   const [queue, setQueue] = useState<Alert[]>([])
   const [leaving, setLeaving] = useState(false)
-
-  useEffect(() => {
-    path.current = pathname
-  }, [pathname])
 
   useEffect(() => {
     if (!uid) return
     const seen = new Set<string>()
     let baseline = false
-    const timers: number[] = []
     const unsub = onSnapshot(
       query(collection(db, 'users', uid, 'notifications'), orderBy('createdAt', 'desc'), limit(10)),
       { includeMetadataChanges: true },
@@ -44,6 +37,8 @@ export function LiveOrderAlert() {
           seen.add(d.id)
           const x = d.data()
           if (!baseline || x.read === true) continue
+          // A new order already has its full-screen confirmation: only status changes pop up.
+          if (x.kind === 'placed') continue
           fresh.push({
             id: d.id,
             orderId: String(x.orderId ?? ''),
@@ -54,24 +49,15 @@ export function LiveOrderAlert() {
         }
         baseline = true
         if (fresh.length === 0) return
-        // Let the full-screen confirmation play first.
-        const delay = path.current.startsWith('/order-placed') ? 2600 : 0
-        timers.push(
-          window.setTimeout(() => {
-            chime()
-            for (const a of fresh) {
-              if (document.hidden) systemNotify(a.title, [a.message, a.items.join(', ')].filter(Boolean).join('\n'), a.id, () => navigate(`/orders?order=${encodeURIComponent(a.orderId)}`))
-            }
-            setQueue((q) => [...q, ...fresh])
-          }, delay),
-        )
+        chime()
+        for (const a of fresh) {
+          if (document.hidden) systemNotify(a.title, [a.message, a.items.join(', ')].filter(Boolean).join('\n'), a.id, () => navigate(`/orders?order=${encodeURIComponent(a.orderId)}`))
+        }
+        setQueue((q) => [...q, ...fresh])
       },
       () => {},
     )
-    return () => {
-      unsub()
-      timers.forEach(clearTimeout)
-    }
+    return unsub
   }, [uid, navigate])
 
   const current = queue[0]

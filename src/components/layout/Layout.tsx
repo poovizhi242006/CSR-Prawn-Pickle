@@ -1,17 +1,28 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { rememberSteps, restoreSteps } from '../../orders/stepsInPlace'
 import { Footer } from './Footer'
 import { LiveOrderAlert } from './LiveOrderAlert'
 import { Navbar } from './Navbar'
 
-/** Scroll to the top on page change, or to the #section when the link has one. */
+/**
+ * Scroll to the top on page change, or to the #section when the link has one.
+ * Between order steps (cart → checkout → sent) the progress tracker stays where it was on screen.
+ */
 function useScrollOnNavigate() {
   const { pathname, hash } = useLocation()
+  // Note the tracker's place on every click, before any page change the click causes.
   useEffect(() => {
+    document.addEventListener('click', rememberSteps, true)
+    return () => document.removeEventListener('click', rememberSteps, true)
+  }, [])
+  // Before paint, so the new page never shows at the old scroll position first.
+  useLayoutEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView()
       return
     }
+    if (restoreSteps()) return
     // Jump straight to the top: the page-wide smooth scrolling would otherwise animate it.
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, hash])
