@@ -483,3 +483,26 @@
 .pk-search-icon { position: absolute; left: 19px; top: 50%; width: 19px; height: 19px; transform: translateY(-50%); fill: none; stroke: var(--color-soft); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
 .pk-search-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 9999px; font-size: 22px; line-height: 1; color: var(--color-soft); }
 .pk-search-clear:hover { color: var(--color-crimson-hi); }
+
+/* Collection on phones: two compact cards per row, details under the photo. */
+@media (max-width: 639px) {
+  .pc-compact > div { border-radius: 16px; }
+  .pc-compact > div > a { border-radius: 16px; }
+  .pc-compact .pc-num { display: none; }
+  .pc-compact .pc-badge { top: 8px; right: 8px; padding: 3px 7px; font-size: 9px; gap: 5px; letter-spacing: 0.04em; }
+  .pc-compact .pc-info { position: relative; background: none; padding: 10px 11px 12px; gap: 6px; }
+  .pc-compact .pc-title { font-size: 17px; line-height: 1.12; min-height: 2.24em; }
+  .pc-compact .pc-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .pc-compact .pc-price { font-size: 15px; }
+  .pc-compact .pc-size { font-size: 11px; margin-left: 4px; }
+  .pc-compact .pc-meta [role='img'] > span { width: 12px; height: 5px; }
+  .pc-compact .pc-more { grid-template-rows: 1fr; }
+  .pc-compact .pc-desc, .pc-compact .pc-details { display: none; }
+  .pc-compact .pc-actions { grid-template-columns: 1fr; margin-top: 2px; }
+  .pc-compact .pc-actions > * { padding: 9px 10px; font-size: 13px; }
+  .pc-compact .pc-add-long { display: none; }
+  .pc-compact .pc-add-short { display: inline; }
+  .pc-compact .card-add:not(.is-added) { background: transparent; color: var(--color-crimson-hi); box-shadow: inset 0 0 0 1px var(--color-crimson-hi); }
+  :root:not([data-theme='light']) .pc-compact .card-add:not(.is-added) { color: var(--color-white); }
+  .pc-compact .card-add:not(.is-added):active { background: var(--color-crimson-hi); color: #feeee1; }
+}
