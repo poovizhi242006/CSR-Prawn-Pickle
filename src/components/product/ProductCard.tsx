@@ -56,7 +56,10 @@ export function ProductCard({ product, index, compact = false }: ProductCardProp
         <span className="pc-num pointer-events-none absolute top-[18px] left-5 z-10 font-serif text-[15px] text-soft">
           {String(index + 1).padStart(2, '0')}
         </span>
-        <AvailabilityBadge value={product.availability} className="pc-badge pointer-events-none absolute top-4 right-4 z-10" />
+        {/* Cards only flag what a shopper needs to know (limited or out of stock); the product page always shows it. */}
+        {product.availability !== 'in-stock' && (
+          <AvailabilityBadge value={product.availability} className="pc-badge pointer-events-none absolute top-4 right-4 z-10" />
+        )}
 
         <ProductImage
           src={product.images[0]}

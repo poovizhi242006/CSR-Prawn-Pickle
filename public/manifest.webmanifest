@@ -1,0 +1,14 @@
+{
+  "name": "CSR Prawn Pickle",
+  "short_name": "CSR Pickle",
+  "description": "Premium prawn pickles. From coastal flavours to your dining table.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FEEEE1",
+  "theme_color": "#FEEEE1",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
