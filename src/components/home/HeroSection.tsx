@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import heroVideoMp4 from '../../assets/hero-rise.mp4'
 import heroVideoWebm from '../../assets/hero-rise.webm'
+import heroCreamMp4 from '../../assets/hero-rise-cream.mp4'
+import heroCreamWebm from '../../assets/hero-rise-cream.webm'
 import heroImage from '../../assets/hero-spoon.webp'
 import heroCream from '../../assets/hero-spoon-cream.webp'
 import { useTheme } from '../../theme/theme'
@@ -35,9 +37,9 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
   const video = useRef<HTMLVideoElement>(null)
   const [phase, setPhase] = useState<VideoPhase>('waiting')
   const [skipVideo] = useState(saveData)
-  // The rising-spoon video was shot on black; the cream theme shows its cream still instead.
+  // Each theme has its own rising-spoon video, ending on that theme's still photo.
   const cream = useTheme() === 'light'
-  const showVideo = !reduce && !skipVideo && !cream && phase !== 'done'
+  const showVideo = !reduce && !skipVideo && phase !== 'done'
   const visual = useRef<HTMLDivElement>(null)
   const arch = useRef<HTMLDivElement>(null)
   const text = useRef<HTMLDivElement>(null)
@@ -155,8 +157,9 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
             <div className={`h-layer h-main ${showVideo ? 'is-playing' : ''}`} data-depth="9">
               <img src={cream ? heroCream : heroImage} alt="A brass spoon lifting glossy prawn pickle from an open glass jar, with a drip of chilli oil" fetchPriority="high" />
               {/* Signature: the spoon rises out of the jar as the light comes up, then dissolves into the still photo above. */}
-              {!reduce && !skipVideo && !cream && (
+              {!reduce && !skipVideo && (
                 <video
+                  key={cream ? 'cream' : 'dark'}
                   ref={video}
                   className={`h-video ${phase === 'done' ? 'is-done' : ''}`}
                   muted
@@ -167,8 +170,8 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
                   onEnded={() => setPhase('done')}
                   onError={() => setPhase('done')}
                 >
-                  <source src={heroVideoWebm} type="video/webm" />
-                  <source src={heroVideoMp4} type="video/mp4" />
+                  <source src={cream ? heroCreamWebm : heroVideoWebm} type="video/webm" />
+                  <source src={cream ? heroCreamMp4 : heroVideoMp4} type="video/mp4" />
                 </video>
               )}
               <span className="h-glint" aria-hidden="true" />
