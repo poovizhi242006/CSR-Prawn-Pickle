@@ -262,3 +262,25 @@
 /* Cream theme: the burgundy closing band keeps its red; its button turns cream with crimson text. */
 :root[data-theme='light'] .h-cta a.fx-dark { background-color: #FEEEE1; color: #8B0000; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5) }
 @media (hover: hover) { :root[data-theme='light'] .h-cta a.fx-dark:hover { background-color: #FFF8F2 } }
+
+/* Ordering: two ways to order (step 03), the phone's method switch and the Place Order view */
+.h-ways { display: grid; gap: 10px; max-width: 460px; margin-top: 4px }
+.h-way { display: flex; flex-direction: column; gap: 3px; text-align: left; border: 1px solid var(--color-line-2); border-radius: 16px; padding: 12px 16px; transition: border-color .3s var(--ease-brand), background-color .3s var(--ease-brand) }
+.h-way:hover { border-color: rgba(181, 18, 27, .5) }
+.h-way[data-on='true'] { border-color: #b5121b; background: color-mix(in srgb, #b5121b 7%, transparent) }
+.h-steps.is-in .h-step:nth-child(5) .dot { transition-delay: 1.8s; background: #b5121b }
+.h-steps.is-in .h-step:nth-child(4) .dot { background: var(--color-ink) }
+.h-steps.is-in .h-step:nth-child(5) .dot { color: #feeee1 }
+.h-switch { display: inline-flex; gap: 4px; border: 1px solid var(--color-line-2); border-radius: 999px; padding: 4px }
+.h-switch button { border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 600; color: var(--color-soft); transition: background-color .3s var(--ease-brand), color .3s var(--ease-brand) }
+.h-switch button[aria-pressed='true'] { background: #b5121b; color: #feeee1 }
+.h-phone .l { opacity: 0 }
+.h-phone-wrap.is-in .h-phone .l { animation: h-line .45s var(--ease-brand) both }
+@keyframes h-line { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.h-pop { display: flex; flex-direction: column; gap: 2px; border-radius: 16px; padding: 12px 14px; color: #feeee1; background: linear-gradient(150deg, #8b0000, #5c001e 75%); box-shadow: 0 14px 30px -14px rgba(20, 0, 4, .6) }
+.h-ordercard { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--color-line); border-radius: 16px; padding: 14px; font-size: 13px }
+.h-tl { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--color-mute) }
+.h-tl i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--color-line-2) }
+.h-tl.is-done { color: var(--color-white); font-weight: 700 }
+.h-tl.is-done i { background: #b5121b; border-color: #b5121b }
+@media (prefers-reduced-motion: reduce) { .h-phone .l, .h-phone-wrap.is-in .h-phone .l { opacity: 1; animation: none } }

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Container } from '../ui/Container'
 import { CONTACT } from '../../data/site'
 import { SectionHead } from './SectionHead'
@@ -19,7 +20,7 @@ const STEPS = [
   {
     k: 'Step 02',
     title: 'Sign in & add your details',
-    text: 'Sign in, then tell us your name, phone and delivery address.',
+    text: 'Sign in, then tell us your name, phone and delivery address. Review your jars before you order.',
     icon: (
       <svg {...icon}>
         <circle cx="12" cy="8" r="4" />
@@ -29,31 +30,54 @@ const STEPS = [
   },
   {
     k: 'Step 03',
-    title: 'Review & continue on WhatsApp',
-    text: 'Check your estimated order, then send it on WhatsApp. We confirm the final price, availability and delivery with you.',
+    title: 'Choose how to order',
+    text: '',
+    options: [
+      { name: 'Place Order', note: 'Saved to your account. Pay with Cash on Delivery, or online.' },
+      { name: 'Order via WhatsApp', note: 'Your order is typed into WhatsApp, and CSR confirms it in the chat.' },
+    ],
     icon: (
       <svg {...icon}>
-        <path d="M4 5h16v11H9l-5 4V5z" />
+        <path d="M5 12l4 4 10-10" />
+      </svg>
+    ),
+  },
+  {
+    k: 'Step 04',
+    title: 'Track it live',
+    text: 'A pop-up and a notification each time CSR accepts, prepares and sends out your order. WhatsApp orders are updated in the chat.',
+    icon: (
+      <svg {...icon}>
+        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
+        <path d="M10 20.5a2 2 0 0 0 4 0" />
       </svg>
     ),
   },
 ]
 
-// The example message builds line by line when the phone comes into view.
-const LINES: { text: string; strong?: boolean; muted?: boolean }[] = [
+type Line = { text: string; strong?: boolean; muted?: boolean }
+
+// The example WhatsApp message builds line by line when the phone comes into view.
+const WA_LINES: Line[] = [
   { text: 'Hello CSR Prawn Pickle, I’d like to order:' },
   { text: '\u00a0' },
-  { text: '1. [PRODUCT NAME 1] × 2 — ₹[PRICE]' },
-  { text: '2. [PRODUCT NAME 3] × 1 — ₹[PRICE]' },
+  { text: '1. Prawn Pickle × 2 — ₹898' },
+  { text: '2. Extra Spicy Chilli Prawn Pickle × 1 — ₹479' },
   { text: '\u00a0' },
-  { text: 'Estimated subtotal: ₹[SUBTOTAL]', strong: true },
+  { text: 'Estimated subtotal: ₹1,377', strong: true },
   { text: 'Name: [Customer name]', muted: true },
   { text: 'Phone: [Phone]', muted: true },
   { text: 'Address: [Delivery address]', muted: true },
 ]
 
-/** How Ordering Works: three steps joined by a drawing line, beside a live-building WhatsApp message. */
+const TIMELINE = ['Order Placed', 'Order Accepted', 'Preparing', 'Out for Delivery', 'Delivered']
+
+const delay = (i: number) => ({ animationDelay: `${0.25 + i * 0.14}s` })
+
+/** How Ordering Works: four steps joined by a drawing line, beside a phone showing either ordering method. */
 export function OrderingSection() {
+  const [view, setView] = useState<'direct' | 'whatsapp'>('direct')
+
   return (
     <section className="h-sec bg-deep" id="ordering">
       <Container>
@@ -61,7 +85,7 @@ export function OrderingSection() {
           eyebrow="How ordering works"
           title={
             <>
-              Three steps to <em>your table</em>
+              Four steps to <em>your table</em>
             </>
           }
         />
@@ -75,33 +99,96 @@ export function OrderingSection() {
                 <div className="dot">{s.icon}</div>
                 <span className="text-xs tracking-[3px] text-soft uppercase">{s.k}</span>
                 <h3 className="font-serif text-[34px] font-semibold">{s.title}</h3>
-                <p className="max-w-[440px] text-[15px] leading-relaxed text-soft">{s.text}</p>
+                {s.text && <p className="max-w-[440px] text-[15px] leading-relaxed text-soft">{s.text}</p>}
+                {s.options && (
+                  <div className="h-ways">
+                    {s.options.map((o, j) => (
+                      <button
+                        key={o.name}
+                        type="button"
+                        className="h-way"
+                        data-on={(j === 0 ? 'direct' : 'whatsapp') === view}
+                        aria-pressed={(j === 0 ? 'direct' : 'whatsapp') === view}
+                        onClick={() => setView(j === 0 ? 'direct' : 'whatsapp')}
+                      >
+                        <span className="font-semibold">{o.name}</span>
+                        <span className="text-[13px] leading-snug text-soft">{o.note}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
 
-          <div className="h-phone h-rv h-d2" data-reveal role="img" aria-label="Example WhatsApp order message">
-            <div className="flex items-center gap-2.5 border-b border-line px-1.5 pt-2 pb-3.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-crimson font-serif text-xs font-bold">CSR</span>
-              <div>
-                <div className="text-sm font-semibold">CSR Prawn Pickle</div>
-                <div className="text-[11px] text-mute">{CONTACT.whatsapp}</div>
-              </div>
+          <div className="h-phone-wrap h-rv h-d2 flex flex-col items-center gap-4" data-reveal>
+            <div className="h-switch" role="group" aria-label="Show an ordering method">
+              <button type="button" aria-pressed={view === 'direct'} onClick={() => setView('direct')}>
+                Place Order
+              </button>
+              <button type="button" aria-pressed={view === 'whatsapp'} onClick={() => setView('whatsapp')}>
+                WhatsApp
+              </button>
             </div>
-            <div className="flex min-h-[340px] flex-col justify-end px-1 pt-[18px] pb-1.5">
-              <div className="h-bubble">
-                {LINES.map((l, i) => (
-                  <span
-                    key={i}
-                    className={`l ${l.strong ? 'font-bold' : ''} ${l.muted ? 'm' : ''}`}
-                    style={{ transitionDelay: `${0.3 + i * 0.17}s` }}
-                  >
-                    {l.text}
-                  </span>
-                ))}
+
+            <div
+              className="h-phone"
+              role="img"
+              aria-label={view === 'direct' ? 'Example of an order placed on the website, with its live status' : 'Example WhatsApp order message'}
+            >
+              <div className="flex items-center gap-2.5 border-b border-line px-1.5 pt-2 pb-3.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-crimson font-serif text-xs font-bold text-[#feeee1]">CSR</span>
+                <div>
+                  <div className="text-sm font-semibold">CSR Prawn Pickle</div>
+                  <div className="text-[11px] text-mute">{view === 'direct' ? 'My orders' : CONTACT.whatsapp}</div>
+                </div>
               </div>
+
+              {view === 'direct' ? (
+                <div key="direct" className="flex min-h-[340px] flex-col gap-3 px-1 pt-[16px] pb-1.5">
+                  <div className="h-pop l" style={delay(0)}>
+                    <span className="text-[10px] tracking-[1.5px] uppercase opacity-75">CSR Prawn Pickle · now</span>
+                    <span className="font-serif text-[17px] leading-tight font-semibold">Order Placed Successfully!</span>
+                    <span className="text-[11px] opacity-85">#CSR-261220-GVZ8 · Cash on Delivery</span>
+                  </div>
+                  <div className="h-ordercard">
+                    <span className="l flex justify-between" style={delay(1)}>
+                      <span>Prawn Pickle × 2</span>
+                      <span>₹898</span>
+                    </span>
+                    <span className="l flex justify-between" style={delay(2)}>
+                      <span>Extra Spicy Chilli × 1</span>
+                      <span>₹479</span>
+                    </span>
+                    <span className="l mt-1 flex justify-between border-t border-line pt-2 font-bold" style={delay(3)}>
+                      <span>Estimated total</span>
+                      <span>₹1,377</span>
+                    </span>
+                    <ol className="mt-2 flex flex-col gap-1">
+                      {TIMELINE.map((t, i) => (
+                        <li key={t} className={`l h-tl ${i === 0 ? 'is-done' : ''}`} style={delay(4 + i)}>
+                          <i aria-hidden="true" />
+                          {t}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+              ) : (
+                <div key="whatsapp" className="flex min-h-[340px] flex-col justify-end px-1 pt-[18px] pb-1.5">
+                  <div className="h-bubble">
+                    {WA_LINES.map((l, i) => (
+                      <span key={i} className={`l ${l.strong ? 'font-bold' : ''} ${l.muted ? 'm' : ''}`} style={{ animationDelay: `${0.3 + i * 0.17}s` }}>
+                        {l.text}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <p className="mt-3 text-center text-[11px] text-mute">
+                {view === 'direct' ? 'Example order. Status changes only when CSR updates it.' : 'Example message. Final price is confirmed by CSR.'}
+              </p>
             </div>
-            <p className="mt-3 text-center text-[11px] text-mute">Example message. Final price is confirmed by CSR.</p>
           </div>
         </div>
       </Container>
