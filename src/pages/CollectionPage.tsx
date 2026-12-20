@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ProductCard } from '../components/product/ProductCard'
 import { Container } from '../components/ui/Container'
@@ -5,10 +6,33 @@ import { FilterChip } from '../components/ui/FilterChip'
 import { PageHeader } from '../components/ui/PageHeader'
 import { FLAVOURS, type FlavourId } from '../data/flavours'
 import { HEAT_LEVELS } from '../data/heat'
-import { CATEGORIES, CATEGORY_LABEL, PRODUCTS, type Category } from '../data/products'
+import { CATEGORIES, CATEGORY_LABEL, PRODUCTS, type Category, type Product } from '../data/products'
 
 const isFlavour = (v: string | null): v is FlavourId => FLAVOURS.some((f) => f.id === v)
 const isCategory = (v: string | null): v is Category => CATEGORIES.includes(v as Category)
+
+/** Everything a customer might type to find a jar: name, type, flavours, description, ingredients. */
+const searchText = (p: Product) =>
+  [
+    p.name,
+    CATEGORY_LABEL[p.category],
+    ...p.flavours.map((id) => FLAVOURS.find((f) => f.id === id)?.label ?? ''),
+    p.description,
+    ...p.ingredients,
+  ]
+    .join(' ')
+    .toLowerCase()
+
+/** Every word typed must appear somewhere in the text. */
+const matchesSearchIn = (text: string, query: string) => {
+  const hay = text.toLowerCase()
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => hay.includes(word))
+}
+const matchesSearch = (p: Product, query: string) => matchesSearchIn(searchText(p), query)
 
 export default function CollectionPage() {
   // Filters live in the address (?type=prawn&heat=3&flavour=garlic) so a filtered view can be shared.
@@ -20,24 +44,36 @@ export default function CollectionPage() {
   const flavourParam = params.get('flavour')
   const flavour = isFlavour(flavourParam) ? flavourParam : null
 
-  const setFilter = (key: 'type' | 'heat' | 'flavour', value: string | null) => {
+  // The box keeps its own text so fast typing never drops letters; the address follows it.
+  const [query, setQuery] = useState(() => params.get('q') ?? '')
+
+  const setFilter = (key: 'type' | 'heat' | 'flavour' | 'q', value: string | null) => {
     const next = new URLSearchParams(params)
-    if (value === null) next.delete(key)
+    if (value === null || value === '') next.delete(key)
     else next.set(key, value)
     setParams(next, { replace: true, preventScrollReset: true })
   }
+  const setSearch = (value: string) => {
+    setQuery(value)
+    setFilter('q', value.trim() || null)
+  }
 
-  const results = PRODUCTS.filter(
+  // Jars named after the search come first ("lemon" → Lemon Prawn, Lemon Fish… before jars that only use lemon).
+  const nameHit = (p: Product) => (matchesSearchIn(p.name, query) ? 0 : 1)
+  const searched = query.trim()
+    ? PRODUCTS.filter((p) => matchesSearch(p, query)).sort((a, b) => nameHit(a) - nameHit(b))
+    : PRODUCTS
+  const results = searched.filter(
     (p) => (type === null || p.category === type) && (heat === null || p.heat === heat) && (flavour === null || p.flavours.includes(flavour)),
   )
-  const filtered = type !== null || heat !== null || flavour !== null
+  const filtered = type !== null || heat !== null || flavour !== null || query !== ''
 
   // No exact match (e.g. Gentle + Extra spicy): show the nearest jars instead of an empty page.
   // Type stays as chosen; flavour counts most, then how close the heat is.
   const closest =
     results.length > 0
       ? []
-      : PRODUCTS.filter((p) => type === null || p.category === type)
+      : searched.filter((p) => type === null || p.category === type)
           .map((p) => ({
             p,
             score: (flavour !== null && p.flavours.includes(flavour) ? 4 : 0) - (heat !== null ? Math.abs(p.heat - heat) : 0),
@@ -68,7 +104,32 @@ export default function CollectionPage() {
       <section className="pt-10 pb-14 sm:pb-20">
         <Container>
           <div className="flex flex-col gap-6 border-b border-line pb-10">
-            <fieldset className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3">
+              <label htmlFor="pickle-search" className="text-xs font-semibold tracking-[3px] text-soft uppercase">
+                Search
+              </label>
+              <div className="pk-search">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="pk-search-icon">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                  id="pickle-search"
+                  type="search"
+                  value={query}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search pickles, e.g. crab, garlic, lemon"
+                  autoComplete="off"
+                  enterKeyHint="search"
+                />
+                {query && (
+                  <button type="button" className="pk-search-clear" onClick={() => setSearch('')} aria-label="Clear search">
+                    ×
+                  </button>
+                )}
+              </div>
+            </div>
+            <fieldset className="flex min-w-0 flex-col gap-3">
               <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Type</legend>
               <div className="chip-row">
                 <FilterChip selected={type === null} onClick={() => setFilter('type', null)}>
@@ -81,7 +142,7 @@ export default function CollectionPage() {
                 ))}
               </div>
             </fieldset>
-            <fieldset className="flex flex-col gap-3">
+            <fieldset className="flex min-w-0 flex-col gap-3">
               <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Heat</legend>
               <div className="chip-row">
                 <FilterChip selected={heat === null} onClick={() => setFilter('heat', null)}>
@@ -94,7 +155,7 @@ export default function CollectionPage() {
                 ))}
               </div>
             </fieldset>
-            <fieldset className="flex flex-col gap-3">
+            <fieldset className="flex min-w-0 flex-col gap-3">
               <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Flavour</legend>
               <div className="chip-row">
                 <FilterChip selected={flavour === null} onClick={() => setFilter('flavour', null)}>
@@ -111,14 +172,19 @@ export default function CollectionPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 py-8">
             <p className="text-sm text-soft" aria-live="polite">
-              {results.length > 0
-                ? `Showing ${results.length} of ${PRODUCTS.length} pickles`
-                : `No jar is exactly ${chosen}. Here are the closest matches.`}
+              {searched.length === 0
+                ? `No pickle found for “${query.trim()}”.`
+                : results.length > 0
+                  ? `Showing ${results.length} of ${PRODUCTS.length} pickles${query.trim() ? ` for “${query.trim()}”` : ''}`
+                  : `No jar is exactly ${chosen}${query.trim() ? ` for “${query.trim()}”` : ''}. Here are the closest matches.`}
             </p>
             {filtered && (
               <button
                 type="button"
-                onClick={() => setParams(new URLSearchParams(), { replace: true, preventScrollReset: true })}
+                onClick={() => {
+                  setQuery('')
+                  setParams(new URLSearchParams(), { replace: true, preventScrollReset: true })
+                }}
                 className="border-b border-crimson-hi pb-1 text-sm font-semibold"
               >
                 Clear filters
@@ -131,6 +197,18 @@ export default function CollectionPage() {
               {results.map((p) => (
                 <ProductCard key={p.id} product={p} index={PRODUCTS.indexOf(p)} />
               ))}
+            </div>
+          ) : searched.length === 0 ? (
+            <div className="rounded-3xl border border-line bg-charcoal p-12 text-center">
+              <p className="font-serif text-3xl font-semibold">Nothing by that name yet.</p>
+              <p className="mt-3 text-soft">Try another word, like prawn, crab, chicken, lemon or garlic.</p>
+              <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+                {['Prawn', 'Crab', 'Chicken', 'Garlic', 'Lemon'].map((w) => (
+                  <FilterChip key={w} selected={false} onClick={() => setSearch(w.toLowerCase())}>
+                    {w}
+                  </FilterChip>
+                ))}
+              </div>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
