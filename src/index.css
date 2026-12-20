@@ -455,3 +455,21 @@
 }
 
 .co-demo[data-paid='true'] { border-style: solid; border-color: #2e7d4f; color: #2e7d4f; }
+
+/* Collection filter chips: wrap on wider screens; on phones each group is one tidy line you swipe sideways. */
+.chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 639px) {
+  .chip-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Run to the screen edges, starting in line with the page text. */
+    margin: -4px -20px;
+    padding: 4px 20px;
+    scroll-padding-inline: 20px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 32px), transparent);
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip-row > * { flex: none; }
+}

@@ -49,7 +49,7 @@ export default function CollectionPage() {
           <div className="flex flex-col gap-6 border-b border-line pb-10">
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Type</legend>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="chip-row">
                 <FilterChip selected={type === null} onClick={() => setFilter('type', null)}>
                   All
                 </FilterChip>
@@ -62,7 +62,7 @@ export default function CollectionPage() {
             </fieldset>
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Heat</legend>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="chip-row">
                 <FilterChip selected={heat === null} onClick={() => setFilter('heat', null)}>
                   All
                 </FilterChip>
@@ -75,7 +75,7 @@ export default function CollectionPage() {
             </fieldset>
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Flavour</legend>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="chip-row">
                 <FilterChip selected={flavour === null} onClick={() => setFilter('flavour', null)}>
                   All
                 </FilterChip>

@@ -165,8 +165,11 @@
 .h-hub { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--color-white); box-shadow: 0 0 0 7px var(--color-deep), 0 0 0 8px #5c001e }
 .h-pt { position: absolute; transform: translate(-50%, -50%); height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--color-line-2); background: color-mix(in srgb, var(--color-charcoal) 92%, transparent); color: var(--color-white); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.35s, border-color 0.35s, transform 0.35s var(--ease-brand) }
 .h-pt:hover { border-color: #b5121b; transform: translate(-50%, -50%) scale(1.05) }
-.h-pt[aria-pressed='true'] { background: #b5121b; border-color: #b5121b }
-@media (max-width: 560px) { .h-pt { font-size: 12px; padding: 0 12px; height: 40px } }
+.h-pt[aria-pressed='true'] { background: #b5121b; border-color: #b5121b; color: #FEEEE1 }
+@media (max-width: 560px) {
+  .h-pt { font-size: 12px; padding: 6px 12px; height: auto; min-height: 38px; max-width: 98px; white-space: normal; line-height: 1.2; text-align: center }
+  .h-dial { width: 84% }
+}
 .h-swap { animation: h-swap 0.6s var(--ease-brand) }
 @keyframes h-swap { from { opacity: 0; transform: translateY(10px) } }
 
@@ -219,6 +222,14 @@
 .h-pair .with > span { overflow: hidden; font-size: 13px; line-height: 1.5; color: var(--color-soft) }
 .h-pair:hover .with, .h-pair.is-open .with, .h-pair:focus-visible .with { grid-template-rows: 1fr }
 @media (hover: none) { .h-pair .with { grid-template-rows: 1fr } }
+/* Phones: the photo stays clear on top and the words sit below it, not over it. */
+@media (max-width: 640px) {
+  .h-pair { aspect-ratio: auto; display: flex; flex-direction: column; background: var(--color-charcoal) }
+  .h-pair .ph { position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 3; flex: none }
+  .h-pair .cap { position: static; background: none; padding: 12px 14px 14px; gap: 5px; flex: 1 }
+  .h-pair .cap b { font-size: 22px }
+  .h-pair .with > span { font-size: 12px; line-height: 1.45 }
+}
 
 /* ---------- 8. Ordering ---------- */
 .h-order-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 72px; align-items: center }
