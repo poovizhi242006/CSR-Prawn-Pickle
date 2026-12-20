@@ -137,7 +137,11 @@ export default function OurStoryPage() {
               “
             </span>
             <blockquote className="relative max-w-[980px] font-serif text-[clamp(22px,2.3vw,32px)] leading-[1.4] font-medium">
-              {FOUNDER_NOTE.quote}
+              {FOUNDER_NOTE.quote.map((para, i) => (
+                <p key={i} className={i > 0 ? 'mt-6' : undefined}>
+                  {para}
+                </p>
+              ))}
             </blockquote>
             <figcaption className="relative mt-10 flex items-center gap-4">
               <Seal size={54} variant="solid" />

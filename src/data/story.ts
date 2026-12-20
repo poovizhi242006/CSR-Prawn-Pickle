@@ -57,8 +57,10 @@ export const STORY_CHAPTERS: StoryChapter[] = [
 ]
 
 export const FOUNDER_NOTE = {
-  quote:
-    'At CSR Prawn Pickle, we believe great food brings people together. Our love for prawns and coastal flavours inspired us to create something special that brings happiness to every dining table. Every jar carries our passion for flavour and our wish to make your meals a little more memorable. Thank you for being part of our journey!',
+  quote: [
+    'At CSR Prawn Pickle, every jar tells a little story of coastal flavour and passion. We bring the goodness of prawns and the richness of tradition together to make every meal special.',
+    'A little taste of the coast, a lot of love in every jar. Thank you for being part of our journey!',
+  ],
   name: '[FOUNDER NAME]',
   role: '[ROLE], CSR Prawn Pickle',
 }
