@@ -111,8 +111,17 @@
 .h-ready .h-spice { opacity: 1 }
 .h-fleck { position: absolute; bottom: -10px; border-radius: 40% 60% 55% 45%; opacity: 0; animation: h-drift var(--t) linear var(--d) infinite }
 @keyframes h-drift { 0% { transform: translate(0, 0) rotate(0); opacity: 0 } 15% { opacity: var(--o) } 85% { opacity: var(--o) } 100% { transform: translate(var(--sx), -260px) rotate(200deg); opacity: 0 } }
-.h-badge { position: absolute; left: -56px; bottom: 210px; width: 128px; height: 128px; opacity: 0; transform: scale(0.6) rotate(-20deg); transition: opacity 0.6s, transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 1.3s }
-.h-ready .h-badge { opacity: 1; transform: none }
+.h-badge { position: absolute; left: -56px; bottom: 210px; width: 128px; height: 128px; opacity: 0; transform: scale(0) }
+/* The seal pops in whole, rests, vanishes completely, and pops back: on a loop. */
+.h-ready .h-badge { animation: h-badge-cycle 9s cubic-bezier(0.3, 1.2, 0.5, 1) 1.3s infinite both }
+@keyframes h-badge-cycle {
+  0% { opacity: 0; transform: scale(0) rotate(-25deg) }
+  5% { opacity: 1; transform: scale(1.14) rotate(4deg) }
+  8% { transform: scale(0.95) rotate(-1deg) }
+  11%, 78% { opacity: 1; transform: scale(1) rotate(0) }
+  82% { opacity: 1; transform: scale(1.08) }
+  88%, 100% { opacity: 0; transform: scale(0) rotate(20deg) }
+}
 .h-badge svg { width: 100%; height: 100%; animation: h-spin 30s linear infinite }
 .h-badge .core { position: absolute; inset: 34px; border-radius: 50%; background: #8b0000; color: #FEEEE1; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; font-size: 18px; box-shadow: 0 0 0 1px #5c001e }
 @keyframes h-spin { to { transform: rotate(360deg) } }
@@ -243,6 +252,7 @@
   .h-title .stroke path, .h-hero .water path { stroke-dashoffset: 0 }
   .h-fleck, .h-glint, .h-torch { display: none }
   .h-badge svg { animation: none }
+  .h-badge, .h-ready .h-badge { animation: none; opacity: 1; transform: none }
   .h-tide path { stroke-dashoffset: 0 }
 }
 

@@ -254,7 +254,9 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
                 <path id="h-circ" d="M64 64 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0" />
               </defs>
               <text fill="var(--color-soft)" fontFamily="Manrope" fontSize="9.5" fontWeight="600" letterSpacing="3.2">
-                <textPath href="#h-circ">CSR PRAWN PICKLE · PREMIUM PRAWN PICKLES ·</textPath>
+                <textPath href="#h-circ" textLength="322" lengthAdjust="spacing">
+                  CSR PRAWN PICKLE · PREMIUM PRAWN PICKLES ·
+                </textPath>
               </text>
             </svg>
             <div className="core">CSR</div>
