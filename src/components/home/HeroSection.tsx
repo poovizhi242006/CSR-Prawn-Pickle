@@ -118,8 +118,20 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
   useEffect(() => {
     if (reduce) return
     let frame = 0
+    // Only where the photo sits beside the title. On phones the photo is below the title, so
+    // the scroll that brings it into view must not fade it.
+    const wide = window.matchMedia('(min-width: 901px)')
     const update = () => {
       frame = 0
+      if (!wide.matches) {
+        for (const el of [visual.current, text.current]) {
+          if (el) {
+            el.style.transform = ''
+            el.style.opacity = ''
+          }
+        }
+        return
+      }
       const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9)))
       if (visual.current) {
         visual.current.style.transform = `translate3d(0, ${-p * 70}px, 0) scale(${1 - p * 0.1})`
@@ -134,9 +146,11 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
       if (!frame) frame = requestAnimationFrame(update)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
+    wide.addEventListener('change', onScroll)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
+      wide.removeEventListener('change', onScroll)
     }
   }, [reduce])
 
