@@ -37,6 +37,8 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
   const reduce = useReducedMotion()
   const video = useRef<HTMLVideoElement>(null)
   const [phase, setPhase] = useState<VideoPhase>('waiting')
+  // Counts each start of the rise: the seal pops in once per start, never on its own loop.
+  const [pops, setPops] = useState(0)
   const [skipVideo] = useState(saveData)
   // Each theme has its own rising-spoon video, ending on that theme's still photo.
   const cream = useTheme() === 'light'
@@ -51,8 +53,14 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
     if (!ready || !v || phase !== 'waiting') return
     const t = window.setTimeout(() => {
       v.play().then(
-        () => setPhase('playing'),
-        () => setPhase('done'),
+        () => {
+          setPhase('playing')
+          setPops((n) => n + 1)
+        },
+        () => {
+          setPhase('done')
+          setPops((n) => n + 1)
+        },
       )
     }, 450)
     return () => window.clearTimeout(t)
@@ -65,7 +73,10 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
     v.pause()
     v.currentTime = 0
     v.play().then(
-      () => setPhase('playing'),
+      () => {
+        setPhase('playing')
+        setPops((n) => n + 1)
+      },
       () => setPhase('done'),
     )
   }, [])
@@ -248,7 +259,11 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
             <div className="h-torch" aria-hidden="true" />
             <div className="h-vignette" aria-hidden="true" />
           </div>
-          <div className="h-badge" aria-hidden="true">
+          <div
+              key={pops}
+              className={`h-badge ${pops > 0 || (ready && (reduce || skipVideo)) ? 'is-pop' : ''}`}
+              aria-hidden="true"
+            >
             <svg viewBox="0 0 128 128">
               <defs>
                 <path id="h-circ" d="M64 64 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0" />
