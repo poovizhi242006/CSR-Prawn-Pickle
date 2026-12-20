@@ -32,6 +32,27 @@ export default function CollectionPage() {
   )
   const filtered = type !== null || heat !== null || flavour !== null
 
+  // No exact match (e.g. Gentle + Extra spicy): show the nearest jars instead of an empty page.
+  // Type stays as chosen; flavour counts most, then how close the heat is.
+  const closest =
+    results.length > 0
+      ? []
+      : PRODUCTS.filter((p) => type === null || p.category === type)
+          .map((p) => ({
+            p,
+            score: (flavour !== null && p.flavours.includes(flavour) ? 4 : 0) - (heat !== null ? Math.abs(p.heat - heat) : 0),
+          }))
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 6)
+          .map((x) => x.p)
+  const chosen = [
+    type !== null ? CATEGORY_LABEL[type] : null,
+    heat !== null ? HEAT_LEVELS.find((h) => h.level === heat)?.name : null,
+    flavour !== null ? FLAVOURS.find((f) => f.id === flavour)?.label : null,
+  ]
+    .filter(Boolean)
+    .join(' + ')
+
   return (
     <>
       <PageHeader
@@ -90,7 +111,9 @@ export default function CollectionPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 py-8">
             <p className="text-sm text-soft" aria-live="polite">
-              Showing {results.length} of {PRODUCTS.length} pickles
+              {results.length > 0
+                ? `Showing ${results.length} of ${PRODUCTS.length} pickles`
+                : `No jar is exactly ${chosen}. Here are the closest matches.`}
             </p>
             {filtered && (
               <button
@@ -110,9 +133,10 @@ export default function CollectionPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-line bg-charcoal p-12 text-center">
-              <p className="font-serif text-3xl font-semibold">No pickle matches that combination yet.</p>
-              <p className="mt-3 text-soft">Try a different type, heat level or flavour.</p>
+            <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {closest.map((p) => (
+                <ProductCard key={p.id} product={p} index={PRODUCTS.indexOf(p)} />
+              ))}
             </div>
           )}
 
