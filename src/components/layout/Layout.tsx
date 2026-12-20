@@ -1,9 +1,12 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { rememberSteps, restoreSteps } from '../../orders/stepsInPlace'
 import { Footer } from './Footer'
-import { LiveOrderAlert } from './LiveOrderAlert'
+import { useAuth } from '../../auth/useAuth'
 import { Navbar } from './Navbar'
+
+/** Live order pop-ups are for signed-in customers only, so their code downloads after sign-in. */
+const LiveOrderAlert = lazy(() => import('./LiveOrderAlert').then((m) => ({ default: m.LiveOrderAlert })))
 
 /**
  * Scroll to the top on page change, or to the #section when the link has one.
@@ -30,6 +33,7 @@ function useScrollOnNavigate() {
 
 export function Layout() {
   useScrollOnNavigate()
+  const { user } = useAuth()
   return (
     <>
       <a
@@ -43,7 +47,11 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <LiveOrderAlert />
+      {user && (
+        <Suspense fallback={null}>
+          <LiveOrderAlert />
+        </Suspense>
+      )}
     </>
   )
 }

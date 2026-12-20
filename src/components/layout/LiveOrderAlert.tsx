@@ -2,7 +2,7 @@ import { collection, limit, onSnapshot, orderBy, query } from 'firebase/firestor
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
-import { db } from '../../lib/firebase'
+import { db } from '../../lib/db'
 import { chime, systemNotify } from '../../orders/liveNotify'
 import { markRead } from '../../orders/notifications'
 

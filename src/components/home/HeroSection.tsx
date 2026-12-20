@@ -4,6 +4,10 @@ import heroVideoMp4 from '../../assets/hero-rise.mp4'
 import heroVideoWebm from '../../assets/hero-rise.webm'
 import heroCreamMp4 from '../../assets/hero-rise-cream.mp4'
 import heroCreamWebm from '../../assets/hero-rise-cream.webm'
+import heroPhoneMp4 from '../../assets/hero-rise-phone.mp4'
+import heroPhoneWebm from '../../assets/hero-rise-phone.webm'
+import heroCreamPhoneMp4 from '../../assets/hero-rise-cream-phone.mp4'
+import heroCreamPhoneWebm from '../../assets/hero-rise-cream-phone.webm'
 import heroImage from '../../assets/hero-spoon.webp'
 import heroCream from '../../assets/hero-spoon-cream.webp'
 import { useTheme } from '../../theme/theme'
@@ -35,6 +39,8 @@ type VideoPhase = 'waiting' | 'playing' | 'done'
 /** `ready` is set when the page reveal starts: the spoon then rises out of the jar, once. */
 export function HeroSection({ ready = false }: { ready?: boolean }) {
   const reduce = useReducedMotion()
+  // Decided once when the page opens, so the video never swaps mid-play.
+  const [phoneVideo] = useState(() => window.matchMedia('(max-width: 600px)').matches)
   const video = useRef<HTMLVideoElement>(null)
   const [phase, setPhase] = useState<VideoPhase>('waiting')
   // Counts each start of the rise: the seal pops in once per start, never on its own loop.
@@ -241,8 +247,9 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
                   onEnded={() => setPhase('done')}
                   onError={() => setPhase('done')}
                 >
-                  <source src={cream ? heroCreamWebm : heroVideoWebm} type="video/webm" />
-                  <source src={cream ? heroCreamMp4 : heroVideoMp4} type="video/mp4" />
+                  {/* Phones get a 720 px copy (about a quarter of the size); it looks the same on a phone screen. */}
+                  <source src={phoneVideo ? (cream ? heroCreamPhoneWebm : heroPhoneWebm) : cream ? heroCreamWebm : heroVideoWebm} type="video/webm" />
+                  <source src={phoneVideo ? (cream ? heroCreamPhoneMp4 : heroPhoneMp4) : cream ? heroCreamMp4 : heroVideoMp4} type="video/mp4" />
                 </video>
               )}
               <span className="h-glint" aria-hidden="true" />

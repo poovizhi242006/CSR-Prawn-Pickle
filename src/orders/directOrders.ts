@@ -4,7 +4,7 @@
 import { collection, doc, getDoc, onSnapshot, orderBy, query, serverTimestamp, where, writeBatch, type DocumentData, type Timestamp } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { DELIVERY_CHARGE } from '../data/site'
-import { db } from '../lib/firebase'
+import { db } from '../lib/db'
 import { formatPrice } from '../data/products'
 import { makeOrderRef, type CustomerDetails, type Order } from './order'
 

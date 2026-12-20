@@ -2,7 +2,7 @@
 // Written only when something real happens: an order is placed, or an owner changes its status.
 import { collection, doc, limit, onSnapshot, orderBy, query, updateDoc, writeBatch, type Timestamp } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
-import { db } from '../lib/firebase'
+import { db } from '../lib/db'
 
 export type Notice = {
   id: string

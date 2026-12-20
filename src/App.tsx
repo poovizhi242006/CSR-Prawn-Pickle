@@ -2,59 +2,45 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { Layout } from './components/layout/Layout'
-import CartPage from './pages/CartPage'
-import CheckoutPage from './pages/CheckoutPage'
-import CollectionPage from './pages/CollectionPage'
-import ContactPage from './pages/ContactPage'
-import FlavourCompassPage from './pages/FlavourCompassPage'
-import ForgotPasswordPage from './pages/ForgotPasswordPage'
+
+/**
+ * Every page except the homepage downloads only when it is first opened, so the first visit stays light.
+ * The router waits for the page before switching, so there is no blank flash.
+ */
+const page = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({ Component: (await load()).default })
 import HomePage from './pages/HomePage'
-import IngredientsPage from './pages/IngredientsPage'
-import NotFoundPage from './pages/NotFoundPage'
-import OrderSentPage from './pages/OrderSentPage'
-import OrdersPage from './pages/OrdersPage'
-import NotificationsPage from './pages/NotificationsPage'
-import OrderPlacedPage from './pages/OrderPlacedPage'
-import OwnerOrdersPage from './pages/OwnerOrdersPage'
-import OurStoryPage from './pages/OurStoryPage'
-import PairingsPage from './pages/PairingsPage'
-import ProductDetailsPage from './pages/ProductDetailsPage'
-import ProfilePage from './pages/ProfilePage'
-import RegisterPage from './pages/RegisterPage'
-import ResetPasswordPage from './pages/ResetPasswordPage'
-import SignInPage from './pages/SignInPage'
 
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/our-story', element: <OurStoryPage /> },
-      { path: '/collection', element: <CollectionPage /> },
-      { path: '/collection/:slug', element: <ProductDetailsPage /> },
-      { path: '/flavour-compass', element: <FlavourCompassPage /> },
-      { path: '/pairings', element: <PairingsPage /> },
-      { path: '/ingredients', element: <IngredientsPage /> },
-      { path: '/cart', element: <CartPage /> },
-      { path: '/sign-in', element: <SignInPage /> },
-      { path: '/register', element: <RegisterPage /> },
-      { path: '/forgot-password', element: <ForgotPasswordPage /> },
-      { path: '/reset-password', element: <ResetPasswordPage /> },
+      { path: '/our-story', lazy: page(() => import('./pages/OurStoryPage')) },
+      { path: '/collection', lazy: page(() => import('./pages/CollectionPage')) },
+      { path: '/collection/:slug', lazy: page(() => import('./pages/ProductDetailsPage')) },
+      { path: '/flavour-compass', lazy: page(() => import('./pages/FlavourCompassPage')) },
+      { path: '/pairings', lazy: page(() => import('./pages/PairingsPage')) },
+      { path: '/ingredients', lazy: page(() => import('./pages/IngredientsPage')) },
+      { path: '/cart', lazy: page(() => import('./pages/CartPage')) },
+      { path: '/sign-in', lazy: page(() => import('./pages/SignInPage')) },
+      { path: '/register', lazy: page(() => import('./pages/RegisterPage')) },
+      { path: '/forgot-password', lazy: page(() => import('./pages/ForgotPasswordPage')) },
+      { path: '/reset-password', lazy: page(() => import('./pages/ResetPasswordPage')) },
       // Signed-in customers only: visitors are sent to sign in, then brought back.
       {
         element: <ProtectedRoute />,
         children: [
-          { path: '/checkout', element: <CheckoutPage /> },
-          { path: '/order-sent', element: <OrderSentPage /> },
-          { path: '/profile', element: <ProfilePage /> },
-          { path: '/orders', element: <OrdersPage /> },
-          { path: '/order-placed/:ref', element: <OrderPlacedPage /> },
-          { path: '/notifications', element: <NotificationsPage /> },
-          { path: '/owner/orders', element: <OwnerOrdersPage /> },
+          { path: '/checkout', lazy: page(() => import('./pages/CheckoutPage')) },
+          { path: '/order-sent', lazy: page(() => import('./pages/OrderSentPage')) },
+          { path: '/profile', lazy: page(() => import('./pages/ProfilePage')) },
+          { path: '/orders', lazy: page(() => import('./pages/OrdersPage')) },
+          { path: '/order-placed/:ref', lazy: page(() => import('./pages/OrderPlacedPage')) },
+          { path: '/notifications', lazy: page(() => import('./pages/NotificationsPage')) },
+          { path: '/owner/orders', lazy: page(() => import('./pages/OwnerOrdersPage')) },
         ],
       },
-      { path: '/contact', element: <ContactPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { path: '/contact', lazy: page(() => import('./pages/ContactPage')) },
+      { path: '*', lazy: page(() => import('./pages/NotFoundPage')) },
     ],
   },
 ])

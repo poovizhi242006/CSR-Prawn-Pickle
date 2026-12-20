@@ -1,12 +1,16 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useCart } from '../../cart/useCart'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
 import { BRAND, NAV_LINKS } from '../../data/site'
 import { Container } from '../ui/Container'
 import { Seal } from '../ui/Seal'
-import { AccountMenu } from './AccountMenu'
-import { NotificationBell } from './NotificationBell'
+
+// Only signed-in customers see these, and they need the order database, so they download after sign-in.
+const AccountMenu = lazy(() => import('./AccountMenu').then((m) => ({ default: m.AccountMenu })))
+const NotificationBell = lazy(() => import('./NotificationBell').then((m) => ({ default: m.NotificationBell })))
+/** Same size as the account button, so nothing shifts while it loads. */
+const AvatarSpace = () => <span aria-hidden="true" className="h-11 w-11 rounded-full bg-crimson" />
 
 const CartIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -83,9 +87,15 @@ export function Navbar() {
               </span>
             )}
           </Link>
-          {user && <NotificationBell uid={user.uid} onNavigate={close} />}
+          {user && (
+            <Suspense fallback={<span aria-hidden="true" className="hidden h-11 w-11 sm:block" />}>
+              <NotificationBell uid={user.uid} onNavigate={close} />
+            </Suspense>
+          )}
           {user ? (
-            <AccountMenu user={user} onNavigate={close} />
+            <Suspense fallback={<AvatarSpace />}>
+              <AccountMenu user={user} onNavigate={close} />
+            </Suspense>
           ) : (
             <Link
               to="/sign-in"
