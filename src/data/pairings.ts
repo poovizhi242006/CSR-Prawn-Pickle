@@ -27,7 +27,7 @@ export const MEALS: MealPairing[] = [
     note: 'The classic',
     tip: 'Mix a spoonful into hot steamed rice with a little ghee or gingelly oil.',
     image: '/meals/steamed-rice.webp',
-    pickles: ['prawn-pickle', 'dry-fish-pickle', 'crab-pickle', 'dry-prawn-pickle', 'fish-pickle', 'chettinad-prawn-pickle', 'kerala-crab-roast-pickle', 'seer-fish-pickle', 'coastal-chicken-pickle', 'tamarind-crab-pickle'],
+    pickles: ['prawn-pickle', 'dry-fish-pickle', 'crab-pickle', 'dry-prawn-pickle', 'fish-pickle', 'chettinad-prawn-pickle', 'kerala-crab-roast-pickle', 'seer-fish-pickle', 'coastal-chicken-pickle', 'tamarind-crab-pickle', 'kerala-mackerel-pickle', 'nethili-anchovy-pickle'],
   },
   {
     id: 'curd-rice',
@@ -35,7 +35,7 @@ export const MEALS: MealPairing[] = [
     note: 'Cool and comforting',
     tip: 'A small spoonful beside cool curd rice: the curd softens the heat of the fiery pickles.',
     image: '/meals/curd-rice.webp',
-    pickles: ['chilli-prawn-pickle', 'fish-pickle', 'dry-fish-pickle', 'prawn-pickle', 'red-chilli-fish-pickle', 'goan-prawn-balchao', 'crab-claw-pickle', 'mango-prawn-pickle'],
+    pickles: ['chilli-prawn-pickle', 'fish-pickle', 'dry-fish-pickle', 'prawn-pickle', 'red-chilli-fish-pickle', 'goan-prawn-balchao', 'crab-claw-pickle', 'mango-prawn-pickle', 'nethili-anchovy-pickle', 'kerala-mackerel-pickle'],
   },
   {
     id: 'dosa',
@@ -43,7 +43,7 @@ export const MEALS: MealPairing[] = [
     note: 'Crisp and golden',
     tip: 'Spread a thin layer inside a crisp dosa, or serve a spoonful on the side.',
     image: '/meals/dosa.webp',
-    pickles: ['gongura-prawn-pickle', 'squid-pickle', 'chilli-prawn-pickle', 'tuna-pickle', 'pepper-prawn-pickle', 'garlic-crab-pickle', 'chilli-squid-pickle', 'lemon-chicken-pickle'],
+    pickles: ['gongura-prawn-pickle', 'squid-pickle', 'chilli-prawn-pickle', 'tuna-pickle', 'pepper-prawn-pickle', 'garlic-crab-pickle', 'chilli-squid-pickle', 'lemon-chicken-pickle', 'kerala-mackerel-pickle'],
   },
   {
     id: 'idli',
@@ -59,7 +59,7 @@ export const MEALS: MealPairing[] = [
     note: 'Warm and hearty',
     tip: 'Roll a warm chapati around a spoonful of pickle for a quick, bold bite.',
     image: '/meals/chapati.webp',
-    pickles: ['chicken-pickle', 'chicken-fry-pickle', 'tuna-pickle', 'crab-pickle', 'gongura-chicken-pickle', 'coastal-chicken-pickle', 'lemon-chicken-pickle', 'pepper-prawn-pickle'],
+    pickles: ['chicken-pickle', 'chicken-fry-pickle', 'tuna-pickle', 'crab-pickle', 'gongura-chicken-pickle', 'coastal-chicken-pickle', 'lemon-chicken-pickle', 'pepper-prawn-pickle', 'kerala-mackerel-pickle'],
   },
 ]
 
