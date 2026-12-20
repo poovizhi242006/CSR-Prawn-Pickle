@@ -15,9 +15,9 @@ export function OrderSummary({ lines, count, subtotal, compact, totalLabel = 'Es
       {compact && (
         <ul className="relative mt-5 flex flex-col gap-2 text-sm">
           {lines.map((l) => (
-            <li key={l.product.slug} className="flex justify-between gap-4">
+            <li key={l.key} className="flex justify-between gap-4">
               <span className="min-w-0 text-soft">
-                {l.product.name} <span className="text-mute">× {l.qty}</span>
+                {l.product.name} <span className="text-mute">({l.jar.label}) × {l.qty}</span>
               </span>
               <span className="tabular-nums">{formatPrice(l.lineTotal)}</span>
             </li>

@@ -107,6 +107,34 @@ if (import.meta.env.DEV) {
   for (const p of PRODUCTS) if (p.price !== null && p.price >= MAX_PRICE) console.warn(`${p.name}: ₹${p.price} is not under ₹${MAX_PRICE}`)
 }
 
+// DEMO JAR SIZES: placeholders until CSR confirms the real sizes and prices.
+// The 250 g price is the product's price; bigger jars are worked out from it and rounded to end in 9.
+// To use real sizes, replace DEMO_SIZES (or give each product its own list) and set SIZES_ARE_DEMO to false.
+export const SIZES_ARE_DEMO = true
+const DEMO_SIZES = [
+  { id: '250g', label: '250 g', factor: 1 },
+  { id: '500g', label: '500 g', factor: 1.9 },
+  { id: '1kg', label: '1 kg', factor: 3.6 },
+] as const
+export const DEFAULT_JAR = DEMO_SIZES[0].id
+
+export type JarOption = { id: string; label: string; price: number | null }
+
+const endIn9 = (n: number) => Math.round((n + 1) / 10) * 10 - 1
+
+/** Every jar size a product comes in, with its price. */
+export const jarOptions = (p: Pick<Product, 'price'>): JarOption[] =>
+  DEMO_SIZES.map((s) => ({ id: s.id, label: s.label, price: p.price === null ? null : s.factor === 1 ? p.price : endIn9(p.price * s.factor) }))
+
+/** One size of a product; an unknown id falls back to the smallest jar. */
+export const jarOption = (p: Pick<Product, 'price'>, id: string): JarOption => {
+  const all = jarOptions(p)
+  return all.find((o) => o.id === id) ?? all[0]
+}
+
+/** The size id for a size label saved on an order ("500 g" → "500g"), for Order again. */
+export const jarIdFor = (label: string) => DEMO_SIZES.find((d) => d.label === label)?.id ?? DEFAULT_JAR
+
 /** The jar size to show customers, or '' while it is still a [SIZE] placeholder. */
 export const jarSize = (p: Pick<Product, 'size'>) => (/^\s*\[.*\]\s*$/.test(p.size) ? '' : p.size.trim())
 

@@ -1,7 +1,7 @@
 // An order, independent of how it is sent. Phase 1 sends it on WhatsApp;
 // online payment can later take the same Order without changing the cart or checkout form.
 import { BRAND, WHATSAPP_NUMBER } from '../data/site'
-import { formatPrice, jarSize } from '../data/products'
+import { formatPrice } from '../data/products'
 import type { CartLine } from '../cart/useCart'
 
 export type CustomerDetails = {
@@ -38,9 +38,9 @@ export function buildOrder(lines: CartLine[], subtotal: number | null, customer:
     lines: lines.map((l) => ({
       slug: l.product.slug,
       name: l.product.name,
-      size: jarSize(l.product),
+      size: l.jar.label,
       qty: l.qty,
-      unitPrice: l.product.price,
+      unitPrice: l.jar.price,
       lineTotal: l.lineTotal,
     })),
     subtotal,

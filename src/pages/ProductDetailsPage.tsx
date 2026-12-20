@@ -10,7 +10,7 @@ import { HeatScale } from '../components/ui/HeatScale'
 import { flavourLabel } from '../data/flavours'
 import { HEAT_LEVELS } from '../data/heat'
 import { MEALS, PAIRINGS_ARE_SUGGESTIONS } from '../data/pairings'
-import { formatPrice, getProductBySlug, PRODUCTS } from '../data/products'
+import { formatPrice, getProductBySlug, jarOptions, PRODUCTS } from '../data/products'
 import NotFoundPage from './NotFoundPage'
 
 export default function ProductDetailsPage() {
@@ -79,8 +79,11 @@ export default function ProductDetailsPage() {
               <h1 className="font-serif text-5xl leading-none font-semibold sm:text-6xl">{product.name}</h1>
 
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="text-3xl font-bold">{formatPrice(product.price)}</span>
-                <span className="text-soft">{product.size}</span>
+                <span className="text-3xl font-bold">
+                  <small className="mr-1.5 text-base font-medium text-soft">from</small>
+                  {formatPrice(product.price)}
+                </span>
+                <span className="text-soft">{jarOptions(product)[0].label}</span>
                 <span className="text-sm text-mute">Estimated price, confirmed on WhatsApp</span>
               </div>
 

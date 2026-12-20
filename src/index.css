@@ -313,6 +313,29 @@
   text-transform: uppercase;
   color: var(--color-crimson-hi);
 }
+/* Jar size picker on the product page: three cards, crimson when chosen (same look as the payment cards). */
+.jar-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.jar-size {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 12px 6px;
+  border: 1px solid var(--color-line-2);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.jar-size input { position: absolute; opacity: 0; pointer-events: none; }
+.jar-size:hover { border-color: rgba(181, 18, 27, 0.5); }
+.jar-size:has(input:checked) { border-color: var(--color-crimson-hi); background: color-mix(in srgb, var(--color-crimson-hi) 7%, transparent); }
+.jar-size:has(input:focus-visible) { outline: 2px solid var(--color-crimson-hi); outline-offset: 2px; }
+.jar-size:active { transform: scale(0.97); }
+.jar-size-label { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; line-height: 1; }
+.jar-size-price { font-size: 13px; font-weight: 600; color: var(--color-soft); font-variant-numeric: tabular-nums lining-nums; }
+.jar-size:has(input:checked) .jar-size-price { color: var(--color-crimson-hi); }
+
 .co-method {
   border: 1px solid var(--color-line-2);
   border-radius: 14px;

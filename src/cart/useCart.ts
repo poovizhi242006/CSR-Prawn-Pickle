@@ -1,8 +1,8 @@
 import { useMemo, useSyncExternalStore } from 'react'
-import { getProductBySlug, type Product } from '../data/products'
+import { getProductBySlug, jarOption, type JarOption, type Product } from '../data/products'
 import { cartStore } from './cartStore'
 
-export type CartLine = { product: Product; qty: number; lineTotal: number | null }
+export type CartLine = { key: string; product: Product; jar: JarOption; qty: number; lineTotal: number | null }
 
 /** The cart joined with the catalogue. Jars no longer in the catalogue are skipped. */
 export function useCart() {
@@ -12,7 +12,9 @@ export function useCart() {
     const lines: CartLine[] = []
     for (const i of items) {
       const product = getProductBySlug(i.slug)
-      if (product) lines.push({ product, qty: i.qty, lineTotal: product.price === null ? null : product.price * i.qty })
+      if (!product) continue
+      const jar = jarOption(product, i.size)
+      lines.push({ key: `${product.slug}:${jar.id}`, product, jar, qty: i.qty, lineTotal: jar.price === null ? null : jar.price * i.qty })
     }
     const count = lines.reduce((n, l) => n + l.qty, 0)
     // The subtotal is only a number when every jar has a confirmed price.

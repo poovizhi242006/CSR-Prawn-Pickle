@@ -10,7 +10,7 @@ import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import '../components/profile/profile.css'
 import { Seal } from '../components/ui/Seal'
-import { formatPrice, jarSize } from '../data/products'
+import { formatPrice } from '../data/products'
 import { DELIVERY_CHARGE } from '../data/site'
 import { placeDirectOrder, type PaymentMethod } from '../orders/directOrders'
 import { askToNotify } from '../orders/liveNotify'
@@ -276,14 +276,13 @@ export default function CheckoutPage() {
                     </Link>
                   </div>
                   <ul className="mt-5 flex flex-col divide-y divide-line">
-                    {cart.lines.map(({ product, qty, lineTotal }) => (
-                      <li key={product.slug} className="grid grid-cols-[64px_1fr_auto] items-center gap-4 py-4">
+                    {cart.lines.map(({ key, product, jar, qty, lineTotal }) => (
+                      <li key={key} className="grid grid-cols-[64px_1fr_auto] items-center gap-4 py-4">
                         <ProductImage src={product.images[0]} alt={product.name} label="Photo" className="aspect-[4/5] rounded-xl border border-line" />
                         <div className="min-w-0">
                           <p className="font-serif text-xl leading-tight font-semibold">{product.name}</p>
                           <p className="mt-1 text-sm text-soft">
-                            {jarSize(product) && `${jarSize(product)} · `}
-                            {formatPrice(product.price)} each · × {qty}
+                            {jar.label} · {formatPrice(jar.price)} each · × {qty}
                           </p>
                         </div>
                         <span className="font-semibold tabular-nums">{formatPrice(lineTotal)}</span>
@@ -411,11 +410,11 @@ export default function CheckoutPage() {
           </div>
 
           <ul className="flex flex-col gap-2 border-y border-line py-4 text-sm">
-            {cart.lines.map(({ product, qty, lineTotal }) => (
-              <li key={product.slug} className="flex justify-between gap-4">
+            {cart.lines.map(({ key, product, jar, qty, lineTotal }) => (
+              <li key={key} className="flex justify-between gap-4">
                 <span>
                   {product.name}
-                  {jarSize(product) && <span className="text-soft"> ({jarSize(product)})</span>} <span className="text-soft">× {qty}</span>
+                  <span className="text-soft"> ({jar.label})</span> <span className="text-soft">× {qty}</span>
                 </span>
                 <span className="tabular-nums">{formatPrice(lineTotal)}</span>
               </li>

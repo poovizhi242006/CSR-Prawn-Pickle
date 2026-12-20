@@ -6,7 +6,7 @@ import { Container } from '../components/ui/Container'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { HeatScale } from '../components/ui/HeatScale'
 import { getMeal, MEALS, PAIRINGS_ARE_SUGGESTIONS, type MealPairing } from '../data/pairings'
-import { formatPrice, getProductBySlug, type Product } from '../data/products'
+import { DEFAULT_JAR, formatPrice, getProductBySlug, type Product } from '../data/products'
 
 /** A pickle in the pairing results: photo, price, heat, and a one-tap Add to cart. */
 function PairingPickle({ product, rank, delay }: { product: Product; rank: number; delay: number }) {
@@ -37,7 +37,7 @@ function PairingPickle({ product, rank, delay }: { product: Product; rank: numbe
           type="button"
           disabled={soldOut}
           onClick={() => {
-            cartStore.add(product.slug, 1)
+            cartStore.add(product.slug, DEFAULT_JAR, 1)
             setAdded(true)
             window.setTimeout(() => setAdded(false), 2200)
           }}

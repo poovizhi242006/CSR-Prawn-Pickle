@@ -8,7 +8,7 @@ import { ButtonLink } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Seal } from '../components/ui/Seal'
-import { formatPrice, jarSize } from '../data/products'
+import { formatPrice } from '../data/products'
 import { CheckoutSteps } from '../orders/CheckoutSteps'
 import { OrderSummary } from '../orders/OrderSummary'
 
@@ -52,8 +52,8 @@ export default function CartPage() {
             <div className="grid items-start gap-10 lg:grid-cols-[1fr_400px] lg:gap-14">
               {/* Lines */}
               <ul className="flex flex-col divide-y divide-line border-y border-line">
-                {cart.lines.map(({ product, qty, lineTotal }) => (
-                  <li key={product.slug} className="grid grid-cols-[88px_1fr] gap-5 py-6 sm:grid-cols-[120px_1fr]">
+                {cart.lines.map(({ key, product, jar, qty, lineTotal }) => (
+                  <li key={key} className="grid grid-cols-[88px_1fr] gap-5 py-6 sm:grid-cols-[120px_1fr]">
                     <Link to={`/collection/${product.slug}`} className="block">
                       <ProductImage src={product.images[0]} alt={product.name} label="Photo" className="aspect-[4/5] rounded-2xl border border-line" />
                     </Link>
@@ -64,8 +64,7 @@ export default function CartPage() {
                             {product.name}
                           </Link>
                           <div className="mt-1 text-sm text-soft">
-                            {jarSize(product) && `${jarSize(product)} · `}
-                            {formatPrice(product.price)} each
+                            {jar.label} jar · {formatPrice(jar.price)} each
                           </div>
                         </div>
                         <div className="text-right font-semibold tabular-nums">{formatPrice(lineTotal)}</div>
@@ -75,10 +74,10 @@ export default function CartPage() {
                         <p className="text-sm text-blush">This jar is out of stock. Please remove it to continue.</p>
                       )}
                       <div className="mt-auto flex flex-wrap items-center gap-4">
-                        <QtyStepper size="sm" value={qty} onChange={(n) => cart.setQty(product.slug, n)} label={`Quantity of ${product.name}`} />
+                        <QtyStepper size="sm" value={qty} onChange={(n) => cart.setQty(product.slug, jar.id, n)} label={`Quantity of ${product.name}, ${jar.label}`} />
                         <button
                           type="button"
-                          onClick={() => cart.remove(product.slug)}
+                          onClick={() => cart.remove(product.slug, jar.id)}
                           className="text-sm text-soft underline decoration-line underline-offset-4 transition-colors hover:text-white hover:decoration-crimson-hi"
                         >
                           Remove

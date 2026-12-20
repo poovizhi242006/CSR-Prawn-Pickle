@@ -109,7 +109,7 @@ export async function placeDirectOrder(user: { uid: string; email: string | null
       status: 'placed',
       title: 'Order Placed Successfully!',
       message: `Your CSR Prawn Pickle order #${ref} has been received. We will update you when its status changes.`,
-      items: order.lines.map((l) => `${l.name} × ${l.qty}`),
+      items: order.lines.map((l) => `${l.name}${l.size ? ` (${l.size})` : ''} × ${l.qty}`),
       payment,
       read: false,
       createdAt: serverTimestamp(),
@@ -139,7 +139,7 @@ export async function setOrderStatus(order: DirectOrder, status: OrderStatus) {
     status,
     title: `Order ${info.label}`,
     message: `Your CSR Prawn Pickle order #${order.ref}: ${info.note}`,
-    items: order.lines.map((l) => `${l.name} × ${l.qty}`),
+    items: order.lines.map((l) => `${l.name}${l.size ? ` (${l.size})` : ''} × ${l.qty}`),
     read: false,
     createdAt: serverTimestamp(),
   })
@@ -156,7 +156,7 @@ export async function markPaid(order: DirectOrder) {
     status: order.status,
     title: 'Payment received',
     message: `Thank you! We’ve received the cash payment for your CSR Prawn Pickle order #${order.ref}.`,
-    items: order.lines.map((l) => `${l.name} × ${l.qty}`),
+    items: order.lines.map((l) => `${l.name}${l.size ? ` (${l.size})` : ''} × ${l.qty}`),
     read: false,
     createdAt: serverTimestamp(),
   })

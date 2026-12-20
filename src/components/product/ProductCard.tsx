@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { cartStore } from '../../cart/cartStore'
-import { formatPrice, jarSize, type Product } from '../../data/products'
+import { DEFAULT_JAR, formatPrice, jarOptions, type Product } from '../../data/products'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { HeatScale } from '../ui/HeatScale'
 import { AvailabilityBadge } from './AvailabilityBadge'
@@ -26,7 +26,7 @@ export function ProductCard({ product, index }: ProductCardProps) {
   }, [added])
 
   const add = () => {
-    cartStore.add(product.slug, 1)
+    cartStore.add(product.slug, DEFAULT_JAR, 1)
     setAdded(true)
   }
   const reduce = useReducedMotion()
@@ -69,7 +69,7 @@ export function ProductCard({ product, index }: ProductCardProps) {
           <div className="flex items-center justify-between">
             <span className="text-[19px] font-bold">
               {formatPrice(product.price)}
-              {jarSize(product) && <span className="ml-2 text-[13px] font-medium text-soft">· {jarSize(product)}</span>}
+              <span className="ml-2 text-[13px] font-medium text-soft">· {jarOptions(product)[0].label}</span>
             </span>
             <HeatScale level={product.heat} />
           </div>

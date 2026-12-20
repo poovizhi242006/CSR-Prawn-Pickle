@@ -19,7 +19,7 @@ import {
 } from '../compass/scoring'
 import { FLAVOURS, type FlavourId } from '../data/flavours'
 import { HEAT_LEVELS, type HeatLevel } from '../data/heat'
-import { formatPrice, PRODUCTS } from '../data/products'
+import { DEFAULT_JAR, formatPrice, PRODUCTS } from '../data/products'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { themedSrc, useTheme } from '../theme/theme'
 
@@ -321,7 +321,7 @@ export default function FlavourCompassPage() {
                           <button
                             type="button"
                             onClick={() => {
-                              cartStore.add(top.product.slug, 1)
+                              cartStore.add(top.product.slug, DEFAULT_JAR, 1)
                               setAdded(true)
                             }}
                             className={`fx fx-solid fx-sweep inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-semibold ${added ? 'bg-burgundy' : 'bg-crimson-hi hover:bg-[#c0141e]'}`}

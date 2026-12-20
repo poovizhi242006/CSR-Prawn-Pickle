@@ -1,7 +1,9 @@
 // The cart lives in the browser (localStorage), so guests keep their jars without an account.
-// It stores only product slugs and quantities; names and prices always come from the catalogue.
+// It stores only product slugs, jar sizes and quantities; names and prices always come from the catalogue.
 
-export type CartItem = { slug: string; qty: number }
+import { DEFAULT_JAR } from '../data/products'
+
+export type CartItem = { slug: string; size: string; qty: number }
 
 const KEY = 'csr-cart'
 export const MAX_QTY = 20
@@ -14,7 +16,8 @@ function read(): CartItem[] {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? '[]')
     return Array.isArray(raw)
-      ? raw.filter((i) => typeof i?.slug === 'string' && Number.isInteger(i?.qty) && i.qty > 0).map((i) => ({ slug: i.slug, qty: Math.min(i.qty, MAX_QTY) }))
+      ? raw.filter((i) => typeof i?.slug === 'string' && Number.isInteger(i?.qty) && i.qty > 0)// Carts saved before sizes existed get the smallest jar.
+          .map((i) => ({ slug: i.slug, size: typeof i.size === 'string' ? i.size : DEFAULT_JAR, qty: Math.min(i.qty, MAX_QTY) }))
       : []
   } catch {
     return []
@@ -41,6 +44,7 @@ if (typeof window !== 'undefined') {
   })
 }
 
+const same = (i: CartItem, slug: string, size: string) => i.slug === slug && i.size === size
 const clamp = (n: number) => Math.max(1, Math.min(MAX_QTY, Math.round(n)))
 
 export const cartStore = {
@@ -51,15 +55,15 @@ export const cartStore = {
   getSnapshot: () => items,
   getServerSnapshot: (): CartItem[] => [],
 
-  add(slug: string, qty = 1) {
-    const found = items.find((i) => i.slug === slug)
-    commit(found ? items.map((i) => (i.slug === slug ? { ...i, qty: clamp(i.qty + qty) } : i)) : [...items, { slug, qty: clamp(qty) }])
+  add(slug: string, size: string, qty = 1) {
+    const found = items.find((i) => same(i, slug, size))
+    commit(found ? items.map((i) => (same(i, slug, size) ? { ...i, qty: clamp(i.qty + qty) } : i)) : [...items, { slug, size, qty: clamp(qty) }])
   },
-  setQty(slug: string, qty: number) {
-    commit(items.map((i) => (i.slug === slug ? { ...i, qty: clamp(qty) } : i)))
+  setQty(slug: string, size: string, qty: number) {
+    commit(items.map((i) => (same(i, slug, size) ? { ...i, qty: clamp(qty) } : i)))
   },
-  remove(slug: string) {
-    commit(items.filter((i) => i.slug !== slug))
+  remove(slug: string, size: string) {
+    commit(items.filter((i) => !same(i, slug, size)))
   },
   clear() {
     commit([])

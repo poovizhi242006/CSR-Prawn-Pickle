@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { cartStore } from '../../cart/cartStore'
-import { formatPrice, getProductBySlug } from '../../data/products'
+import { formatPrice, getProductBySlug, jarIdFor } from '../../data/products'
 import type { SavedOrder } from '../../orders/savedDetails'
 import { ButtonLink } from '../ui/Button'
 import { Seal } from '../ui/Seal'
@@ -16,7 +16,7 @@ export function OrdersList({ orders, onToast }: { orders: SavedOrder[]; onToast:
     for (const l of o.lines) {
       const p = getProductBySlug(l.slug)
       if (p && p.availability !== 'out-of-stock') {
-        cartStore.add(l.slug, l.qty)
+        cartStore.add(l.slug, jarIdFor(l.size), l.qty)
         added++
       }
     }
