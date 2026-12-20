@@ -75,7 +75,8 @@ export function AccountMenu({ user, onNavigate }: { user: AuthUser; onNavigate?:
         aria-controls="account-menu"
         className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-crimson font-serif text-lg font-semibold text-[#feeee1] shadow-[0_0_0_1px_var(--color-crimson-hi)] transition-shadow duration-300 hover:shadow-[0_0_0_2px_var(--color-crimson-hi)]"
       >
-        {user.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" /> : initial}
+        {/* Always the CSR-style initial: Google's default pictures come in colours outside the brand. */}
+        {initial}
       </button>
       {/* Phones have no bell in the bar: a dot on the avatar says there's something unread. */}
       {unread > 0 && (

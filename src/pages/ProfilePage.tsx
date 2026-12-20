@@ -225,11 +225,7 @@ export default function ProfilePage() {
               <div className="pf-avatar">
                 <span className="ring" />
                 <span className="face font-serif text-[40px] font-semibold">
-                  {user.photoURL ? (
-                    <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
-                  ) : (
-                    initials(user.displayName, user.email)
-                  )}
+                  {initials(user.displayName, user.email)}
                 </span>
               </div>
               <span className="pf-badge">
