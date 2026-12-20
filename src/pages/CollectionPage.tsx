@@ -44,7 +44,7 @@ export default function CollectionPage() {
         intro="Every jar carries the five-bar CSR Heat Scale. Choose prawn, seafood or chicken, then filter by heat or flavour to find yours."
       />
 
-      <section className="py-14 sm:py-20">
+      <section className="pt-10 pb-14 sm:pb-20">
         <Container>
           <div className="flex flex-col gap-6 border-b border-line pb-10">
             <fieldset className="flex flex-col gap-3">
