@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { cartStore } from '../../cart/cartStore'
 import { formatPrice, getProductBySlug } from '../../data/products'
-import { STATUSES, statusInfo, type DirectOrder } from '../../orders/directOrders'
+import { STATUSES, paymentText, statusInfo, type DirectOrder } from '../../orders/directOrders'
 import { formatDate, smallBtn } from './helpers'
 import './profile.css'
 
@@ -109,6 +109,10 @@ export function DirectOrdersList({ orders, focus, onToast }: { orders: DirectOrd
                       <div className="flex justify-between font-semibold">
                         <dt>{o.deliveryCharge === null ? 'Estimated total' : 'Total'}</dt>
                         <dd className="tabular-nums">{o.total === null ? 'To be confirmed' : formatPrice(o.total)}</dd>
+                      </div>
+                      <div className="mt-1 flex justify-between gap-4">
+                        <dt className="text-soft">Payment</dt>
+                        <dd className={`text-right ${o.paymentStatus === 'paid' ? 'font-semibold text-[#2e7d4f]' : ''}`}>{paymentText(o.payment, o.paymentStatus, o.total)}</dd>
                       </div>
                     </dl>
                   </div>

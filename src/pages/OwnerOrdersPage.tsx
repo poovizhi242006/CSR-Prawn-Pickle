@@ -7,7 +7,7 @@ import { Toast } from '../components/profile/Toast'
 import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import { formatPrice } from '../data/products'
-import { STATUSES, setOrderStatus, useAllOrders, useIsOwner, type DirectOrder, type OrderStatus } from '../orders/directOrders'
+import { STATUSES, markPaid, setOrderStatus, useAllOrders, useIsOwner, type DirectOrder, type OrderStatus } from '../orders/directOrders'
 
 const select =
   'h-11 rounded-full border border-line-2 bg-charcoal px-4 text-sm font-semibold focus:border-crimson-hi focus:outline-none'
@@ -15,6 +15,22 @@ const select =
 function OwnerOrder({ o, onToast }: { o: DirectOrder; onToast: (t: string) => void }) {
   const [next, setNext] = useState<OrderStatus>(o.status)
   const [saving, setSaving] = useState(false)
+
+  const [paying, setPaying] = useState(false)
+  const cod = o.payment === 'cod'
+  const paid = o.paymentStatus === 'paid' || o.paymentStatus === 'paid-demo'
+
+  const collect = async () => {
+    if (!window.confirm(`Mark #${o.ref} as paid? Only do this once the cash has been collected.`)) return
+    setPaying(true)
+    try {
+      await markPaid(o)
+      onToast(`#${o.ref} is marked as paid. The customer has been notified.`)
+    } catch {
+      onToast('The payment could not be saved. Please try again.')
+    }
+    setPaying(false)
+  }
 
   const save = async () => {
     if (next === o.status) return
@@ -36,7 +52,14 @@ function OwnerOrder({ o, onToast }: { o: DirectOrder; onToast: (t: string) => vo
           <p className="font-semibold">#{o.ref}</p>
           <p className="text-xs text-mute">{formatDate(o.createdAt, true)}</p>
         </div>
-        <StatusPill status={o.status} />
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="co-demo" data-paid={paid}>
+            {cod ? 'COD' : o.payment === 'online-demo' ? 'Online (demo)' : 'Payment: CSR'}
+            {' · '}
+            {paid ? 'Paid' : cod ? 'Due' : 'Unpaid'}
+          </span>
+          <StatusPill status={o.status} />
+        </div>
       </div>
 
       <div className="mt-5 grid gap-6 border-t border-line pt-5 md:grid-cols-2">
@@ -87,6 +110,11 @@ function OwnerOrder({ o, onToast }: { o: DirectOrder; onToast: (t: string) => vo
         <button type="button" onClick={save} disabled={saving || next === o.status} className={`${smallBtn} disabled:opacity-40`}>
           {saving ? 'Saving…' : 'Update status'}
         </button>
+        {cod && !paid && (
+          <button type="button" onClick={collect} disabled={paying} className={`${smallBtn} sm:ml-auto disabled:opacity-40`}>
+            {paying ? 'Saving…' : 'Mark as paid (cash collected)'}
+          </button>
+        )}
       </div>
     </li>
   )

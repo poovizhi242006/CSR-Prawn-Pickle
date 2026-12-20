@@ -5,6 +5,7 @@ import { collection, doc, getDoc, onSnapshot, orderBy, query, serverTimestamp, w
 import { useEffect, useState } from 'react'
 import { DELIVERY_CHARGE } from '../data/site'
 import { db } from '../lib/firebase'
+import { formatPrice } from '../data/products'
 import { makeOrderRef, type CustomerDetails, type Order } from './order'
 
 export const STATUSES = [
@@ -21,6 +22,18 @@ export const statusInfo = (s: string) => STATUSES.find((x) => x.id === s) ?? STA
 
 export type OrderLine = Order['lines'][number]
 
+/** How the customer pays. "online-demo" is a demonstration: no money is taken. */
+export type PaymentMethod = 'cod' | 'online-demo'
+/** What the customer sees for payment. */
+export const paymentText = (method: string, status: string, total: number | null) =>
+  status === 'paid'
+    ? 'Paid'
+    : method === 'cod'
+      ? `Cash on Delivery${total === null ? '' : ` · pay ${formatPrice(total)} when it arrives`}`
+      : method === 'online-demo'
+        ? 'Paid online (demo, no money taken)'
+        : 'Confirmed by CSR'
+
 export type DirectOrder = {
   ref: string
   uid: string
@@ -32,6 +45,9 @@ export type DirectOrder = {
   /** null: not set yet, CSR confirms it. */
   deliveryCharge: number | null
   total: number | null
+  payment: string
+  /** due-on-delivery (COD, not collected yet), paid (COD collected), paid-demo (online demo) */
+  paymentStatus: string
   createdAt: string | null
   updatedAt: string | null
 }
@@ -49,6 +65,8 @@ function fromData(d: DocumentData): DirectOrder {
     subtotal: d.subtotal ?? null,
     deliveryCharge: d.deliveryCharge ?? null,
     total: d.total ?? null,
+    payment: String(d.payment ?? ''),
+    paymentStatus: String(d.paymentStatus ?? ''),
     createdAt: iso(d.createdAt),
     updatedAt: iso(d.updatedAt),
   }
@@ -60,7 +78,7 @@ const SAVE_TIMEOUT = 20000
  * Saves the order and its "order placed" notification in one write.
  * Resolves with the saved order ref only after Firestore has stored both.
  */
-export async function placeDirectOrder(user: { uid: string; email: string | null }, order: Order): Promise<string> {
+export async function placeDirectOrder(user: { uid: string; email: string | null }, order: Order, payment: PaymentMethod): Promise<string> {
   const deliveryCharge = DELIVERY_CHARGE
   const total = order.subtotal === null ? null : order.subtotal + (deliveryCharge ?? 0)
 
@@ -80,7 +98,8 @@ export async function placeDirectOrder(user: { uid: string; email: string | null
       subtotal: order.subtotal,
       deliveryCharge,
       total,
-      payment: 'to-be-confirmed',
+      payment,
+      paymentStatus: payment === 'cod' ? 'due-on-delivery' : 'paid-demo',
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     })
@@ -90,6 +109,8 @@ export async function placeDirectOrder(user: { uid: string; email: string | null
       status: 'placed',
       title: 'Order Placed Successfully!',
       message: `Your CSR Prawn Pickle order #${ref} has been received. We will update you when its status changes.`,
+      items: order.lines.map((l) => `${l.name} × ${l.qty}`),
+      payment,
       read: false,
       createdAt: serverTimestamp(),
     })
@@ -118,6 +139,24 @@ export async function setOrderStatus(order: DirectOrder, status: OrderStatus) {
     status,
     title: `Order ${info.label}`,
     message: `Your CSR Prawn Pickle order #${order.ref}: ${info.note}`,
+    items: order.lines.map((l) => `${l.name} × ${l.qty}`),
+    read: false,
+    createdAt: serverTimestamp(),
+  })
+  await batch.commit()
+}
+
+/** Owner action: cash collected for a Cash on Delivery order. Tells the customer. */
+export async function markPaid(order: DirectOrder) {
+  const batch = writeBatch(db)
+  batch.update(doc(db, 'orders', order.ref), { paymentStatus: 'paid', updatedAt: serverTimestamp() })
+  batch.set(doc(collection(db, 'users', order.uid, 'notifications')), {
+    kind: 'status',
+    orderId: order.ref,
+    status: order.status,
+    title: 'Payment received',
+    message: `Thank you! We’ve received the cash payment for your CSR Prawn Pickle order #${order.ref}.`,
+    items: order.lines.map((l) => `${l.name} × ${l.qty}`),
     read: false,
     createdAt: serverTimestamp(),
   })

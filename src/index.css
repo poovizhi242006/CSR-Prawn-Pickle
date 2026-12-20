@@ -266,3 +266,169 @@
 @media (prefers-reduced-motion: reduce) {
   .card-add.is-added { animation: none; }
 }
+
+/* ==========================================================================
+   Checkout payment choice and the online-payment demo sheet
+   ========================================================================== */
+.co-pay {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  border: 1px solid var(--color-line-2);
+  border-radius: 20px;
+  padding: 16px 18px;
+  transition: border-color 0.3s var(--ease-brand), background-color 0.3s var(--ease-brand);
+}
+.co-pay:hover { border-color: rgba(181, 18, 27, 0.5); }
+.co-pay[data-on='true'] { border-color: var(--color-crimson-hi); background: color-mix(in srgb, var(--color-crimson-hi) 6%, transparent); }
+.co-pay:has(input:focus-visible) { outline: 2px solid var(--color-crimson-hi); outline-offset: 2px; }
+.co-pay-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-crimson-hi) 12%, transparent);
+  color: var(--color-crimson-hi);
+  font-weight: 700;
+}
+.co-pay-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-line-2);
+  transition: border 0.2s;
+}
+.co-pay[data-on='true'] .co-pay-radio { border: 6px solid var(--color-crimson-hi); }
+.co-demo {
+  border-radius: 999px;
+  border: 1px dashed var(--color-crimson-hi);
+  padding: 2px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-crimson-hi);
+}
+.co-method {
+  border: 1px solid var(--color-line-2);
+  border-radius: 14px;
+  padding: 12px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.co-method[data-on='true'] { border-color: var(--color-crimson-hi); background: color-mix(in srgb, var(--color-crimson-hi) 8%, transparent); }
+.co-spinner {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid var(--color-line-2);
+  border-top-color: var(--color-crimson-hi);
+  animation: co-spin 0.8s linear infinite;
+}
+.co-paid {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #2e7d4f;
+  animation: la-pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.co-paid svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes co-spin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   Live order alert: drops in from the top like a food app's notification
+   ========================================================================== */
+.la-wrap {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  z-index: 120;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.la-card {
+  position: relative;
+  width: min(380px, 100%);
+  overflow: hidden;
+  pointer-events: auto;
+  border-radius: 22px;
+  border: 1px solid rgba(254, 238, 225, 0.18);
+  padding: 16px 18px 18px;
+  color: #feeee1;
+  background: linear-gradient(150deg, #8b0000, #5c001e 70%, #3a0812);
+  box-shadow: 0 24px 60px -18px rgba(20, 0, 4, 0.65);
+  animation: la-in 0.55s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+.la-card[data-leaving='true'] { animation: la-out 0.35s var(--ease-brand) forwards; }
+.la-head { display: flex; align-items: center; gap: 10px; }
+.la-seal {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #feeee1;
+  color: #8b0000;
+  font: 700 11px var(--font-serif);
+}
+.la-app { flex: 1; font-size: 12px; color: rgba(254, 238, 225, 0.7); }
+.la-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  color: rgba(254, 238, 225, 0.75);
+}
+.la-close:hover { background: rgba(254, 238, 225, 0.12); color: #feeee1; }
+.la-title { margin-top: 10px; font: 600 22px/1.15 var(--font-serif); }
+.la-msg { margin-top: 4px; font-size: 13px; color: rgba(254, 238, 225, 0.82); }
+.la-items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.la-items li {
+  border-radius: 999px;
+  background: rgba(254, 238, 225, 0.12);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.la-view {
+  margin-top: 12px;
+  border-radius: 999px;
+  background: #feeee1;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8b0000;
+}
+.la-view:hover { background: #fff; }
+.la-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: #ffc9bd;
+  transform-origin: left;
+  animation: la-timer 7s linear forwards;
+}
+@keyframes la-in { from { opacity: 0; transform: translateY(-120%) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes la-out { to { opacity: 0; transform: translateY(-40%) scale(0.97); } }
+@keyframes la-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+@keyframes la-timer { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .la-card, .co-paid { animation-duration: 0.01s; }
+  .la-card[data-leaving='true'] { animation-duration: 0.01s; }
+  .la-timer { animation: none; }
+  .co-spinner { animation-duration: 2s; }
+}
+
+.co-demo[data-paid='true'] { border-style: solid; border-color: #2e7d4f; color: #2e7d4f; }

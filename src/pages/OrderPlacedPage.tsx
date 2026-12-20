@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { formatDate } from '../components/profile/helpers'
 import { formatPrice } from '../data/products'
-import { useOrder } from '../orders/directOrders'
+import { paymentText, useOrder } from '../orders/directOrders'
 import '../orders/orderPlaced.css'
 
 /**
@@ -100,8 +100,22 @@ export default function OrderPlacedPage() {
               <dd>{order.total === null ? 'To be confirmed' : formatPrice(order.total)}</dd>
             </div>
           </dl>
-          <p className="op-note op-in" style={{ animationDelay: '1.75s' }}>
-            {order.deliveryCharge === null ? 'Delivery charge and payment are confirmed by CSR. ' : 'Payment is confirmed by CSR. '}
+          <ul className="op-items op-in" style={{ animationDelay: '1.72s' }} aria-label="Your order">
+            {order.lines.map((l) => (
+              <li key={l.slug}>
+                <span>
+                  {l.name} <span className="op-dim">× {l.qty}</span>
+                </span>
+                <span>{formatPrice(l.lineTotal)}</span>
+              </li>
+            ))}
+            <li className="op-pay">
+              <span className="op-dim">Payment</span>
+              <span>{paymentText(order.payment, order.paymentStatus, order.total)}</span>
+            </li>
+          </ul>
+          <p className="op-note op-in" style={{ animationDelay: '1.8s' }}>
+            {order.deliveryCharge === null ? 'Delivery charge is confirmed by CSR. ' : ''}
             We’ll notify you here when your order’s status changes.
           </p>
 

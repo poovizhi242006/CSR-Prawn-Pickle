@@ -24,12 +24,14 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly([
              'ref', 'uid', 'email', 'channel', 'status', 'customer', 'lines',
-             'subtotal', 'deliveryCharge', 'total', 'payment', 'createdAt', 'updatedAt'])
+             'subtotal', 'deliveryCharge', 'total', 'payment', 'paymentStatus', 'createdAt', 'updatedAt'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.ref == orderId
         && request.resource.data.channel == 'direct'
         && request.resource.data.status == 'placed'
-        && request.resource.data.payment == 'to-be-confirmed'
+        // Cash on delivery, or the online-payment demo (no money is taken).
+        && ((request.resource.data.payment == 'cod' && request.resource.data.paymentStatus == 'due-on-delivery')
+            || (request.resource.data.payment == 'online-demo' && request.resource.data.paymentStatus == 'paid-demo'))
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time
         && request.resource.data.lines is list
@@ -39,9 +41,12 @@ service cloud.firestore {
         && request.resource.data.customer.phone is string
         && request.resource.data.customer.address is string;
 
+      // Owners move the status on, and mark a Cash on Delivery order as paid once the cash is collected.
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'paymentStatus', 'updatedAt'])
         && validStatus(request.resource.data.status)
+        && (!('paymentStatus' in request.resource.data)
+            || request.resource.data.paymentStatus in ['due-on-delivery', 'paid-demo', 'paid'])
         && request.resource.data.updatedAt == request.time;
 
       allow delete: if false;

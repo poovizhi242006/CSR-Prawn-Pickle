@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Footer } from './Footer'
+import { LiveOrderAlert } from './LiveOrderAlert'
 import { Navbar } from './Navbar'
 
 /** Scroll to the top on page change, or to the #section when the link has one. */
@@ -31,6 +32,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <LiveOrderAlert />
     </>
   )
 }

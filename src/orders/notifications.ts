@@ -13,6 +13,8 @@ export type Notice = {
   message: string
   read: boolean
   createdAt: string | null
+  /** e.g. ['Prawn Pickle × 2'] */
+  items: string[]
 }
 
 export function useNotifications(uid: string | undefined) {
@@ -38,6 +40,7 @@ export function useNotifications(uid: string | undefined) {
               message: String(x.message ?? ''),
               read: x.read === true,
               createdAt: t ? t.toDate().toISOString() : null,
+              items: Array.isArray(x.items) ? x.items.map(String) : [],
             }
           }),
         }),

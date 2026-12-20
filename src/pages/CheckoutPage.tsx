@@ -12,7 +12,8 @@ import '../components/profile/profile.css'
 import { Seal } from '../components/ui/Seal'
 import { formatPrice, jarSize } from '../data/products'
 import { DELIVERY_CHARGE } from '../data/site'
-import { placeDirectOrder } from '../orders/directOrders'
+import { placeDirectOrder, type PaymentMethod } from '../orders/directOrders'
+import { askToNotify } from '../orders/liveNotify'
 import { CheckoutSteps } from '../orders/CheckoutSteps'
 import { buildOrder, formatOrderMessage, hasWhatsAppNumber, whatsappUrl, type CustomerDetails } from '../orders/order'
 import { OrderSummary } from '../orders/OrderSummary'
@@ -39,6 +40,10 @@ export default function CheckoutPage() {
   const prefilled = !!(uid && loadDetails(uid))
   const confirmDialog = useRef<HTMLDialogElement>(null)
   const [saving, setSaving] = useState(false)
+  const [payWith, setPayWith] = useState<PaymentMethod>('cod')
+  /** confirm → (online only) pay → processing → paid → saved */
+  const [stage, setStage] = useState<'confirm' | 'pay' | 'processing' | 'paid'>('confirm')
+  const [demoMethod, setDemoMethod] = useState<'upi' | 'card' | 'netbanking'>('upi')
   const [saveError, setSaveError] = useState('')
 
   const set = (k: keyof CustomerDetails) => (e: { target: { value: string } }) => {
@@ -108,26 +113,48 @@ export default function CheckoutPage() {
   const openConfirm = () => {
     if (!check()) return
     setSaveError('')
+    setStage('confirm')
+    askToNotify()
     confirmDialog.current?.showModal()
   }
 
   /** Direct order, step 2: save it. Only a saved order moves on to the confirmation screen. */
-  const confirmOrder = async () => {
+  const confirmOrder = async (method: PaymentMethod) => {
     if (!user || saving || !check()) return
     const details = cleanDetails(d)
     setSaving(true)
     setSaveError('')
     try {
-      const ref = await placeDirectOrder(user, buildOrder(cart.lines, cart.subtotal, details))
+      const ref = await placeDirectOrder(user, buildOrder(cart.lines, cart.subtotal, details), method)
       keepDetails(details)
       confirmDialog.current?.close()
       navigate(`/order-placed/${ref}`, { replace: true })
       cart.clear()
     } catch {
-      setSaveError('Your order could not be saved, so it has not been placed. Please check your connection and try again.')
+      setSaveError(
+        method === 'online-demo'
+          ? 'Your order could not be saved, so it has not been placed (no money was taken: this is a demo). Please check your connection and try again.'
+          : 'Your order could not be saved, so it has not been placed. Please check your connection and try again.',
+      )
+      setStage('confirm')
       setSaving(false)
     }
   }
+
+  /** Online payment DEMO: shows a payment flow, takes no money, collects no card details. */
+  const payDemo = () => {
+    setStage('processing')
+    setSaving(true)
+    window.setTimeout(() => {
+      setStage('paid')
+      window.setTimeout(() => {
+        setSaving(false)
+        void confirmOrder('online-demo')
+      }, 900)
+    }, 1600)
+  }
+
+  const estTotal = cart.subtotal === null ? null : cart.subtotal + (DELIVERY_CHARGE ?? 0)
 
   const sendOnWhatsApp = () => {
     if (!check()) return
@@ -299,6 +326,37 @@ export default function CheckoutPage() {
                     )}
                   </dl>
                 </div>
+
+                {/* Payment */}
+                <fieldset className="rounded-[28px] border border-line bg-charcoal p-6 sm:p-8">
+                  <legend className="sr-only">Payment method</legend>
+                  <h2 aria-hidden="true" className="font-serif text-3xl font-semibold">
+                    Payment
+                  </h2>
+                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                    {(
+                      [
+                        { id: 'cod', title: 'Cash on Delivery', text: 'Pay in cash when your jars arrive.', icon: '₹' },
+                        { id: 'online-demo', title: 'Pay Online', text: 'UPI, card or net banking. Demo: no money is taken.', icon: '⚡' },
+                      ] as const
+                    ).map((o) => (
+                      <label key={o.id} className="co-pay" data-on={payWith === o.id}>
+                        <input type="radio" name="pay" value={o.id} checked={payWith === o.id} onChange={() => setPayWith(o.id)} className="sr-only" />
+                        <span className="co-pay-icon" aria-hidden="true">
+                          {o.icon}
+                        </span>
+                        <span>
+                          <span className="flex items-center gap-2 font-semibold">
+                            {o.title}
+                            {o.id === 'online-demo' && <span className="co-demo">Demo</span>}
+                          </span>
+                          <span className="mt-0.5 block text-sm text-soft">{o.text}</span>
+                        </span>
+                        <span className="co-pay-radio" aria-hidden="true" />
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
               </div>
 
               <aside className="lg:sticky lg:top-28">
@@ -309,7 +367,9 @@ export default function CheckoutPage() {
                       →
                     </span>
                   </button>
-                  <p className="text-center text-xs leading-relaxed text-soft">Saved to your account. You’ll see its status in My Orders.</p>
+                  <p className="text-center text-xs leading-relaxed text-soft">
+                    {payWith === 'cod' ? 'Cash on Delivery. ' : 'Online payment (demo). '}You’ll see its status in My Orders.
+                  </p>
 
                   <div className="flex items-center gap-3 text-[11px] tracking-[2px] text-mute uppercase" aria-hidden="true">
                     <span className="h-px flex-1 bg-line" />
@@ -335,9 +395,10 @@ export default function CheckoutPage() {
         ref={confirmDialog}
         className="pf-dialog"
         aria-labelledby="co-confirm-title"
-        onCancel={(e) => saving && e.preventDefault()}
+        onCancel={(e) => (saving || stage === 'processing' || stage === 'paid') && e.preventDefault()}
         onClick={(e) => !saving && e.target === confirmDialog.current && confirmDialog.current?.close()}
       >
+        {stage === 'confirm' ? (
         <div className="flex flex-col gap-5 p-7 sm:p-8">
           <div className="flex items-center gap-4">
             <Seal size={50} variant="solid" />
@@ -382,7 +443,7 @@ export default function CheckoutPage() {
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-soft">Payment</dt>
-              <dd className="text-right">Confirmed by CSR</dd>
+              <dd className="text-right">{payWith === 'cod' ? 'Cash on Delivery' : 'Pay Online (demo)'}</dd>
             </div>
           </dl>
 
@@ -396,11 +457,80 @@ export default function CheckoutPage() {
             <button type="button" disabled={saving} onClick={() => confirmDialog.current?.close()} className={`${outlineBtn} h-12 sm:flex-1 disabled:opacity-50`}>
               Go back
             </button>
-            <button type="button" disabled={saving} onClick={confirmOrder} className={`${sendBtn} h-12 sm:flex-[1.4] disabled:cursor-wait disabled:opacity-80`}>
-              <span className="relative">{saving ? 'Placing your order…' : 'Confirm order'}</span>
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => (payWith === 'cod' ? confirmOrder('cod') : setStage('pay'))}
+              className={`${sendBtn} h-12 sm:flex-[1.4] disabled:cursor-wait disabled:opacity-80`}
+            >
+              <span className="relative">{saving ? 'Placing your order…' : payWith === 'cod' ? 'Confirm order' : 'Continue to payment'}</span>
             </button>
           </div>
         </div>
+        ) : (
+          <div className="co-paysheet flex flex-col gap-5 p-7 sm:p-8" aria-live="polite">
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-serif text-2xl font-semibold">CSR Secure Pay</p>
+              <span className="co-demo">Demo mode</span>
+            </div>
+            <p className="rounded-2xl border border-dashed border-line-2 px-4 py-3 text-xs leading-relaxed text-soft">
+              This is a demonstration of online payment. No money is taken and no card or bank details are asked for.
+            </p>
+            <div className="flex items-baseline justify-between border-y border-line py-4">
+              <span className="text-sm text-soft">Amount</span>
+              <span className="font-serif text-4xl font-semibold tabular-nums [font-variant-numeric:lining-nums_tabular-nums]">{estTotal === null ? '—' : formatPrice(estTotal)}</span>
+            </div>
+
+            {stage === 'pay' && (
+              <>
+                <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Payment option (demo)">
+                  {(
+                    [
+                      ['upi', 'UPI'],
+                      ['card', 'Card'],
+                      ['netbanking', 'Net banking'],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button key={id} type="button" role="radio" aria-checked={demoMethod === id} onClick={() => setDemoMethod(id)} className="co-method" data-on={demoMethod === id}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {saveError && (
+                  <p role="alert" className="rounded-2xl border border-crimson-hi/50 px-4 py-3 text-sm text-blush">
+                    {saveError}
+                  </p>
+                )}
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <button type="button" onClick={() => setStage('confirm')} className={`${outlineBtn} h-12 sm:flex-1`}>
+                    Back
+                  </button>
+                  <button type="button" onClick={payDemo} className={`${sendBtn} h-12 sm:flex-[1.4]`}>
+                    <span className="relative">Pay {estTotal === null ? '' : formatPrice(estTotal)} (demo)</span>
+                  </button>
+                </div>
+              </>
+            )}
+
+            {stage === 'processing' && (
+              <div className="flex flex-col items-center gap-4 py-4">
+                <span className="co-spinner" aria-hidden="true" />
+                <p className="font-semibold">Processing payment…</p>
+                <p className="text-xs text-soft">Demo only: nothing is charged.</p>
+              </div>
+            )}
+            {stage === 'paid' && (
+              <div className="flex flex-col items-center gap-3 py-4">
+                <span className="co-paid" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                </span>
+                <p className="font-semibold">{saving ? 'Payment successful (demo)' : 'Placing your order…'}</p>
+              </div>
+            )}
+          </div>
+        )}
       </dialog>
     </>
   )
