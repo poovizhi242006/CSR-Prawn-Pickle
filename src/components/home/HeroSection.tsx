@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useLocation } from 'react-router-dom'
 import heroVideoMp4 from '../../assets/hero-rise.mp4'
 import heroVideoWebm from '../../assets/hero-rise.webm'
 import heroCreamMp4 from '../../assets/hero-rise-cream.mp4'
@@ -56,6 +57,51 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
     }, 450)
     return () => window.clearTimeout(t)
   }, [ready, phase, cream])
+
+  // Play the rise again from the start, fading in over the still photo.
+  const replay = useCallback(() => {
+    const v = video.current
+    if (!v) return
+    v.pause()
+    v.currentTime = 0
+    v.play().then(
+      () => setPhase('playing'),
+      () => setPhase('done'),
+    )
+  }, [])
+
+  // Coming to the homepage from another page remounts the hero, so it plays again by itself.
+  // Clicking the logo while already here: back to the top, and play again.
+  const { key: navKey, hash } = useLocation()
+  const firstKey = useRef(navKey)
+  useEffect(() => {
+    if (!ready || navKey === firstKey.current || hash) return
+    firstKey.current = navKey
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    replay()
+  }, [navKey, hash, ready, replay])
+
+  // Scrolling back up to the hero after it has left the screen: play again.
+  useEffect(() => {
+    const el = arch.current
+    if (!el || !ready || reduce || skipVideo) return
+    let away = false
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) {
+          away = true
+          return
+        }
+        if (away && e.intersectionRatio >= 0.15) {
+          away = false
+          replay()
+        }
+      },
+      { threshold: [0, 0.15] },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ready, reduce, skipVideo, replay])
 
   // Scroll: the visual drifts up, settles smaller and dims; the headline lifts away.
   useEffect(() => {
