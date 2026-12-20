@@ -119,6 +119,18 @@ export const PRODUCTS: Product[] = (
   ] satisfies Seed[]
 ).map(item)
 
+/**
+ * The order the collection shows: prawn pickles first, then crab, then the other seafood, then chicken.
+ * Each group keeps its order from the list above.
+ */
+const groupRank = (p: Product) => (p.category === 'prawn' ? 0 : p.slug.includes('crab') ? 1 : p.category === 'seafood' ? 2 : 3)
+export const COLLECTION_ORDER: Product[] = PRODUCTS.map((p, i) => ({ p, i }))
+  .sort((a, b) => groupRank(a.p) - groupRank(b.p) || a.i - b.i)
+  .map((x) => x.p)
+
+/** A jar's number on its card (01, 02…), matching its place in the collection. */
+export const collectionNumber = (p: Product) => COLLECTION_ORDER.indexOf(p)
+
 /** CSR's pricing rule: every dish is priced under this amount. */
 export const MAX_PRICE = 600
 

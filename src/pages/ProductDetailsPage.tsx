@@ -10,7 +10,7 @@ import { HeatScale } from '../components/ui/HeatScale'
 import { flavourLabel } from '../data/flavours'
 import { HEAT_LEVELS } from '../data/heat'
 import { MEALS, PAIRINGS_ARE_SUGGESTIONS } from '../data/pairings'
-import { formatPrice, getProductBySlug, jarOptions, PRODUCTS } from '../data/products'
+import { formatPrice, getProductBySlug, jarOptions, collectionNumber, PRODUCTS } from '../data/products'
 import NotFoundPage from './NotFoundPage'
 
 export default function ProductDetailsPage() {
@@ -19,7 +19,7 @@ export default function ProductDetailsPage() {
   if (!product) return <NotFoundPage />
 
   const heat = HEAT_LEVELS.find((h) => h.level === product.heat)
-  const index = PRODUCTS.indexOf(product)
+  const index = collectionNumber(product)
   const related = PRODUCTS.filter((p) => p.id !== product.id && p.flavours.some((f) => product.flavours.includes(f))).slice(0, 3)
   const story = [
     { title: 'The inspiration', text: product.story.inspiration },
@@ -183,7 +183,7 @@ export default function ProductDetailsPage() {
             </div>
             <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
-                <ProductCard key={p.id} product={p} index={PRODUCTS.indexOf(p)} />
+                <ProductCard key={p.id} product={p} index={collectionNumber(p)} />
               ))}
             </div>
           </Container>

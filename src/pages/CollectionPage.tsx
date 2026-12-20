@@ -6,7 +6,7 @@ import { FilterChip } from '../components/ui/FilterChip'
 import { PageHeader } from '../components/ui/PageHeader'
 import { FLAVOURS, type FlavourId } from '../data/flavours'
 import { HEAT_LEVELS } from '../data/heat'
-import { CATEGORIES, CATEGORY_LABEL, PRODUCTS, type Category, type Product } from '../data/products'
+import { CATEGORIES, CATEGORY_LABEL, COLLECTION_ORDER, collectionNumber, PRODUCTS, type Category, type Product } from '../data/products'
 
 const isFlavour = (v: string | null): v is FlavourId => FLAVOURS.some((f) => f.id === v)
 const isCategory = (v: string | null): v is Category => CATEGORIES.includes(v as Category)
@@ -61,8 +61,8 @@ export default function CollectionPage() {
   // Jars named after the search come first ("lemon" → Lemon Prawn, Lemon Fish… before jars that only use lemon).
   const nameHit = (p: Product) => (matchesSearchIn(p.name, query) ? 0 : 1)
   const searched = query.trim()
-    ? PRODUCTS.filter((p) => matchesSearch(p, query)).sort((a, b) => nameHit(a) - nameHit(b))
-    : PRODUCTS
+    ? COLLECTION_ORDER.filter((p) => matchesSearch(p, query)).sort((a, b) => nameHit(a) - nameHit(b))
+    : COLLECTION_ORDER
   const results = searched.filter(
     (p) => (type === null || p.category === type) && (heat === null || p.heat === heat) && (flavour === null || p.flavours.includes(flavour)),
   )
@@ -195,7 +195,7 @@ export default function CollectionPage() {
           {results.length > 0 ? (
             <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((p) => (
-                <ProductCard key={p.id} product={p} index={PRODUCTS.indexOf(p)} />
+                <ProductCard key={p.id} product={p} index={collectionNumber(p)} />
               ))}
             </div>
           ) : searched.length === 0 ? (
@@ -213,7 +213,7 @@ export default function CollectionPage() {
           ) : (
             <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {closest.map((p) => (
-                <ProductCard key={p.id} product={p} index={PRODUCTS.indexOf(p)} />
+                <ProductCard key={p.id} product={p} index={collectionNumber(p)} />
               ))}
             </div>
           )}
