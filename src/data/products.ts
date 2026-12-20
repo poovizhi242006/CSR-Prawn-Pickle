@@ -120,10 +120,18 @@ export const PRODUCTS: Product[] = (
 ).map(item)
 
 /**
- * The order the collection shows: prawn pickles first, then crab, then the other seafood, then chicken.
+ * The order the collection shows: prawn, crab, fish, squid, then chicken.
+ * Clam has no group of its own, so it sits after squid with the other shellfish.
  * Each group keeps its order from the list above.
  */
-const groupRank = (p: Product) => (p.category === 'prawn' ? 0 : p.slug.includes('crab') ? 1 : p.category === 'seafood' ? 2 : 3)
+const groupRank = (p: Product) => {
+  if (p.category === 'prawn') return 0
+  if (p.category === 'chicken') return 5
+  if (p.slug.includes('crab')) return 1
+  if (p.slug.includes('squid')) return 3
+  if (p.slug.includes('clam')) return 4
+  return 2 // fish: fish, dry fish, tuna, seer, mackerel, anchovy
+}
 export const COLLECTION_ORDER: Product[] = PRODUCTS.map((p, i) => ({ p, i }))
   .sort((a, b) => groupRank(a.p) - groupRank(b.p) || a.i - b.i)
   .map((x) => x.p)
