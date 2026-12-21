@@ -509,3 +509,42 @@
   :root:not([data-theme='light']) .pc-compact .card-add:not(.is-added) { color: var(--color-white); }
   .pc-compact .card-add:not(.is-added):active { background: var(--color-crimson-hi); color: #feeee1; }
 }
+
+/* ---------- Phone / tablet menu drawer ---------- */
+.mm { position: fixed; inset: 0; z-index: 70; visibility: hidden; transition: visibility 0s linear 0.6s }
+.mm.is-open { visibility: visible; transition: none }
+@media (min-width: 1280px) { .mm { display: none } }
+.mm-backdrop { position: absolute; inset: 0; width: 100%; border: 0; cursor: default; background: rgba(10, 4, 4, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.5s var(--ease-brand) }
+.mm.is-open .mm-backdrop { opacity: 1 }
+.mm-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(86vw, 400px); display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+  padding: 22px 26px calc(26px + env(safe-area-inset-bottom)); background: var(--color-ink); border-left: 1px solid var(--color-line);
+  box-shadow: -30px 0 80px rgba(0, 0, 0, 0.28); border-radius: 28px 0 0 28px;
+  transform: translateX(104%); transition: transform 0.6s var(--ease-brand);
+}
+.mm.is-open .mm-panel { transform: none }
+/* A crimson thread that draws down the drawer's edge as it opens. */
+.mm-edge { position: absolute; left: -1px; top: 28px; bottom: 28px; width: 2px; background: linear-gradient(var(--color-crimson-hi), transparent); transform: scaleY(0); transform-origin: top; transition: transform 0.9s var(--ease-brand) 0.15s }
+.mm.is-open .mm-edge { transform: scaleY(1) }
+/* Soft crimson warmth in the corner of the drawer. */
+.mm-panel::before { content: ''; position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(181, 18, 27, 0.16), transparent 70%) }
+.mm-head { position: relative; display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--color-line) }
+.mm-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--color-soft) }
+.mm-close { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--color-line); transition: border-color 0.3s, transform 0.5s var(--ease-brand) }
+.mm-close:hover { border-color: var(--color-crimson-hi) }
+.mm.is-open .mm-close { transform: rotate(90deg) }
+.mm-links { position: relative; display: flex; flex-direction: column; margin-top: 10px }
+.mm-link { display: grid; grid-template-columns: 34px 1fr auto; align-items: baseline; gap: 6px; padding: 17px 0; border-bottom: 1px solid var(--color-line); color: color-mix(in srgb, var(--color-white) 78%, transparent) }
+.mm-num { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--color-crimson-hi) }
+.mm-label { font-family: var(--font-serif); font-size: 27px; font-weight: 600; line-height: 1.1; transition: transform 0.4s var(--ease-brand) }
+.mm-arrow { color: var(--color-crimson-hi); opacity: 0; transform: translateX(-8px); transition: opacity 0.3s, transform 0.4s var(--ease-brand) }
+.mm-link:hover .mm-label { transform: translateX(6px) }
+.mm-link:hover .mm-arrow, .mm-link.is-active .mm-arrow { opacity: 1; transform: none }
+.mm-link.is-active { color: var(--color-white) }
+.mm-link.is-active .mm-label { font-style: italic }
+/* Links, buttons and tagline glide in one after another. */
+.mm-link, .mm-actions, .mm-tag { opacity: 0; transform: translateX(28px); transition: opacity 0.25s, transform 0.25s }
+.mm.is-open :is(.mm-link, .mm-actions, .mm-tag) { opacity: 1; transform: none; transition: opacity 0.6s var(--ease-brand), transform 0.7s var(--ease-brand); transition-delay: calc(0.14s + var(--i) * 0.055s) }
+.mm-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 28px }
+.mm-tag { margin-top: auto; padding-top: 28px; font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--color-soft) }
+@media (prefers-reduced-motion: reduce) { .mm-panel, .mm-backdrop, .mm-edge, .mm-link, .mm-actions, .mm-tag, .mm-close { transition: none !important } }

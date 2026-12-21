@@ -5,6 +5,7 @@ import { useAuth } from '../../auth/useAuth'
 import { BRAND, NAV_LINKS } from '../../data/site'
 import { Container } from '../ui/Container'
 import { Seal } from '../ui/Seal'
+import { MobileMenu } from './MobileMenu'
 
 // Only signed-in customers see these, and they need the order database, so they download after sign-in.
 const AccountMenu = lazy(() => import('./AccountMenu').then((m) => ({ default: m.AccountMenu })))
@@ -119,39 +120,8 @@ export function Navbar() {
         </div>
       </Container>
 
-      {/* Mobile / tablet menu */}
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        className="h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-ink xl:hidden"
-      >
-        <Container className="flex flex-col py-8">
-          {NAV_LINKS.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              onClick={close}
-              className={({ isActive }) =>
-                `border-b border-line py-5 font-serif text-3xl font-semibold ${isActive ? 'text-white' : 'text-white/80'}`
-              }
-            >
-              {l.label}
-            </NavLink>
-          ))}
-          {user && (
-            <Link to="/orders" onClick={close} className="fx fx-line mt-8 inline-flex justify-center rounded-full border border-line-2 px-8 py-4 font-semibold">
-              My orders
-            </Link>
-          )}
-          <Link
-            to={user ? '/profile' : '/sign-in'}
-            onClick={close}
-            className={`fx fx-solid fx-sweep inline-flex justify-center rounded-full bg-crimson-hi px-8 py-4 font-semibold ${user ? 'mt-3' : 'mt-8'}`}
-          >
-            {user ? 'My account' : 'Sign in'}
-          </Link>
-        </Container>
-      </div>
+      {/* Phone / tablet menu: a side drawer */}
+      <MobileMenu open={open} onClose={close} signedIn={!!user} />
     </header>
   )
 }
