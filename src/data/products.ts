@@ -137,13 +137,16 @@ export const COLLECTION_ORDER: Product[] = PRODUCTS.map((p, i) => ({ p, i }))
   .map((x) => x.p)
 
 /**
- * The homepage rail mixes the types so visitors see the range at a glance:
- * prawn, crab, fish, chicken, squid, then round again (clam joins the second round).
+ * The homepage rail opens with four standout jars, then mixes the types so visitors see the range:
+ * chicken, squid, clam, prawn, crab, fish, and round again.
  */
-const RAIL_ROUND = [0, 1, 2, 5, 3, 4] // groupRank values: prawn, crab, fish, chicken, squid, clam
+/** The first jars on the homepage rail, chosen for their standout photos. */
+const RAIL_FIRST = ['prawn-pickle', 'crab-claw-pickle', 'garlic-crab-pickle', 'nethili-anchovy-pickle']
 export const RAIL_ORDER: Product[] = (() => {
-  const groups = RAIL_ROUND.map((g) => COLLECTION_ORDER.filter((p) => groupRank(p) === g))
-  const out: Product[] = []
+  const first = RAIL_FIRST.map((slug) => COLLECTION_ORDER.find((p) => p.slug === slug)).filter((p): p is Product => !!p)
+  const rest = COLLECTION_ORDER.filter((p) => !first.includes(p))
+  const groups = [5, 3, 4, 0, 1, 2].map((g) => rest.filter((p) => groupRank(p) === g)) // after the pinned four: chicken, squid, clam, then prawn, crab, fish
+  const out: Product[] = [...first]
   for (let round = 0; out.length < COLLECTION_ORDER.length; round++)
     for (const g of groups) if (g[round]) out.push(g[round])
   return out
