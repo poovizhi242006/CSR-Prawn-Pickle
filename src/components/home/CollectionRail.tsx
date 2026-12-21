@@ -1,6 +1,6 @@
 import { useRef, type MouseEvent, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { PRODUCTS } from '../../data/products'
+import { RAIL_ORDER } from '../../data/products'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ProductCard } from '../product/ProductCard'
 import { Container } from '../ui/Container'
@@ -85,7 +85,7 @@ export function CollectionRail() {
           onPointerLeave={onUp}
           onClickCapture={onClickCapture}
         >
-          {PRODUCTS.map((p, i) => (
+          {RAIL_ORDER.map((p, i) => (
             <div key={p.id} className={`h-rv h-d${Math.min(i, 4)}`}>
               <ProductCard product={p} index={i} />
             </div>

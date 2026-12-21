@@ -136,6 +136,19 @@ export const COLLECTION_ORDER: Product[] = PRODUCTS.map((p, i) => ({ p, i }))
   .sort((a, b) => groupRank(a.p) - groupRank(b.p) || a.i - b.i)
   .map((x) => x.p)
 
+/**
+ * The homepage rail mixes the types so visitors see the range at a glance:
+ * prawn, crab, fish, chicken, squid, then round again (clam joins the second round).
+ */
+const RAIL_ROUND = [0, 1, 2, 5, 3, 4] // groupRank values: prawn, crab, fish, chicken, squid, clam
+export const RAIL_ORDER: Product[] = (() => {
+  const groups = RAIL_ROUND.map((g) => COLLECTION_ORDER.filter((p) => groupRank(p) === g))
+  const out: Product[] = []
+  for (let round = 0; out.length < COLLECTION_ORDER.length; round++)
+    for (const g of groups) if (g[round]) out.push(g[round])
+  return out
+})()
+
 /** A jar's number on its card (01, 02…), matching its place in the collection. */
 export const collectionNumber = (p: Product) => COLLECTION_ORDER.indexOf(p)
 
