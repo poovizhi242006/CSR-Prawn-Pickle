@@ -4,12 +4,16 @@ import heroCream from '../assets/hero-spoon-cream.webp'
 
 /** "light" is the cream theme (the default); "dark" is the original crimson-and-black theme. */
 export type Theme = 'light' | 'dark'
-/** What the visitor chose: a theme, or "device" to follow the phone or computer's own light/dark setting. */
+/** What the visitor chose: a theme, or "device" to follow the device's clock (cream by day, dark by night). */
 export type ThemeChoice = Theme | 'device'
 
 const KEY = 'csr-theme'
 const listeners = new Set<() => void>()
-const deviceDark = window.matchMedia('(prefers-color-scheme: dark)')
+
+/** "Device" uses the device's clock: dark from 7 pm, cream again from 6 am. Keep in step with index.html. */
+export const NIGHT_FROM = 19
+export const DAY_FROM = 6
+const isNight = (d = new Date()) => d.getHours() >= NIGHT_FROM || d.getHours() < DAY_FROM
 
 export const getTheme = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
 
@@ -22,7 +26,7 @@ export function getThemeChoice(): ThemeChoice {
   }
 }
 
-const resolve = (choice: ThemeChoice): Theme => (choice === 'device' ? (deviceDark.matches ? 'dark' : 'light') : choice)
+const resolve = (choice: ThemeChoice): Theme => (choice === 'device' ? (isNight() ? 'dark' : 'light') : choice)
 const notify = () => listeners.forEach((l) => l())
 
 function apply(theme: Theme) {
@@ -55,12 +59,31 @@ export function setTheme(choice: ThemeChoice) {
   notify()
 }
 
-// "Device": follow the phone or computer live when its light/dark setting changes.
-deviceDark.addEventListener('change', () => {
+// "Device": switch on its own at 7 pm and 6 am while the page is open. Also re-check when the
+// visitor comes back to the tab, because timers pause while a phone or laptop sleeps.
+function followClock() {
   if (getThemeChoice() !== 'device') return
   switchTo(resolve('device'))
   notify()
-})
+}
+function nextChangeIn() {
+  const now = new Date()
+  const next = new Date(now)
+  next.setHours(isNight(now) ? DAY_FROM : NIGHT_FROM, 0, 0, 0)
+  if (next <= now) next.setDate(next.getDate() + 1)
+  return next.getTime() - now.getTime()
+}
+function scheduleClock() {
+  setTimeout(
+    () => {
+      followClock()
+      scheduleClock()
+    },
+    Math.min(nextChangeIn() + 1000, 60 * 60 * 1000),
+  )
+}
+scheduleClock()
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && followClock())
 
 function subscribe(cb: () => void) {
   listeners.add(cb)

@@ -59,7 +59,6 @@ export function Preferences() {
     <div className="grid gap-5 md:grid-cols-2">
       <Card ico={Palette} title="Appearance" text="Choose how CSR Prawn Pickle looks on your device.">
         <ThemeSwitch />
-        <p className="mt-3 text-xs text-mute">Device follows your phone or computer setting, day or night.</p>
       </Card>
 
       <Card ico={Bell} title="Notifications" text="Stay informed about your prawn pickle orders.">

@@ -27,8 +27,21 @@ const OPTIONS: SegmentOption<ThemeChoice>[] = [
   { value: 'device', label: 'Device', glyph: Device },
 ]
 
-/** Light / Dark / Device switch for profile settings. "Device" follows the phone or computer's own setting. */
+const ABOUT: Record<ThemeChoice, string> = {
+  light: 'Light: warm cream pages, always. Easy to read in daylight.',
+  dark: 'Dark: the original crimson and black look, always. Comfortable at night.',
+  device: 'Device: changes with your device’s clock. Cream from 6 am, dark from 7 pm, switching on its own.',
+}
+
+/** Light / Dark / Device switch for profile settings, with a line explaining the one chosen. */
 export function ThemeSwitch({ className = '' }: { className?: string }) {
   const choice = useThemeChoice()
-  return <Segmented label="Theme" options={OPTIONS} value={choice} onChange={setTheme} className={className} />
+  return (
+    <>
+      <Segmented label="Theme" options={OPTIONS} value={choice} onChange={setTheme} className={className} />
+      <p className="mt-3 text-[13px] leading-relaxed text-soft" aria-live="polite">
+        {ABOUT[choice]}
+      </p>
+    </>
+  )
 }

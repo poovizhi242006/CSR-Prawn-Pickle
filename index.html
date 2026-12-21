@@ -7,10 +7,11 @@
     <meta name="theme-color" content="#FEEEE1" />
     <script>
       // Theme before first paint (no flash): cream by default, dark if the visitor chose it,
-      // or the device's own light/dark setting if they chose "Device".
+      // or the device's clock if they chose "Device": dark from 7 pm, cream from 6 am.
       try {
         var t = localStorage.getItem('csr-theme')
-        var dark = t === 'dark' || (t === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        var h = new Date().getHours()
+        var dark = t === 'dark' || (t === 'device' && (h >= 19 || h < 6))
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
       } catch (e) { document.documentElement.dataset.theme = 'light' }
     </script>
