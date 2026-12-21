@@ -64,10 +64,16 @@ export function Preferences() {
 
       <Card ico={Bell} title="Notifications" text="Stay informed about your prawn pickle orders.">
         <div className="pf-info">
+          <span className="pf-info-icon">{Bell}</span>
+          <p className="text-[14px] leading-relaxed text-soft">
+            <strong className="font-semibold text-white">Website orders:</strong> the bell at the top and My Orders show each step as CSR accepts, prepares, sends out and
+            delivers your jars.
+          </p>
+        </div>
+        <div className="pf-info mt-3">
           <span className="pf-info-icon">{Chat}</span>
           <p className="text-[14px] leading-relaxed text-soft">
-            Your order is confirmed directly through WhatsApp. CSR shares order and delivery updates with you through WhatsApp, keeping you informed at every
-            step.
+            <strong className="font-semibold text-white">WhatsApp orders:</strong> CSR confirms and shares updates with you directly on WhatsApp.
           </p>
         </div>
       </Card>

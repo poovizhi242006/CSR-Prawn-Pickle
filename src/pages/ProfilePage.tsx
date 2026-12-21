@@ -49,7 +49,6 @@ const Icons = {
   pin: icon(<><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></>),
   jar: icon(<><path d="M8 3h8v3H8z" /><path d="M7 6h10l1 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z" /><path d="M6 12h12" /></>),
   trash: icon(<><path d="M4 7h16M10 11v6M14 11v6" /><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></>),
-  db: icon(<><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>),
 }
 
 function CardHead({ eyebrow, title, action }: { eyebrow: string; title: ReactNode; action?: ReactNode }) {
@@ -561,7 +560,7 @@ export default function ProfilePage() {
                         {resetSent ? (
                           'Reset link sent ✓'
                         ) : (
-                          <button type="button" onClick={resetPassword} className="border-b border-crimson-hi pb-0.5 font-semibold text-ink">
+                          <button type="button" onClick={resetPassword} className="border-b border-crimson-hi pb-0.5 font-semibold text-white">
                             Send a reset link
                           </button>
                         )}
@@ -577,16 +576,6 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            {/* What needs an online database */}
-            <div className="pf-empty rise-in flex gap-4 p-6 text-left" style={{ animationDelay: '400ms' }}>
-              <span className="pf-icon shrink-0">{Icons.db}</span>
-              <div>
-                <p className="font-semibold">Coming with an online database</p>
-                <p className="mt-1 text-sm text-soft">
-                  Order status updates from CSR, your order history on every device, and more than one saved address. These need an online database, which isn’t switched on yet.
-                </p>
-              </div>
-            </div>
           </div>
         </Container>
       </section>
