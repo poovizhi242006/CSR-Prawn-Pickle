@@ -13,7 +13,7 @@ type PageHeaderProps = {
 /** Standard top section for inner pages. */
 export function PageHeader({ eyebrow, title, intro, compact }: PageHeaderProps) {
   return (
-    <header className={`relative overflow-hidden border-b border-line ${compact ? 'pt-28 pb-8 sm:pt-32 sm:pb-10' : 'pt-36 pb-16 sm:pt-44 sm:pb-20'}`}>
+    <header className={`relative overflow-hidden border-b border-line ${compact ? 'pt-28 pb-8 sm:pt-32 sm:pb-10' : 'pt-36 pb-10 sm:pt-44 sm:pb-12'}`}>
       <div
         aria-hidden="true"
         className="theme-glow pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(139,0,0,0.25),transparent_65%)]"
