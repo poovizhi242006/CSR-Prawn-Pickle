@@ -3,19 +3,24 @@ import {
   browserSessionPersistence,
   confirmPasswordReset,
   createUserWithEmailAndPassword,
+  deleteUser,
+  EmailAuthProvider,
   GoogleAuthProvider,
   onAuthStateChanged,
+  reauthenticateWithCredential,
+  reauthenticateWithPopup,
   sendPasswordResetEmail,
   setPersistence,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut as firebaseSignOut,
+  updatePassword,
   updateProfile,
   verifyPasswordResetCode,
 } from 'firebase/auth'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { auth } from '../lib/firebase'
-import { AuthContext, toAuthUser, type AuthContextValue, type AuthUser } from './context'
+import { AuthContext, leaveTo, toAuthUser, type AuthContextValue, type AuthUser } from './context'
 
 // "Remember me" keeps the session after the browser closes; otherwise it ends with the tab session.
 const persistenceFor = (remember: boolean) => (remember ? browserLocalPersistence : browserSessionPersistence)
@@ -27,6 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(
     () =>
       onAuthStateChanged(auth, (u) => {
+        if (u) leaveTo.path = null
         setUser(u ? toAuthUser(u) : null)
         setLoading(false)
       }),
@@ -67,6 +73,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!auth.currentUser) return
         await updateProfile(auth.currentUser, { displayName: name.trim() })
         refresh()
+      },
+      async changePassword(current, next) {
+        const u = auth.currentUser
+        if (!u?.email) throw new Error('auth/no-current-user')
+        await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, current))
+        await updatePassword(u, next)
+      },
+      async deleteAccount(password) {
+        const u = auth.currentUser
+        if (!u) throw new Error('auth/no-current-user')
+        if (password !== undefined && u.email) {
+          await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, password))
+        } else {
+          const provider = new GoogleAuthProvider()
+          provider.setCustomParameters({ prompt: 'select_account', login_hint: u.email ?? '' })
+          await reauthenticateWithPopup(u, provider)
+        }
+        await deleteUser(u)
       },
       signOut: () => firebaseSignOut(auth),
     }),

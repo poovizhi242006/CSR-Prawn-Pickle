@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { leaveTo } from '../auth/context'
 import { authErrorMessage } from '../auth/errors'
 import { useAuth } from '../auth/useAuth'
-import { isName } from '../auth/validation'
+import { isName, MIN_PASSWORD } from '../auth/validation'
 import { useCart } from '../cart/useCart'
 import { formatDate, jarCount, smallBtn, useToast } from '../components/profile/helpers'
 import '../components/profile/profile.css'
@@ -17,7 +18,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { Seal } from '../components/ui/Seal'
 import { formatPrice } from '../data/products'
 import type { CustomerDetails } from '../orders/order'
-import { EMPTY_DETAILS, forgetDetails, loadDetails, loadOrders, saveDetails } from '../orders/savedDetails'
+import { EMPTY_DETAILS, forgetDetails, forgetOrders, loadDetails, loadOrders, saveDetails } from '../orders/savedDetails'
 import { useMyOrders } from '../orders/directOrders'
 import { StatusPill } from '../components/profile/DirectOrdersList'
 import { cleanDetails, validateDetails, type DetailErrors } from '../orders/validation'
@@ -47,6 +48,7 @@ const Icons = {
   phone: icon(<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />),
   pin: icon(<><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></>),
   jar: icon(<><path d="M8 3h8v3H8z" /><path d="M7 6h10l1 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z" /><path d="M6 12h12" /></>),
+  trash: icon(<><path d="M4 7h16M10 11v6M14 11v6" /><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></>),
   db: icon(<><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>),
 }
 
@@ -73,7 +75,7 @@ function Row({ ico, label, value, children }: { ico: ReactNode; label: string; v
 }
 
 export default function ProfilePage() {
-  const { user, updateName, sendReset, signOut } = useAuth()
+  const { user, updateName, sendReset, signOut, changePassword, deleteAccount } = useAuth()
   const cart = useCart()
   const navigate = useNavigate()
   const uid = user?.uid ?? ''
@@ -117,6 +119,18 @@ export default function ProfilePage() {
   const orders = { length: placed.length + sentOrders.length }
 
   const dialog = useRef<HTMLDialogElement>(null)
+
+  // Change password (email sign-ins)
+  const [pwOpen, setPwOpen] = useState(false)
+  const [pw, setPw] = useState({ current: '', next: '', confirm: '' })
+  const [pwErrors, setPwErrors] = useState<{ current?: string; next?: string; confirm?: string; form?: string }>({})
+  const [pwSaving, setPwSaving] = useState(false)
+
+  // Delete account
+  const deleteDialog = useRef<HTMLDialogElement>(null)
+  const [delPassword, setDelPassword] = useState('')
+  const [delError, setDelError] = useState('')
+  const [deleting, setDeleting] = useState(false)
 
   if (!user) return null // ProtectedRoute guarantees a user; this keeps TypeScript happy.
 
@@ -164,6 +178,62 @@ export default function ProfilePage() {
     }
   }
 
+  const setP = (k: keyof typeof pw) => (e: { target: { value: string } }) => setPw((v) => ({ ...v, [k]: e.target.value }))
+  const closePw = () => {
+    setPwOpen(false)
+    setPw({ current: '', next: '', confirm: '' })
+    setPwErrors({})
+  }
+  const savePassword = async (e: FormEvent) => {
+    e.preventDefault()
+    const found: typeof pwErrors = {}
+    if (!pw.current) found.current = 'Please enter your current password.'
+    if (pw.next.length < MIN_PASSWORD) found.next = `Use at least ${MIN_PASSWORD} characters.`
+    else if (pw.next === pw.current) found.next = 'Choose a password different from your current one.'
+    if (!found.next && pw.confirm !== pw.next) found.confirm = 'The two new passwords don’t match.'
+    setPwErrors(found)
+    if (Object.keys(found).length > 0) return
+    setPwSaving(true)
+    try {
+      await changePassword(pw.current, pw.next)
+      closePw()
+      setToast('Your password has been changed.')
+    } catch (err) {
+      const code = (err as { code?: string }).code ?? ''
+      if (['auth/invalid-credential', 'auth/wrong-password', 'auth/invalid-login-credentials'].includes(code)) setPwErrors({ current: 'Your current password is incorrect.' })
+      else setPwErrors({ form: authErrorMessage(err) || 'Something went wrong. Please try again.' })
+    } finally {
+      setPwSaving(false)
+    }
+  }
+
+  /* ---- Delete account ---- */
+  const openDelete = () => {
+    setDelPassword('')
+    setDelError('')
+    deleteDialog.current?.showModal()
+  }
+  const confirmDelete = async (e: FormEvent) => {
+    e.preventDefault()
+    if (hasPassword && !delPassword) return setDelError('Please enter your password to confirm.')
+    setDeleting(true)
+    setDelError('')
+    leaveTo.path = '/'
+    try {
+      await deleteAccount(hasPassword ? delPassword : undefined)
+      forgetDetails(uid)
+      forgetOrders(uid)
+      deleteDialog.current?.close()
+      navigate('/', { replace: true })
+    } catch (err) {
+      const code = (err as { code?: string }).code ?? ''
+      if (['auth/invalid-credential', 'auth/wrong-password', 'auth/invalid-login-credentials'].includes(code)) setDelError('That password is incorrect.')
+      else setDelError(authErrorMessage(err))
+      leaveTo.path = null
+      setDeleting(false)
+    }
+  }
+
   /* ---- Delivery ---- */
   const startEditAddr = () => {
     setAddr(saved ?? { ...EMPTY_DETAILS, name: user.displayName ?? '' })
@@ -195,6 +265,7 @@ export default function ProfilePage() {
 
   const onSignOut = async () => {
     dialog.current?.close()
+    leaveTo.path = '/'
     await signOut()
     navigate('/', { replace: true })
   }
@@ -438,17 +509,71 @@ export default function ProfilePage() {
                   <span className="pf-status text-[#2e7d4f]">Active</span>
                   <span className="block text-xs text-mute">{user.emailVerified ? 'Email verified' : 'Email not verified yet'}</span>
                 </Row>
-                {hasPassword && (
-                  <Row ico={Icons.lock} label="Password">
-                    {resetSent ? (
-                      <span className="text-sm">Reset link sent ✓</span>
-                    ) : (
-                      <button type="button" onClick={resetPassword} className="border-b border-crimson-hi pb-0.5 text-sm font-semibold">
-                        Send a password reset link
-                      </button>
+                <Row ico={Icons.lock} label="Password">
+                  {!hasPassword ? (
+                    <span className="text-sm text-soft">Managed by Google</span>
+                  ) : pwOpen ? (
+                    <span className="text-sm text-soft">Changing…</span>
+                  ) : (
+                    <button type="button" onClick={() => setPwOpen(true)} className="border-b border-crimson-hi pb-0.5 text-sm font-semibold">
+                      Change password
+                    </button>
+                  )}
+                </Row>
+                {hasPassword && pwOpen && (
+                  <form onSubmit={savePassword} noValidate className="rise-in grid gap-4 border-b border-line py-5 sm:grid-cols-3">
+                    {(
+                      [
+                        ['current', 'Current password', 'current-password'],
+                        ['next', 'New password', 'new-password'],
+                        ['confirm', 'Confirm new password', 'new-password'],
+                      ] as const
+                    ).map(([k, label, auto]) => (
+                      <Field key={k} label={label} error={pwErrors[k]}>
+                        {(id, db) => (
+                          <input
+                            id={id}
+                            type="password"
+                            autoComplete={auto}
+                            aria-describedby={db}
+                            aria-invalid={!!pwErrors[k]}
+                            className={input(pwErrors[k])}
+                            value={pw[k]}
+                            onChange={setP(k)}
+                          />
+                        )}
+                      </Field>
+                    ))}
+                    {pwErrors.form && (
+                      <p role="alert" className="text-sm text-error sm:col-span-3">
+                        {pwErrors.form}
+                      </p>
                     )}
-                  </Row>
+                    <div className="flex flex-wrap items-center gap-3 sm:col-span-3">
+                      <Button type="submit" disabled={pwSaving}>
+                        {pwSaving ? 'Saving…' : 'Save new password'}
+                      </Button>
+                      <button type="button" onClick={closePw} className={`${smallBtn} py-3.5`}>
+                        Cancel
+                      </button>
+                      <span className="text-xs text-mute">
+                        Forgot it?{' '}
+                        {resetSent ? (
+                          'Reset link sent ✓'
+                        ) : (
+                          <button type="button" onClick={resetPassword} className="border-b border-crimson-hi pb-0.5 font-semibold text-ink">
+                            Send a reset link
+                          </button>
+                        )}
+                      </span>
+                    </div>
+                  </form>
                 )}
+                <Row ico={Icons.trash} label="Delete account">
+                  <button type="button" onClick={openDelete} className="border-b border-crimson-hi pb-0.5 text-sm font-semibold text-crimson-hi">
+                    Delete my account
+                  </button>
+                </Row>
               </div>
             </div>
 
@@ -482,6 +607,59 @@ export default function ProfilePage() {
             </Button>
           </div>
         </div>
+      </dialog>
+
+      <dialog
+        ref={deleteDialog}
+        className="pf-dialog"
+        aria-labelledby="pf-delete-title"
+        onClick={(e) => !deleting && e.target === deleteDialog.current && deleteDialog.current?.close()}
+      >
+        <form onSubmit={confirmDelete} noValidate className="flex flex-col items-center gap-4 p-8 text-center">
+          <Seal size={58} variant="solid" />
+          <h2 id="pf-delete-title" className="font-serif text-3xl font-semibold">
+            Delete your account?
+          </h2>
+          <p className="text-sm text-soft">
+            This removes your CSR sign-in and the delivery details saved on this device. It can’t be undone. Orders you’ve already placed stay in CSR’s records so they
+            can still be delivered.
+          </p>
+          {hasPassword ? (
+            <div className="w-full text-left">
+              <Field label="Your password" error={delError}>
+                {(id, db) => (
+                  <input
+                    id={id}
+                    type="password"
+                    autoComplete="current-password"
+                    aria-describedby={db}
+                    aria-invalid={!!delError}
+                    className={input(delError)}
+                    value={delPassword}
+                    onChange={(e) => setDelPassword(e.target.value)}
+                  />
+                )}
+              </Field>
+            </div>
+          ) : (
+            <>
+              <p className="text-xs text-mute">Google will ask you to confirm it’s you.</p>
+              {delError && (
+                <p role="alert" className="text-sm text-error">
+                  {delError}
+                </p>
+              )}
+            </>
+          )}
+          <div className="mt-2 flex w-full flex-col gap-3 sm:flex-row">
+            <button type="button" disabled={deleting} onClick={() => deleteDialog.current?.close()} className={`${smallBtn} flex-1 py-3.5`}>
+              Keep my account
+            </button>
+            <Button type="submit" disabled={deleting} className="flex-1">
+              {deleting ? 'Deleting…' : 'Delete account'}
+            </Button>
+          </div>
+        </form>
       </dialog>
 
       <Toast text={toast} />

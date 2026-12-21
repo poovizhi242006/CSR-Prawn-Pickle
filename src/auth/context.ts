@@ -36,8 +36,15 @@ export type AuthContextValue = {
   checkResetCode: (code: string) => Promise<string>
   confirmReset: (code: string, newPassword: string) => Promise<void>
   updateName: (name: string) => Promise<void>
+  /** Email sign-ins: checks the current password, then sets the new one. */
+  changePassword: (current: string, next: string) => Promise<void>
+  /** Re-checks who it is (password, or Google when no password is given), then deletes the sign-in. */
+  deleteAccount: (password?: string) => Promise<void>
   signOut: () => Promise<void>
 }
 
+
+/** Where a protected page should go when the customer leaves on purpose (sign out, delete account) instead of the sign-in page. */
+export const leaveTo: { path: string | null } = { path: null }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
 import { ThemeSwitch } from '../../theme/ThemeSwitch'
+import { Segmented } from '../ui/Segmented'
+import { setOrderPrefs, useOrderPrefs, type OrderMethod } from '../../orders/orderPrefs'
+import type { PaymentMethod } from '../../orders/directOrders'
 import './profile.css'
 
 const icon = (d: ReactNode) => (
@@ -21,6 +24,13 @@ const Bell = icon(
     <path d="M10 20a2 2 0 0 0 4 0" />
   </>,
 )
+const Basket = icon(
+  <>
+    <path d="M4 9h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z" />
+    <path d="M8.5 9 12 4l3.5 5" />
+    <path d="M9.5 13v3M14.5 13v3" />
+  </>,
+)
 /* A chat bubble, a quiet nod to WhatsApp, drawn in crimson. */
 const Chat = (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -29,9 +39,9 @@ const Chat = (
   </svg>
 )
 
-function Card({ ico, title, text, children }: { ico: ReactNode; title: string; text: string; children: ReactNode }) {
+function Card({ ico, title, text, children, wide = false }: { ico: ReactNode; title: string; text: string; children: ReactNode; wide?: boolean }) {
   return (
-    <div className="pf-pref">
+    <div className={`pf-pref ${wide ? 'md:col-span-2' : ''}`}>
       <div className="flex items-center gap-4">
         <span className="pf-icon">{ico}</span>
         <h3 className="font-serif text-[26px] leading-tight font-semibold">{title}</h3>
@@ -42,13 +52,14 @@ function Card({ ico, title, text, children }: { ico: ReactNode; title: string; t
   )
 }
 
-/** Appearance and notifications. Only what the site really supports. */
+/** Appearance, ordering and notifications. Only what the site really supports. */
 export function Preferences() {
+  const prefs = useOrderPrefs()
   return (
     <div className="grid gap-5 md:grid-cols-2">
       <Card ico={Palette} title="Appearance" text="Choose how CSR Prawn Pickle looks on your device.">
         <ThemeSwitch />
-        <p className="mt-3 text-xs text-mute">Saved on this device and used on every page.</p>
+        <p className="mt-3 text-xs text-mute">Device follows your phone or computer setting, day or night.</p>
       </Card>
 
       <Card ico={Bell} title="Notifications" text="Stay informed about your prawn pickle orders.">
@@ -59,6 +70,36 @@ export function Preferences() {
             step.
           </p>
         </div>
+      </Card>
+
+      <Card ico={Basket} title="Ordering" text="Your usual way to order. Checkout opens with these ready, and you can still change them there." wide>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-mute uppercase">Order with</p>
+            <Segmented<OrderMethod>
+              label="Preferred way to order"
+              options={[
+                { value: 'direct', label: 'Place Order' },
+                { value: 'whatsapp', label: 'WhatsApp' },
+              ]}
+              value={prefs.method}
+              onChange={(method) => setOrderPrefs({ method })}
+            />
+          </div>
+          <div>
+            <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-mute uppercase">Pay with</p>
+            <Segmented<PaymentMethod>
+              label="Preferred payment"
+              options={[
+                { value: 'cod', label: 'Cash on Delivery' },
+                { value: 'online-demo', label: 'Online (demo)' },
+              ]}
+              value={prefs.payment}
+              onChange={(payment) => setOrderPrefs({ payment })}
+            />
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-mute">Saved on this device.</p>
       </Card>
     </div>
   )

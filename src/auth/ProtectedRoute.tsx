@@ -1,4 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { leaveTo } from './context'
 import { useAuth } from './useAuth'
 
 /** Pages inside this route need a signed-in customer. Visitors are sent to sign in, then brought back. */
@@ -14,6 +15,7 @@ export function ProtectedRoute() {
     )
   }
   if (!user) {
+    if (leaveTo.path) return <Navigate to={leaveTo.path} replace />
     return <Navigate to="/sign-in" replace state={{ from: location.pathname + location.search }} />
   }
   return <Outlet />

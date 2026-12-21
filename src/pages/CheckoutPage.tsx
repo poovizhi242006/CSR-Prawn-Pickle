@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { getOrderPrefs, useOrderPrefs } from '../orders/orderPrefs'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { rememberSteps, restoreSteps } from '../orders/stepsInPlace'
@@ -49,7 +50,8 @@ export default function CheckoutPage() {
   const prefilled = !!(uid && loadDetails(uid))
   const confirmDialog = useRef<HTMLDialogElement>(null)
   const [saving, setSaving] = useState(false)
-  const [payWith, setPayWith] = useState<PaymentMethod>('cod')
+  const orderPrefs = useOrderPrefs()
+  const [payWith, setPayWith] = useState<PaymentMethod>(() => getOrderPrefs().payment)
   /** confirm → (online only) pay → processing → paid → saved */
   const [stage, setStage] = useState<'confirm' | 'pay' | 'processing' | 'paid'>('confirm')
   const [demoMethod, setDemoMethod] = useState<'upi' | 'card' | 'netbanking'>('upi')
@@ -369,29 +371,53 @@ export default function CheckoutPage() {
 
               <aside className="lg:sticky lg:top-28">
                 <OrderSummary lines={cart.lines} count={cart.count} subtotal={cart.subtotal} totalLabel="Estimated total">
-                  <button type="button" onClick={openConfirm} className={sendBtn}>
-                    <span className="relative">Place Order</span>
-                    <span aria-hidden="true" className="relative">
-                      →
-                    </span>
-                  </button>
-                  <p className="text-center text-xs leading-relaxed text-soft">
-                    {payWith === 'cod' ? 'Cash on Delivery. ' : 'Online payment (demo). '}You’ll see its status in My Orders.
-                  </p>
-
-                  <div className="flex items-center gap-3 text-[11px] tracking-[2px] text-mute uppercase" aria-hidden="true">
-                    <span className="h-px flex-1 bg-line" />
-                    or
-                    <span className="h-px flex-1 bg-line" />
-                  </div>
-
-                  <button type="button" onClick={sendOnWhatsApp} className={outlineBtn}>
-                    <WhatsAppIcon />
-                    <span>Order via WhatsApp</span>
-                  </button>
-                  <p className="text-center text-xs leading-relaxed text-soft">
-                    Opens WhatsApp with your order typed in. A WhatsApp order is confirmed only after CSR replies.
-                  </p>
+                  {(() => {
+                    const whatsappFirst = orderPrefs.method === 'whatsapp'
+                    const direct = (
+                      <>
+                        <button type="button" onClick={openConfirm} className={whatsappFirst ? outlineBtn : sendBtn}>
+                          <span className="relative">Place Order</span>
+                          <span aria-hidden="true" className="relative">
+                            →
+                          </span>
+                        </button>
+                        <p className="text-center text-xs leading-relaxed text-soft">
+                          {payWith === 'cod' ? 'Cash on Delivery. ' : 'Online payment (demo). '}You’ll see its status in My Orders.
+                        </p>
+                      </>
+                    )
+                    const whatsapp = (
+                      <>
+                        <button type="button" onClick={sendOnWhatsApp} className={whatsappFirst ? sendBtn : outlineBtn}>
+                          <span className="relative inline-flex"><WhatsAppIcon /></span>
+                          <span className="relative">Order via WhatsApp</span>
+                        </button>
+                        <p className="text-center text-xs leading-relaxed text-soft">
+                          Opens WhatsApp with your order typed in. A WhatsApp order is confirmed only after CSR replies.
+                        </p>
+                      </>
+                    )
+                    const divider = (
+                      <div className="flex items-center gap-3 text-[11px] tracking-[2px] text-mute uppercase" aria-hidden="true">
+                        <span className="h-px flex-1 bg-line" />
+                        or
+                        <span className="h-px flex-1 bg-line" />
+                      </div>
+                    )
+                    return whatsappFirst ? (
+                      <>
+                        {whatsapp}
+                        {divider}
+                        {direct}
+                      </>
+                    ) : (
+                      <>
+                        {direct}
+                        {divider}
+                        {whatsapp}
+                      </>
+                    )
+                  })()}
                   {numberNote}
                 </OrderSummary>
               </aside>

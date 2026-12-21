@@ -6,9 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FEEEE1" />
     <script>
-      // Theme before first paint (no flash): cream by default, dark if the visitor chose it.
-      try { document.documentElement.dataset.theme = localStorage.getItem('csr-theme') === 'dark' ? 'dark' : 'light' }
-      catch (e) { document.documentElement.dataset.theme = 'light' }
+      // Theme before first paint (no flash): cream by default, dark if the visitor chose it,
+      // or the device's own light/dark setting if they chose "Device".
+      try {
+        var t = localStorage.getItem('csr-theme')
+        var dark = t === 'dark' || (t === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch (e) { document.documentElement.dataset.theme = 'light' }
     </script>
     <meta name="description" content="CSR Prawn Pickle — premium prawn pickles. From coastal flavours to your dining table." />
 

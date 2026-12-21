@@ -219,22 +219,23 @@
 .theme-seg {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(var(--n, 2), 1fr);
   padding: 4px;
   border: 1px solid var(--color-line-2);
   border-radius: 999px;
 }
+/* --n options, --i the chosen one (set by Segmented). */
 .theme-seg .thumb {
   position: absolute;
   top: 4px;
   bottom: 4px;
   left: 4px;
-  width: calc(50% - 4px);
+  width: calc((100% - 8px) / var(--n, 2));
   border-radius: 999px;
   background: #b5121b;
+  translate: calc(var(--i, 0) * 100%) 0;
   transition: translate 0.45s var(--ease-brand);
 }
-.theme-seg[data-value='dark'] .thumb { translate: 100% 0; }
 .theme-seg button {
   position: relative;
   z-index: 1;

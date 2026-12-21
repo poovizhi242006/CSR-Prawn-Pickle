@@ -96,3 +96,14 @@ export function recordOrder(uid: string, o: Order, url: string) {
     // Storage blocked: the order still goes out on WhatsApp.
   }
 }
+
+/** Clears this person's order history and last-sent order from this device (used when an account is deleted). */
+export function forgetOrders(uid: string) {
+  try {
+    localStorage.removeItem(ordersKey(uid))
+    sessionStorage.removeItem(LAST)
+    localStorage.removeItem(LAST)
+  } catch {
+    /* storage unavailable */
+  }
+}
