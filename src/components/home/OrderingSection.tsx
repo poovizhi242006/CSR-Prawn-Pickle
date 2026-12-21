@@ -122,15 +122,6 @@ export function OrderingSection() {
           </div>
 
           <div className="h-phone-wrap h-rv h-d2 flex flex-col items-center gap-4" data-reveal>
-            <div className="h-switch" role="group" aria-label="Show an ordering method">
-              <button type="button" aria-pressed={view === 'direct'} onClick={() => setView('direct')}>
-                Place Order
-              </button>
-              <button type="button" aria-pressed={view === 'whatsapp'} onClick={() => setView('whatsapp')}>
-                WhatsApp
-              </button>
-            </div>
-
             <div
               className="h-phone"
               role="img"
