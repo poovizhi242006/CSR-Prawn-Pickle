@@ -38,7 +38,6 @@ export function HeatSection() {
                 aria-label={`Heat ${h.level}: ${h.name}`}
                 className={`h-bar ${h.level <= level ? 'is-on' : ''}`}
                 onClick={() => setLevel(h.level)}
-                onMouseEnter={() => window.matchMedia('(hover: hover)').matches && setLevel(h.level)}
               >
                 <span className="col" style={{ height: `${28 + i * 18}%`, '--d': `${i * 60}ms` } as CSSProperties} />
                 <span className="n">{h.level}</span>
@@ -51,7 +50,7 @@ export function HeatSection() {
               <small>/5</small>
             </div>
             <h3 className="font-serif text-[42px] font-semibold">{info.name}</h3>
-            <p className="max-w-[460px] text-[17px] leading-relaxed text-soft">{info.description}</p>
+            <p className="min-h-[3.25em] max-w-[460px] text-[17px] leading-relaxed text-soft">{info.description}</p>
             {jars.length > 0 ? (
               <div className="flex flex-col gap-4">
                 <button
@@ -59,7 +58,7 @@ export function HeatSection() {
                   aria-expanded={showJars}
                   aria-controls="heat-jars"
                   onClick={() => setShowJars((v) => !v)}
-                  className="fx fx-line inline-flex h-12 w-fit items-center gap-3 rounded-full border border-line-2 px-6 text-sm font-semibold transition-colors hover:border-crimson-hi"
+                  className="fx fx-line inline-flex h-12 w-fit min-w-[200px] items-center justify-center gap-3 rounded-full border border-line-2 px-6 text-sm font-semibold transition-colors hover:border-crimson-hi"
                 >
                   {showJars ? 'Hide dishes' : `View dishes (${jars.length})`}
                   <span aria-hidden="true" className={`transition-transform duration-300 ${showJars ? 'rotate-180' : ''}`}>

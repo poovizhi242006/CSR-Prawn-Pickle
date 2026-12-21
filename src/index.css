@@ -65,6 +65,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* No scroll anchoring: when something opens (dishes, forms), the page stays exactly where the visitor is. */
+    overflow-anchor: none;
   }
   :root[data-theme='light'] :is(.bg-crimson, .bg-crimson-hi, .bg-burgundy, .fx-solid, .fx-dark, .auth-primary, .h-cta, .ct-wa, .st-note, .h-story-tag, .dark-island) {
     color: #fff;

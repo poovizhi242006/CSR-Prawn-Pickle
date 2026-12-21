@@ -175,9 +175,11 @@
 @keyframes h-swap { from { opacity: 0; transform: translateY(10px) } }
 
 /* ---------- 5. Heat experience ---------- */
-.h-heat { position: relative; overflow: hidden }
+/* clip, not hidden: a hidden box can still be scrolled by the browser, which shifts the bars and dishes. */
+.h-heat { position: relative; overflow: clip }
 .h-heat .ember { position: absolute; left: 10%; bottom: -30%; width: 80%; height: 90%; border-radius: 50%; pointer-events: none; background: radial-gradient(ellipse at 50% 60%, rgba(181, 18, 27, 0.5), rgba(92, 0, 30, 0.2) 45%, transparent 70%); opacity: var(--ember, 0.3); transform: scale(var(--ember-s, 0.8)); transition: opacity 0.9s var(--ease-brand), transform 0.9s var(--ease-brand); filter: blur(10px) }
-.h-heat-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center }
+/* Top-aligned so opening the dishes or switching level only grows the page downward: nothing above moves. */
+.h-heat-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start }
 @media (max-width: 900px) { .h-heat-grid { grid-template-columns: 1fr; gap: 40px } }
 /* "View dishes": a row of jar photos for the chosen heat level; scrolls sideways when there are many. */
 .h-heat-jars { display: grid; grid-auto-flow: column; grid-auto-columns: 132px; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--color-crimson-hi) transparent }

@@ -143,7 +143,7 @@ export default function CollectionPage() {
               </div>
             </fieldset>
             <fieldset className="flex min-w-0 flex-col gap-3">
-              <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Heat</legend>
+              <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Hot</legend>
               <div className="chip-row">
                 <FilterChip selected={heat === null} onClick={() => setFilter('heat', null)}>
                   All
