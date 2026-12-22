@@ -1,6 +1,6 @@
-# CSR Prawn Pickle
+# CSR Non Veg Pickle
 
-Premium prawn pickle brand website: browse the collection, discover flavours, and order through WhatsApp.
+Premium non veg (prawn and chicken) pickle brand website: browse the collection, discover flavours, and order through WhatsApp.
 
 ## Run it
 

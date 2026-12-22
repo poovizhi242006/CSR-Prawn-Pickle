@@ -5,7 +5,7 @@ import type { Product } from '../../data/products'
 export function ShareJar({ product }: { product: Product }) {
   const [copied, setCopied] = useState(false)
   const url = typeof window !== 'undefined' ? window.location.href : ''
-  const text = `Take a look at ${product.name} from CSR Prawn Pickle`
+  const text = `Take a look at ${product.name} from CSR Non Veg Pickle`
   const canShare = typeof navigator !== 'undefined' && 'share' in navigator
 
   const share = async () => {

@@ -93,7 +93,7 @@ type Line = { text: string; strong?: boolean; muted?: boolean }
 
 // The example WhatsApp message builds line by line when the phone comes into view.
 const WA_LINES: Line[] = [
-  { text: 'Hello CSR Prawn Pickle, I’d like to order:' },
+  { text: 'Hello CSR Non Veg Pickle, I’d like to order:' },
   { text: '\u00a0' },
   { text: '1. Tiger Prawn Pickle × 2 — ₹1,098' },
   { text: '2. Gongura Chicken Pickle × 1 — ₹489' },
@@ -164,7 +164,7 @@ export function OrderingSection() {
               <div className="flex items-center gap-2.5 border-b border-line px-1.5 pt-2 pb-3.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-crimson font-serif text-xs font-bold text-[#feeee1]">CSR</span>
                 <div>
-                  <div className="text-sm font-semibold">CSR Prawn Pickle</div>
+                  <div className="text-sm font-semibold">CSR Non Veg Pickle</div>
                   <div className="text-[11px] text-mute">{view === 'direct' ? 'My orders' : CONTACT.whatsapp}</div>
                 </div>
               </div>
@@ -172,7 +172,7 @@ export function OrderingSection() {
               {view === 'direct' ? (
                 <div key="direct" className="flex min-h-[340px] flex-col gap-3 px-1 pt-[16px] pb-1.5">
                   <div className="h-pop l" style={delay(0)}>
-                    <span className="text-[10px] tracking-[1.5px] uppercase opacity-75">CSR Prawn Pickle · now</span>
+                    <span className="text-[10px] tracking-[1.5px] uppercase opacity-75">CSR Non Veg Pickle · now</span>
                     <span className="font-serif text-[17px] leading-tight font-semibold">Order Placed Successfully!</span>
                     <span className="text-[11px] opacity-85">#CSR-261220-GVZ8 · Cash on Delivery</span>
                   </div>

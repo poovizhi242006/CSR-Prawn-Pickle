@@ -89,7 +89,7 @@ export function LiveOrderAlert() {
           <span className="la-seal" aria-hidden="true">
             CSR
           </span>
-          <span className="la-app">CSR Prawn Pickle · now</span>
+          <span className="la-app">CSR Non Veg Pickle · now</span>
           <button type="button" className="la-close" aria-label="Dismiss" onClick={() => setLeaving(true)}>
             ×
           </button>

@@ -1,7 +1,7 @@
 // Site-wide content. Values in [BRACKETS] are placeholders until CSR supplies real details.
 
 export const BRAND = {
-  name: 'CSR Prawn Pickle',
+  name: 'CSR Non Veg Pickle',
   shortName: 'CSR',
   tagline: 'From coastal flavours to your dining table.',
   /** Homepage intro under the headline. A suggested line: CSR to approve or replace. */

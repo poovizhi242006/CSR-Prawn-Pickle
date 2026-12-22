@@ -192,7 +192,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
 
       <Container className="h-hero-grid">
         <div ref={text}>
-          <Eyebrow className="h-fade h-f1">Premium prawn pickles</Eyebrow>
+          <Eyebrow className="h-fade h-f1">Premium non veg pickles</Eyebrow>
           <h1 className="h-title">
             <span className="ln">
               <span>From coastal</span>
@@ -223,7 +223,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
             </ButtonLink>
           </div>
           <ul className="h-offer h-fade h-f4">
-            <li>Premium prawn pickles</li>
+            <li>Premium prawn &amp; chicken pickles</li>
             <li>Order on WhatsApp</li>
             <li>Five-level Heat Scale</li>
           </ul>
@@ -291,7 +291,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
               </defs>
               <text fill="var(--color-soft)" fontFamily="Manrope" fontSize="9.5" fontWeight="600" letterSpacing="3.2">
                 <textPath href="#h-circ" textLength="322" lengthAdjust="spacing">
-                  CSR PRAWN PICKLE · PREMIUM PRAWN PICKLES ·
+                  CSR NON VEG PICKLE · PRAWN &amp; CHICKEN ·
                 </textPath>
               </text>
             </svg>

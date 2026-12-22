@@ -65,7 +65,7 @@ export default function OrderPlacedPage() {
               <circle cx="100" cy="100" r="58" className="op-seal-line op-seal-dash" />
               <text className="op-seal-ring-text" textLength="462" lengthAdjust="spacing">
                 <textPath href="#op-circle" startOffset="0">
-                  CSR PRAWN PICKLE · ORDER PLACED · CSR PRAWN PICKLE · ORDER PLACED ·
+                  CSR NON VEG PICKLE · ORDER PLACED · CSR NON VEG PICKLE · ORDER PLACED ·
                 </textPath>
               </text>
               <text x="100" y="112" textAnchor="middle" className="op-seal-csr">

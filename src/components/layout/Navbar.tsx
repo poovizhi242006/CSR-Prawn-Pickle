@@ -66,7 +66,7 @@ export function Navbar() {
       <Container className="flex h-20 items-center justify-between gap-5">
         <Link to="/" onClick={close} className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={`${BRAND.name} home`}>
           <Seal />
-          <span className="nav-name font-serif font-semibold">Prawn Pickle</span>
+          <span className="nav-name font-serif font-semibold">Non Veg Pickle</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-7 text-sm font-medium xl:flex">

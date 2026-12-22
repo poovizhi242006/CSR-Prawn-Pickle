@@ -38,7 +38,7 @@ export function IntroSeal({ onReveal }: { onReveal: () => void }) {
         <div className="seal">
           <span>CSR</span>
         </div>
-        <div className="word">Prawn Pickle</div>
+        <div className="word">Non Veg Pickle</div>
       </div>
     </div>
   )

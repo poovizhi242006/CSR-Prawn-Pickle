@@ -36,7 +36,7 @@ export default function OrderSentPage() {
             Your order request is <em className="font-medium">ready!</em>
           </>
         }
-        intro="Please send the prepared WhatsApp message to CSR Prawn Pickle. Our team will review your request and confirm product availability, final pricing, and delivery details."
+        intro="Please send the prepared WhatsApp message to CSR Non Veg Pickle. Our team will review your request and confirm product availability, final pricing, and delivery details."
       />
 
       <section className="pt-8 pb-16 sm:pt-10 sm:pb-20">

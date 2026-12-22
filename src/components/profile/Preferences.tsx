@@ -58,11 +58,11 @@ export function Preferences() {
   const prefs = useOrderPrefs()
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      <Card ico={Palette} title="Appearance" text="Choose how CSR Prawn Pickle looks on your device.">
+      <Card ico={Palette} title="Appearance" text="Choose how CSR Non Veg Pickle looks on your device.">
         <ThemeSwitch />
       </Card>
 
-      <Card ico={Bell} title="Notifications" text="Stay informed about your prawn pickle orders.">
+      <Card ico={Bell} title="Notifications" text="Stay informed about your pickle orders.">
         {DIRECT_ORDERS && (
         <div className="pf-info mb-3">
           <span className="pf-info-icon">{Bell}</span>

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* CSR Prawn Pickle design tokens.
+/* CSR Non Veg Pickle design tokens.
    Use them as Tailwind utilities, e.g. bg-ink, text-soft, border-line, font-serif. */
 @theme {
   --color-crimson: #8B0000;      /* primary brand */

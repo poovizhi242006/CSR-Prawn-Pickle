@@ -13,7 +13,7 @@ export function Footer() {
           <div>
             <Link to="/" className="flex items-center gap-3" aria-label={`${BRAND.name} home`}>
               <Seal />
-              <span className="font-serif text-[23px] font-semibold">Prawn Pickle</span>
+              <span className="font-serif text-[23px] font-semibold">Non Veg Pickle</span>
             </Link>
             <p className="mt-5 max-w-[300px] text-[15px] leading-relaxed text-soft">{BRAND.tagline}</p>
             <div className="mt-6 flex gap-2.5">
@@ -60,7 +60,7 @@ export function Footer() {
           aria-hidden="true"
           className="mt-20 text-center font-serif text-[clamp(30px,10.4vw,164px)] leading-[0.9] font-bold tracking-tight whitespace-nowrap text-transparent select-none footer-mark"
         >
-          CSR Prawn Pickle
+          CSR Non Veg Pickle
         </p>
 
         <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[13px] text-mute">
