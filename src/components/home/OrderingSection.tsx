@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Container } from '../ui/Container'
-import { CONTACT, DIRECT_ORDERS } from '../../data/site'
+import { ACCOUNTS, CONTACT, DIRECT_ORDERS } from '../../data/site'
 import { SectionHead } from './SectionHead'
 
 const icon = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true } as const
@@ -75,8 +75,10 @@ const STEPS: Step[] = [
   },
   {
     k: 'Step 02',
-    title: 'Sign in & add your details',
-    text: 'Sign in, then tell us your name, phone and delivery address. Review your jars before you order.',
+    title: ACCOUNTS ? 'Sign in & add your details' : 'Add your details',
+    text: ACCOUNTS
+      ? 'Sign in, then tell us your name, phone and delivery address. Review your jars before you order.'
+      : 'Tell us your name, phone and delivery address, saved on your phone for next time. Review your jars before you order.',
     icon: (
       <svg {...icon}>
         <circle cx="12" cy="8" r="4" />

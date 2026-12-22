@@ -9,14 +9,14 @@ import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import { useMyOrders } from '../orders/directOrders'
 import { loadOrders } from '../orders/savedDetails'
-import { DIRECT_ORDERS } from '../data/site'
+import { ACCOUNTS, DEVICE_ID, DIRECT_ORDERS } from '../data/site'
 
 export default function OrdersPage() {
   const { user } = useAuth()
   const [params] = useSearchParams()
   const focus = params.get('order') ?? undefined
   const { orders, loading, error } = useMyOrders(DIRECT_ORDERS ? user?.uid : undefined)
-  const [sent] = useState(() => (user ? loadOrders(user.uid) : []))
+  const [sent] = useState(() => (ACCOUNTS ? (user ? loadOrders(user.uid) : []) : loadOrders(DEVICE_ID)))
   const [toast, setToast] = useToast()
   const nothing = !loading && !error && orders.length === 0 && sent.length === 0
 

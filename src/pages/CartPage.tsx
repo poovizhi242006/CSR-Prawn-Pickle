@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import { ACCOUNTS } from '../data/site'
 import { QtyStepper } from '../cart/QtyStepper'
 import { useCart } from '../cart/useCart'
 import { AvailabilityBadge } from '../components/product/AvailabilityBadge'
@@ -101,7 +102,7 @@ export default function CartPage() {
                     </ButtonLink>
                   )}
                   <p className="text-center text-xs leading-relaxed text-soft">
-                    {user ? 'Next: your delivery details, then WhatsApp.' : 'You’ll be asked to sign in, then add your delivery details.'}
+                    {user || !ACCOUNTS ? 'Next: your delivery details, then WhatsApp.' : 'You’ll be asked to sign in, then add your delivery details.'}
                   </p>
                   <Link to="/collection" className="text-center text-sm text-soft hover:text-white">
                     ← Continue shopping

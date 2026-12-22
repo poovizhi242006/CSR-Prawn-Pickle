@@ -10,6 +10,16 @@ export const BRAND = {
 
 export type NavLink = { label: string; to: string }
 
+/**
+ * Customer accounts (Sign in, Register, Profile, account menu). Off: with WhatsApp-only ordering nobody needs
+ * to sign in. Checkout details and the orders sent are kept on the customer's own device (DEVICE_ID), and the
+ * theme choice sits in the navbar. The account code is kept: set this to true to bring it back.
+ */
+export const ACCOUNTS = false
+
+/** Key for details and orders saved on this device while ACCOUNTS is off. */
+export const DEVICE_ID = 'this-device'
+
 export const NAV_LINKS: NavLink[] = [
   { label: 'Collection', to: '/collection' },
   { label: 'Flavour Compass', to: '/flavour-compass' },
@@ -31,11 +41,15 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
     ],
   },
   {
-    title: 'Account',
+    title: ACCOUNTS ? 'Account' : 'Orders',
     links: [
-      { label: 'Sign in', to: '/sign-in' },
-      { label: 'Create account', to: '/register' },
-      { label: 'My profile', to: '/profile' },
+      ...(ACCOUNTS
+        ? [
+            { label: 'Sign in', to: '/sign-in' },
+            { label: 'Create account', to: '/register' },
+            { label: 'My profile', to: '/profile' },
+          ]
+        : [{ label: 'My orders', to: '/orders' }]),
       { label: 'Cart', to: '/cart' },
       { label: 'Contact us', to: '/contact' },
     ],

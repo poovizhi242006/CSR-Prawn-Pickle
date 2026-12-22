@@ -2,10 +2,11 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useCart } from '../../cart/useCart'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
-import { BRAND, DIRECT_ORDERS, NAV_LINKS } from '../../data/site'
+import { ACCOUNTS, BRAND, DIRECT_ORDERS, NAV_LINKS } from '../../data/site'
 import { Container } from '../ui/Container'
 import { Seal } from '../ui/Seal'
 import { MobileMenu } from './MobileMenu'
+import { SiteMenu } from './SiteMenu'
 
 // Only signed-in customers see these, and they need the order database, so they download after sign-in.
 const AccountMenu = lazy(() => import('./AccountMenu').then((m) => ({ default: m.AccountMenu })))
@@ -93,7 +94,12 @@ export function Navbar() {
               <NotificationBell uid={user.uid} onNavigate={close} />
             </Suspense>
           )}
-          {user ? (
+          {!ACCOUNTS ? (
+            // No accounts: My orders and the theme. Below xl the side drawer holds both.
+            <div className="hidden xl:block">
+              <SiteMenu buttonClass={iconBtn} onNavigate={close} />
+            </div>
+          ) : user ? (
             <Suspense fallback={<AvatarSpace />}>
               <AccountMenu user={user} onNavigate={close} />
             </Suspense>

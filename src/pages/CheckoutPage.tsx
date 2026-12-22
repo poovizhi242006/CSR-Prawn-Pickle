@@ -13,7 +13,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 import '../components/profile/profile.css'
 import { Seal } from '../components/ui/Seal'
 import { formatPrice } from '../data/products'
-import { DELIVERY_CHARGE, DIRECT_ORDERS } from '../data/site'
+import { ACCOUNTS, DELIVERY_CHARGE, DEVICE_ID, DIRECT_ORDERS } from '../data/site'
 import { placeDirectOrder, type PaymentMethod } from '../orders/directOrders'
 import { askToNotify } from '../orders/liveNotify'
 import { CheckoutSteps } from '../orders/CheckoutSteps'
@@ -32,7 +32,8 @@ export default function CheckoutPage() {
   const cart = useCart()
   const { user } = useAuth()
   const navigate = useNavigate()
-  const uid = user?.uid ?? ''
+  // Accounts off: details and sent orders are saved on this device.
+  const uid = ACCOUNTS ? (user?.uid ?? '') : DEVICE_ID
 
   const [step, setStep] = useState<'details' | 'review'>('details')
   // Moving between Delivery details and Review keeps the progress tracker where it was on screen.

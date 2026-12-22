@@ -1,7 +1,8 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink } from 'react-router-dom'
-import { BRAND, NAV_LINKS } from '../../data/site'
+import { ACCOUNTS, BRAND, NAV_LINKS } from '../../data/site'
+import { ThemeSwitch } from '../../theme/ThemeSwitch'
 import { Seal } from '../ui/Seal'
 
 type Props = {
@@ -59,14 +60,20 @@ export function MobileMenu({ open, onClose, signedIn }: Props) {
         </nav>
 
         <div className="mm-actions" style={{ '--i': NAV_LINKS.length } as CSSProperties}>
-          {signedIn && (
+          {(signedIn || !ACCOUNTS) && (
             <Link to="/orders" onClick={onClose} className="fx fx-line inline-flex justify-center rounded-full border border-line-2 px-8 py-3.5 font-semibold">
               My orders
             </Link>
           )}
-          <Link to={signedIn ? '/profile' : '/sign-in'} onClick={onClose} className="fx fx-solid fx-sweep inline-flex justify-center rounded-full bg-crimson-hi px-8 py-3.5 font-semibold">
-            {signedIn ? 'My account' : 'Sign in'}
-          </Link>
+          {ACCOUNTS ? (
+            <Link to={signedIn ? '/profile' : '/sign-in'} onClick={onClose} className="fx fx-solid fx-sweep inline-flex justify-center rounded-full bg-crimson-hi px-8 py-3.5 font-semibold">
+              {signedIn ? 'My account' : 'Sign in'}
+            </Link>
+          ) : (
+            <div className="pt-2">
+              <ThemeSwitch />
+            </div>
+          )}
         </div>
 
         <p className="mm-tag" style={{ '--i': NAV_LINKS.length + 1 } as CSSProperties}>

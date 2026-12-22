@@ -1,8 +1,9 @@
+import { lazy, Suspense, type ReactNode } from 'react'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
-import { AuthProvider } from './auth/AuthContext'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { Layout } from './components/layout/Layout'
-import { DIRECT_ORDERS } from './data/site'
+import { SignedOutProvider } from './auth/SignedOutProvider'
+import { ACCOUNTS, DIRECT_ORDERS } from './data/site'
 
 /**
  * Every page except the homepage downloads only when it is first opened, so the first visit stays light.
@@ -23,17 +24,22 @@ const router = createBrowserRouter([
       { path: '/pairings', lazy: page(() => import('./pages/PairingsPage')) },
       { path: '/ingredients', lazy: page(() => import('./pages/IngredientsPage')) },
       { path: '/cart', lazy: page(() => import('./pages/CartPage')) },
-      { path: '/sign-in', lazy: page(() => import('./pages/SignInPage')) },
-      { path: '/register', lazy: page(() => import('./pages/RegisterPage')) },
-      { path: '/forgot-password', lazy: page(() => import('./pages/ForgotPasswordPage')) },
-      { path: '/reset-password', lazy: page(() => import('./pages/ResetPasswordPage')) },
-      // Signed-in customers only: visitors are sent to sign in, then brought back.
+      ...(ACCOUNTS
+        ? [
+            { path: '/sign-in', lazy: page(() => import('./pages/SignInPage')) },
+            { path: '/register', lazy: page(() => import('./pages/RegisterPage')) },
+            { path: '/forgot-password', lazy: page(() => import('./pages/ForgotPasswordPage')) },
+            { path: '/reset-password', lazy: page(() => import('./pages/ResetPasswordPage')) },
+          ]
+        : // Accounts off: old account links lead home.
+          ['/sign-in', '/register', '/forgot-password', '/reset-password', '/profile', '/owner/orders'].map((path) => ({ path, element: <Navigate to="/" replace /> }))),
+      // Signed-in customers only while ACCOUNTS is on: visitors are sent to sign in, then brought back.
       {
-        element: <ProtectedRoute />,
+        element: ACCOUNTS ? <ProtectedRoute /> : undefined,
         children: [
           { path: '/checkout', lazy: page(() => import('./pages/CheckoutPage')) },
           { path: '/order-sent', lazy: page(() => import('./pages/OrderSentPage')) },
-          { path: '/profile', lazy: page(() => import('./pages/ProfilePage')) },
+          ...(ACCOUNTS ? [{ path: '/profile', lazy: page(() => import('./pages/ProfilePage')) }] : []),
           { path: '/orders', lazy: page(() => import('./pages/OrdersPage')) },
           // Website-order pages: while CSR orders through WhatsApp only (DIRECT_ORDERS off), they lead to My Orders.
           DIRECT_ORDERS
@@ -42,7 +48,7 @@ const router = createBrowserRouter([
           DIRECT_ORDERS
             ? { path: '/notifications', lazy: page(() => import('./pages/NotificationsPage')) }
             : { path: '/notifications', element: <Navigate to="/orders" replace /> },
-          { path: '/owner/orders', lazy: page(() => import('./pages/OwnerOrdersPage')) },
+          ...(ACCOUNTS ? [{ path: '/owner/orders', lazy: page(() => import('./pages/OwnerOrdersPage')) }] : []),
         ],
       },
       { path: '/contact', lazy: page(() => import('./pages/ContactPage')) },
@@ -51,10 +57,21 @@ const router = createBrowserRouter([
   },
 ])
 
+// Firebase sign-in downloads only when accounts are on.
+const AuthProvider = lazy(() => import('./auth/AuthContext').then((m) => ({ default: m.AuthProvider })))
+const Accounts = ({ children }: { children: ReactNode }) =>
+  ACCOUNTS ? (
+    <Suspense fallback={null}>
+      <AuthProvider>{children}</AuthProvider>
+    </Suspense>
+  ) : (
+    <SignedOutProvider>{children}</SignedOutProvider>
+  )
+
 export default function App() {
   return (
-    <AuthProvider>
+    <Accounts>
       <RouterProvider router={router} />
-    </AuthProvider>
+    </Accounts>
   )
 }
