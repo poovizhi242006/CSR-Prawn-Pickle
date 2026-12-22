@@ -46,7 +46,7 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
  * WhatsApp number that receives orders: digits only, with country code and no "+" or spaces,
  * e.g. '919876543210'. Empty until CSR supplies it.
  */
-export const WHATSAPP_NUMBER = ''
+export const WHATSAPP_NUMBER = '918125236120'
 
 /**
  * Delivery charge in rupees added to direct orders, e.g. 60. null until CSR decides it:
@@ -55,7 +55,7 @@ export const WHATSAPP_NUMBER = ''
 export const DELIVERY_CHARGE: number | null = null
 
 export const CONTACT = {
-  whatsapp: '[WHATSAPP NUMBER]',
+  whatsapp: '+91 81252 36120',
   phone: '[PHONE NUMBER]',
   email: '[EMAIL ADDRESS]',
   address: '[ADDRESS]',

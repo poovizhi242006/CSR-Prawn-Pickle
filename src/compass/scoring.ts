@@ -43,7 +43,7 @@ export function scoreProduct(p: Product, a: Answers): Match {
   return { product: p, score, reasons }
 }
 
-/** Best matches first. Only the chosen type (prawn, seafood or chicken) is shown; out-of-stock dishes are left out. */
+/** Best matches first. Only the chosen type (prawn or chicken) is shown; out-of-stock dishes are left out. */
 export function rankProducts(a: Answers, products: Product[] = PRODUCTS): Match[] {
   return products
     .filter((p) => p.availability !== 'out-of-stock' && (a.type === 'any' || p.category === a.type))

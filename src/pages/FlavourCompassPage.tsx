@@ -19,22 +19,24 @@ import {
 } from '../compass/scoring'
 import { FLAVOURS, type FlavourId } from '../data/flavours'
 import { HEAT_LEVELS, type HeatLevel } from '../data/heat'
-import { DEFAULT_JAR, formatPrice, PRODUCTS } from '../data/products'
+import { CATEGORIES, DEFAULT_JAR, formatPrice, PRODUCTS, type Category } from '../data/products'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { themedSrc, useTheme } from '../theme/theme'
 
-const QUESTIONS = ['How much heat can you handle?', 'Prawn, seafood or chicken?', 'Which flavour calls you?', 'What will you eat it with?']
+const QUESTIONS = ['How much heat can you handle?', 'Prawn or chicken?', 'Which flavour calls you?', 'What will you eat it with?']
 const RESULT = 4
 const ADVANCE_MS = 420
 
 const photoOf = (slug: string) => PRODUCTS.find((p) => p.slug === slug)?.images[0]
 
-const TYPES: { id: TypeAnswer; label: string; note: string; img?: string; angle: number }[] = [
-  { id: 'prawn', label: 'Prawn', note: 'Juicy, sweet, coastal', img: photoOf('prawn-pickle'), angle: -60 },
-  { id: 'seafood', label: 'Fish & seafood', note: 'Fish, crab, squid, tuna', img: photoOf('fish-pickle'), angle: 60 },
-  { id: 'chicken', label: 'Chicken', note: 'Tender, bold, hearty', img: photoOf('chicken-pickle'), angle: 120 },
+const ALL_TYPES: { id: TypeAnswer; label: string; note: string; img?: string; angle: number }[] = [
+  { id: 'prawn', label: 'Prawn', note: 'Tiger, vannamei, sea, chitti', img: photoOf('tiger-prawn-pickle'), angle: -60 },
+  { id: 'seafood', label: 'Fish & seafood', note: 'Fish, crab, squid', angle: 60 },
+  { id: 'chicken', label: 'Chicken', note: 'Boneless and village chicken', img: photoOf('chicken-pickle'), angle: 120 },
   { id: 'any', label: 'Surprise me', note: 'Let the compass decide', angle: 180 },
 ]
+// Only the types CSR makes are offered.
+const TYPES = ALL_TYPES.filter((t) => t.id === 'any' || CATEGORIES.includes(t.id as Category))
 
 const MEAL_NOTES: Record<Meal, string> = {
   'Steamed rice': 'The classic',
@@ -220,15 +222,18 @@ export default function FlavourCompassPage() {
 
                 {step === 1 && (
                   <div className="fc-stagger grid grid-cols-2 gap-4">
-                    {TYPES.map((t) => (
+                    {TYPES.map((t, i) => {
+                      // An odd last card (Surprise me) spans the row as a wide, shorter card.
+                      const wide = TYPES.length % 2 === 1 && i === TYPES.length - 1
+                      return (
                       <button
                         key={t.id}
                         type="button"
-                        className="fc-option flex flex-col"
+                        className={`fc-option flex flex-col ${wide ? 'col-span-2' : ''}`}
                         aria-pressed={answers.type === t.id}
                         onClick={() => answer({ type: t.id }, t.angle)}
                       >
-                        <span className="relative block aspect-[4/3] overflow-hidden bg-photo">
+                        <span className={`relative block overflow-hidden bg-photo ${wide ? 'aspect-[8/2]' : 'aspect-[4/3]'}`}>
                           {t.img ? (
                             <img src={themedSrc(t.img, theme)} alt="" className="absolute inset-0 h-full w-full object-cover" />
                           ) : (
@@ -240,7 +245,8 @@ export default function FlavourCompassPage() {
                           <span className="text-sm text-soft">{t.note}</span>
                         </span>
                       </button>
-                    ))}
+                      )
+                    })}
                   </div>
                 )}
 

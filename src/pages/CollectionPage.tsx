@@ -58,7 +58,7 @@ export default function CollectionPage() {
     setFilter('q', value.trim() || null)
   }
 
-  // Jars named after the search come first ("lemon" → Lemon Prawn, Lemon Fish… before jars that only use lemon).
+  // Jars named after the search come first ("gongura" → Gongura Tiger Prawn… before jars that only use gongura).
   const nameHit = (p: Product) => (matchesSearchIn(p.name, query) ? 0 : 1)
   const searched = query.trim()
     ? COLLECTION_ORDER.filter((p) => matchesSearch(p, query)).sort((a, b) => nameHit(a) - nameHit(b))
@@ -98,7 +98,7 @@ export default function CollectionPage() {
             The pickle <em className="font-medium">collection</em>
           </>
         }
-        intro="Every jar carries the five-bar CSR Heat Scale. Choose prawn, seafood or chicken, then filter by heat or flavour to find yours."
+        intro="Every jar carries the five-bar CSR Heat Scale. Choose prawn or chicken, then filter by heat or flavour to find yours."
       />
 
       <section className="pt-8 pb-14 sm:pb-20">
@@ -118,7 +118,7 @@ export default function CollectionPage() {
                   type="search"
                   value={query}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search pickles, e.g. crab, garlic, lemon"
+                  placeholder="Search pickles, e.g. gongura, tiger, chicken"
                   autoComplete="off"
                   enterKeyHint="search"
                 />
@@ -201,9 +201,9 @@ export default function CollectionPage() {
           ) : searched.length === 0 ? (
             <div className="rounded-3xl border border-line bg-charcoal p-12 text-center">
               <p className="font-serif text-3xl font-semibold">Nothing by that name yet.</p>
-              <p className="mt-3 text-soft">Try another word, like prawn, crab, chicken, lemon or garlic.</p>
+              <p className="mt-3 text-soft">Try another word, like prawn, gongura, chicken, tiger or village.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-2.5">
-                {['Prawn', 'Crab', 'Chicken', 'Garlic', 'Lemon'].map((w) => (
+                {['Prawn', 'Gongura', 'Chicken', 'Tiger', 'Village'].map((w) => (
                   <FilterChip key={w} selected={false} onClick={() => setSearch(w.toLowerCase())}>
                     {w}
                   </FilterChip>
