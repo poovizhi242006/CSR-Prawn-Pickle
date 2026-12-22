@@ -570,17 +570,17 @@ textarea:-webkit-autofill:focus {
 .place-list { box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.35); }
 select option { background: var(--color-charcoal); color: var(--color-white); }
 
-/* Search from the top bar: a card in the middle of the screen, over a softly blurred page. */
+/* Search from the top bar: a card at the top centre of the screen, over a softly blurred page. */
 .so-root { position: fixed; inset: 0; z-index: 70 }
 .so-backdrop { position: absolute; inset: 0; width: 100%; border: 0; cursor: default; background: rgba(10, 4, 4, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: so-fade 0.35s var(--ease-brand) both }
 .so-panel {
-  position: absolute; top: max(14svh, 96px); left: 50%; width: min(720px, calc(100% - 32px)); max-height: min(72svh, 640px);
+  position: absolute; top: calc(16px + env(safe-area-inset-top)); left: 50%; width: min(720px, calc(100% - 32px)); max-height: calc(100svh - 32px - env(safe-area-inset-top));
   overflow-y: auto; overscroll-behavior: contain; padding-top: 28px; transform: translateX(-50%);
   background: var(--color-ink); border: 1px solid var(--color-line); border-radius: 28px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28); animation: so-drop 0.4s var(--ease-brand) both;
 }
 .so-panel::before { content: ""; position: absolute; left: 32px; right: 32px; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--color-crimson-hi), transparent); opacity: 0.8 }
-@media (max-width: 639px) { .so-panel { top: calc(16px + env(safe-area-inset-top)); max-height: calc(100svh - 32px - env(safe-area-inset-top)); padding-top: 20px } }
+@media (max-width: 639px) { .so-panel { padding-top: 20px } }
 .so-item { animation: so-rise 0.4s var(--ease-brand) both }
 @keyframes so-fade { from { opacity: 0 } }
 @keyframes so-drop { from { opacity: 0; transform: translate(-50%, 16px) } }
