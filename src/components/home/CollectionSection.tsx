@@ -145,11 +145,6 @@ export function CollectionSection() {
             >
               <FilterIcon size={17} />
               <span className="max-[380px]:sr-only">Filter</span>
-              {active.length > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-crimson-hi px-1.5 text-[11px] font-bold text-[#feeee1]">
-                  {active.length}
-                </span>
-              )}
             </button>
           </div>
           {active.length > 0 && (
