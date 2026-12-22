@@ -4,6 +4,8 @@ import { FLAVOURS, type FlavourId } from '../../data/flavours'
 import { HEAT_LEVELS } from '../../data/heat'
 import { CATEGORIES, CATEGORY_LABEL, collectionNumber, PRODUCTS, type Category } from '../../data/products'
 import { searchProducts } from '../../data/search'
+import { FilterIcon } from '../layout/FilterPopup'
+import { openFilters } from '../layout/filters'
 import { ProductCard } from '../product/ProductCard'
 import { Container } from '../ui/Container'
 import { FilterChip } from '../ui/FilterChip'
@@ -19,7 +21,7 @@ export const collectionHref = (params?: URLSearchParams | string) => {
 }
 
 /**
- * The whole collection on the homepage: every jar, narrowed by the top-bar Search and Filter.
+ * The whole collection on the homepage: every jar, narrowed by Filter (here or in the top bar) and the top-bar search.
  * Filters live in the address so a filtered view can be shared. The address always keeps #collection,
  * so changing a filter never sends the page back to the top or replays the hero.
  */
@@ -101,9 +103,20 @@ export function CollectionSection() {
               Taste the <em>CSR</em> way
             </>
           }
+          aside={
+            <button
+              type="button"
+              onClick={(e) => openFilters(e)}
+              aria-haspopup="dialog"
+              className="fx fx-line inline-flex h-[52px] shrink-0 items-center gap-2 rounded-full border border-line-2 px-6 text-sm font-semibold"
+            >
+              <FilterIcon size={17} />
+              Filter
+            </button>
+          }
         />
 
-        {/* Search and Filter live in the top bar; what's on shows here as chips, each with × to remove it. */}
+        {/* What's on (from Filter or the top-bar search) shows here as chips, each with × to remove it. */}
         {active.length > 0 && (
           <div className="flex flex-wrap items-center gap-2" aria-label="Filters on">
             {active.map((f) => (
