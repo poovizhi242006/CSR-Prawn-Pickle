@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useCart } from '../../cart/useCart'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
@@ -6,6 +6,9 @@ import { ACCOUNTS, BRAND, DIRECT_ORDERS, NAV_LINKS } from '../../data/site'
 import { Container } from '../ui/Container'
 import { Seal } from '../ui/Seal'
 import { MobileMenu } from './MobileMenu'
+import { FilterIcon } from './FilterPopup'
+import { openFilters } from './filters'
+import { SearchIcon, SearchOverlay } from './SearchOverlay'
 import { SiteMenu } from './SiteMenu'
 
 // Only signed-in customers see these, and they need the order database, so they download after sign-in.
@@ -22,12 +25,14 @@ const CartIcon = () => (
 )
 
 const iconBtn =
-  'fx fx-icon relative flex h-11 w-11 items-center justify-center rounded-full border border-line'
+  'fx fx-icon relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line sm:h-11 sm:w-11'
 
 export function Navbar() {
   const { count: cartCount } = useCart()
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
+  const [searching, setSearching] = useState(false)
+  const closeSearch = useCallback(() => setSearching(false), [])
   const { user, loading } = useAuth()
 
   // Transparent over the hero, frosted black once the page scrolls.
@@ -59,9 +64,9 @@ export function Navbar() {
       }`}
     >
       <Container className="flex h-20 items-center justify-between gap-5">
-        <Link to="/" onClick={close} className="flex items-center gap-3" aria-label={`${BRAND.name} home`}>
+        <Link to="/" onClick={close} className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={`${BRAND.name} home`}>
           <Seal />
-          <span className="font-serif text-[23px] font-semibold">Prawn Pickle</span>
+          <span className="nav-name font-serif font-semibold">Prawn Pickle</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-7 text-sm font-medium xl:flex">
@@ -80,7 +85,33 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Search and Filter as one pill: two halves with a thin line between them. */}
+          <div className="nav-pill">
+            <button
+              type="button"
+              aria-label="Search pickles"
+              aria-haspopup="dialog"
+              onClick={() => {
+                close()
+                setSearching(true)
+              }}
+            >
+              <SearchIcon />
+            </button>
+            <span className="nav-pill-line" aria-hidden="true" />
+            <button
+              type="button"
+              aria-label="Filter pickles"
+              aria-haspopup="dialog"
+              onClick={(e) => {
+                close()
+                openFilters(e)
+              }}
+            >
+              <FilterIcon />
+            </button>
+          </div>
           <Link to="/cart" onClick={close} className={iconBtn} aria-label={`Cart, ${cartCount} items`}>
             <CartIcon />
             {cartCount > 0 && (
@@ -128,6 +159,7 @@ export function Navbar() {
 
       {/* Phone / tablet menu: a side drawer */}
       <MobileMenu open={open} onClose={close} signedIn={!!user} />
+      <SearchOverlay open={searching} onClose={closeSearch} />
     </header>
   )
 }

@@ -569,3 +569,66 @@ textarea:-webkit-autofill:focus {
 /* Area suggestions under the PIN code, and the State list. */
 .place-list { box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.35); }
 select option { background: var(--color-charcoal); color: var(--color-white); }
+
+/* Search from the top bar: a panel that drops down over a softly blurred page. */
+.so-root { position: fixed; inset: 0; z-index: 70 }
+.so-backdrop { position: absolute; inset: 0; width: 100%; border: 0; cursor: default; background: rgba(10, 4, 4, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: so-fade 0.35s var(--ease-brand) both }
+.so-panel {
+  position: absolute; top: 0; left: 0; right: 0; max-height: 88svh; overflow-y: auto; overscroll-behavior: contain;
+  padding-top: calc(28px + env(safe-area-inset-top)); background: var(--color-ink); border-bottom: 1px solid var(--color-line);
+  border-radius: 0 0 28px 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28); animation: so-drop 0.45s var(--ease-brand) both;
+}
+.so-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--color-crimson-hi), transparent); opacity: 0.7 }
+.so-item { animation: so-rise 0.4s var(--ease-brand) both }
+@keyframes so-fade { from { opacity: 0 } }
+@keyframes so-drop { from { transform: translateY(-102%) } }
+@keyframes so-rise { from { opacity: 0; transform: translateY(8px) } }
+@media (prefers-reduced-motion: reduce) { .so-backdrop, .so-panel, .so-item { animation: none } }
+
+/* Filter pop-up: ripples open from the Filter button (a crimson ring runs ahead), then the options rise in. */
+.fp-root { position: fixed; inset: 0; z-index: 75 }
+.fp-layer {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 20px;
+  clip-path: circle(150vmax at var(--ox) var(--oy)); animation: fp-open 0.62s var(--ease-brand) both;
+}
+.fp-root.is-closing .fp-layer { animation: fp-shut 0.38s cubic-bezier(0.5, 0, 0.75, 0) both }
+.fp-backdrop { position: absolute; inset: 0; width: 100%; border: 0; cursor: default; background: rgba(10, 4, 4, 0.55); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px) }
+.fp-panel {
+  position: relative; width: min(660px, 100%); max-height: 86svh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 30px 32px 26px; background: var(--color-ink); border: 1px solid var(--color-line); border-radius: 30px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35);
+}
+.fp-panel::before { content: ""; position: absolute; top: 0; left: 32px; right: 32px; height: 2px; background: linear-gradient(90deg, transparent, var(--color-crimson-hi), transparent) }
+.fp-ring {
+  position: fixed; left: var(--ox); top: var(--oy); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  border: 2px solid var(--color-crimson-hi); pointer-events: none; z-index: 1; animation: fp-ring 0.7s var(--ease-brand) both;
+}
+.fp-root.is-closing .fp-ring { display: none }
+.fp-chip { animation: fp-rise 0.5s var(--ease-brand) var(--d, 0ms) both }
+@keyframes fp-open { from { clip-path: circle(0 at var(--ox) var(--oy)) } }
+@keyframes fp-shut { to { clip-path: circle(0 at var(--ox) var(--oy)) } }
+@keyframes fp-ring { from { transform: scale(0.6); opacity: 1 } to { transform: scale(9); opacity: 0 } }
+@keyframes fp-rise { from { opacity: 0; transform: translateY(12px) scale(0.96) } }
+@media (max-width: 639px) {
+  .fp-layer { place-items: end stretch; padding: 0 }
+  .fp-panel { width: 100%; max-height: 88svh; border-radius: 28px 28px 0 0; border-bottom: 0; padding: 26px 20px calc(22px + env(safe-area-inset-bottom)) }
+}
+@media (prefers-reduced-motion: reduce) { .fp-layer, .fp-ring, .fp-chip { animation: none !important } }
+
+/* Top bar: Search + Filter joined in one pill. Phones: slightly smaller, and the name stacks on two lines on narrow ones. */
+.nav-pill { display: inline-flex; align-items: center; height: 44px; flex-shrink: 0; border: 1px solid var(--color-line); border-radius: 9999px; transition: border-color 0.3s }
+.nav-pill:hover { border-color: var(--color-crimson-hi) }
+.nav-pill button { display: flex; align-items: center; justify-content: center; width: 46px; height: 100%; color: inherit; border-radius: 9999px; transition: color 0.3s, background-color 0.3s }
+.nav-pill button:hover { background: color-mix(in srgb, var(--color-crimson-hi) 10%, transparent); color: var(--color-white) }
+.nav-pill button:hover svg { scale: 1.08 }
+.nav-pill button svg { transition: scale 0.3s var(--ease-brand) }
+.nav-pill-line { width: 1px; height: 18px; background: var(--color-line-2) }
+.nav-name { font-size: 23px; line-height: 1.05; white-space: nowrap }
+@media (max-width: 639px) {
+  .nav-pill { height: 40px }
+  .nav-pill button { width: 40px }
+  .nav-name { font-size: 20px }
+}
+@media (max-width: 399px) {
+  .nav-name { font-size: 17px; white-space: normal; width: 4.6em }
+}

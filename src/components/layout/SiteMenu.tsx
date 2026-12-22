@@ -51,9 +51,8 @@ export function SiteMenu({ buttonClass, onNavigate }: { buttonClass: string; onN
     <div ref={root} className="relative">
       <button ref={button} type="button" onClick={toggle} aria-label="My orders, delivery address and settings" aria-haspopup="true" aria-expanded={open} aria-controls="site-menu" className={buttonClass}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-          <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
-          <circle cx="16" cy="7" r="2" />
-          <circle cx="8" cy="17" r="2" />
+          <circle cx="12" cy="8" r="3.6" />
+          <path d="M5 20a7 7 0 0 1 14 0" />
         </svg>
       </button>
       {open && (

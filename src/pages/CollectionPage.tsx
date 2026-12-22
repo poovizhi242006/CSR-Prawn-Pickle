@@ -1,39 +1,18 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { FilterIcon } from '../components/layout/FilterPopup'
+import { openFilters } from '../components/layout/filters'
 import { ProductCard } from '../components/product/ProductCard'
 import { Container } from '../components/ui/Container'
 import { FilterChip } from '../components/ui/FilterChip'
 import { PageHeader } from '../components/ui/PageHeader'
 import { FLAVOURS, type FlavourId } from '../data/flavours'
 import { HEAT_LEVELS } from '../data/heat'
-import { CATEGORIES, CATEGORY_LABEL, COLLECTION_ORDER, collectionNumber, PRODUCTS, type Category, type Product } from '../data/products'
+import { CATEGORIES, CATEGORY_LABEL, collectionNumber, PRODUCTS, type Category } from '../data/products'
+import { searchProducts } from '../data/search'
 
 const isFlavour = (v: string | null): v is FlavourId => FLAVOURS.some((f) => f.id === v)
 const isCategory = (v: string | null): v is Category => CATEGORIES.includes(v as Category)
-
-/** Everything a customer might type to find a jar: name, type, flavours, description, ingredients. */
-const searchText = (p: Product) =>
-  [
-    p.name,
-    p.searchAlso,
-    CATEGORY_LABEL[p.category],
-    ...p.flavours.map((id) => FLAVOURS.find((f) => f.id === id)?.label ?? ''),
-    p.description,
-    ...p.ingredients,
-  ]
-    .join(' ')
-    .toLowerCase()
-
-/** Every word typed must appear somewhere in the text. */
-const matchesSearchIn = (text: string, query: string) => {
-  const hay = text.toLowerCase()
-  return query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((word) => hay.includes(word))
-}
-const matchesSearch = (p: Product, query: string) => matchesSearchIn(searchText(p), query)
 
 export default function CollectionPage() {
   // Filters live in the address (?type=prawn&heat=3&flavour=garlic) so a filtered view can be shared.
@@ -47,6 +26,13 @@ export default function CollectionPage() {
 
   // The box keeps its own text so fast typing never drops letters; the address follows it.
   const [query, setQuery] = useState(() => params.get('q') ?? '')
+  // A new ?q= from outside (the search in the top bar while this page is open) replaces the box's text.
+  const qParam = params.get('q') ?? ''
+  const [seenQ, setSeenQ] = useState(qParam)
+  if (qParam !== seenQ) {
+    setSeenQ(qParam)
+    if (qParam !== query.trim()) setQuery(qParam)
+  }
 
   const setFilter = (key: 'type' | 'heat' | 'flavour' | 'q', value: string | null) => {
     const next = new URLSearchParams(params)
@@ -59,11 +45,7 @@ export default function CollectionPage() {
     setFilter('q', value.trim() || null)
   }
 
-  // Jars named after the search come first ("gongura" → Gongura Tiger Prawn… before jars that only use gongura).
-  const nameHit = (p: Product) => (matchesSearchIn(p.name, query) ? 0 : 1)
-  const searched = query.trim()
-    ? COLLECTION_ORDER.filter((p) => matchesSearch(p, query)).sort((a, b) => nameHit(a) - nameHit(b))
-    : COLLECTION_ORDER
+  const searched = searchProducts(query)
   const results = searched.filter(
     (p) => (type === null || p.category === type) && (heat === null || p.heat === heat) && (flavour === null || p.flavours.includes(flavour)),
   )
@@ -82,6 +64,11 @@ export default function CollectionPage() {
           .sort((a, b) => b.score - a.score)
           .slice(0, 6)
           .map((x) => x.p)
+  const active = [
+    type !== null ? { key: 'type' as const, label: CATEGORY_LABEL[type] } : null,
+    heat !== null ? { key: 'heat' as const, label: `Hot ${heat} · ${HEAT_LEVELS.find((h) => h.level === heat)?.name}` } : null,
+    flavour !== null ? { key: 'flavour' as const, label: FLAVOURS.find((f) => f.id === flavour)?.label ?? '' } : null,
+  ].filter((f) => f !== null)
   const chosen = [
     type !== null ? CATEGORY_LABEL[type] : null,
     heat !== null ? HEAT_LEVELS.find((h) => h.level === heat)?.name : null,
@@ -99,17 +86,18 @@ export default function CollectionPage() {
             The pickle <em className="font-medium">collection</em>
           </>
         }
-        intro="Every jar carries the five-bar CSR Heat Scale. Choose prawn or chicken, then filter by heat or flavour to find yours."
+        intro="Every jar carries the five-bar CSR Heat Scale. Search by name, or tap Filter to choose prawn or chicken, heat and flavour."
       />
 
       <section className="pt-8 pb-14 sm:pb-20">
         <Container>
-          <div className="flex flex-col gap-6 border-b border-line pb-10">
+          <div className="flex flex-col gap-4 border-b border-line pb-8">
             <div className="flex flex-col gap-3">
               <label htmlFor="pickle-search" className="text-xs font-semibold tracking-[3px] text-soft uppercase">
                 Search
               </label>
-              <div className="pk-search">
+              <div className="flex items-center gap-3">
+              <div className="pk-search min-w-0 flex-1">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="pk-search-icon">
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.5-3.5" />
@@ -129,46 +117,36 @@ export default function CollectionPage() {
                   </button>
                 )}
               </div>
+              <button
+                type="button"
+                onClick={(e) => openFilters(e)}
+                aria-haspopup="dialog"
+                className="fx fx-line relative inline-flex h-[52px] shrink-0 items-center gap-2 rounded-full border border-line-2 px-5 text-sm font-semibold"
+              >
+                <FilterIcon size={17} />
+                <span className="max-[380px]:sr-only">Filter</span>
+                {active.length > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-crimson-hi px-1.5 text-[11px] font-bold text-[#feeee1]">{active.length}</span>
+                )}
+              </button>
+              </div>
             </div>
-            <fieldset className="flex min-w-0 flex-col gap-3">
-              <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Type</legend>
-              <div className="chip-row">
-                <FilterChip selected={type === null} onClick={() => setFilter('type', null)}>
-                  All
-                </FilterChip>
-                {CATEGORIES.map((c) => (
-                  <FilterChip key={c} selected={type === c} onClick={() => setFilter('type', c)}>
-                    {CATEGORY_LABEL[c]}
-                  </FilterChip>
-                ))}
-              </div>
-            </fieldset>
-            <fieldset className="flex min-w-0 flex-col gap-3">
-              <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Hot</legend>
-              <div className="chip-row">
-                <FilterChip selected={heat === null} onClick={() => setFilter('heat', null)}>
-                  All
-                </FilterChip>
-                {HEAT_LEVELS.map((h) => (
-                  <FilterChip key={h.level} selected={heat === h.level} onClick={() => setFilter('heat', String(h.level))}>
-                    {h.level} · {h.name}
-                  </FilterChip>
-                ))}
-              </div>
-            </fieldset>
-            <fieldset className="flex min-w-0 flex-col gap-3">
-              <legend className="mb-3 text-xs font-semibold tracking-[3px] text-soft uppercase">Flavour</legend>
-              <div className="chip-row">
-                <FilterChip selected={flavour === null} onClick={() => setFilter('flavour', null)}>
-                  All
-                </FilterChip>
-                {FLAVOURS.map((f) => (
-                  <FilterChip key={f.id} selected={flavour === f.id} onClick={() => setFilter('flavour', f.id)}>
+            {active.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2" aria-label="Filters on">
+                {active.map((f) => (
+                  <button
+                    key={f.key}
+                    type="button"
+                    onClick={() => setFilter(f.key, null)}
+                    className="inline-flex h-9 items-center gap-2 rounded-full border border-crimson-hi bg-crimson-hi/10 px-4 text-sm font-semibold"
+                    aria-label={`Remove ${f.label}`}
+                  >
                     {f.label}
-                  </FilterChip>
+                    <span aria-hidden="true" className="text-base leading-none text-crimson-hi">×</span>
+                  </button>
                 ))}
               </div>
-            </fieldset>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 py-8">

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { rememberSteps, restoreSteps } from '../../orders/stepsInPlace'
 import { Footer } from './Footer'
 import { useAuth } from '../../auth/useAuth'
+import { FilterPopup } from './FilterPopup'
 import { Navbar } from './Navbar'
 import { DIRECT_ORDERS } from '../../data/site'
 
@@ -48,6 +49,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <FilterPopup />
       {user && DIRECT_ORDERS && (
         <Suspense fallback={null}>
           <LiveOrderAlert />
