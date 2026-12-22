@@ -570,18 +570,20 @@ textarea:-webkit-autofill:focus {
 .place-list { box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.35); }
 select option { background: var(--color-charcoal); color: var(--color-white); }
 
-/* Search from the top bar: a panel that drops down over a softly blurred page. */
+/* Search from the top bar: a card in the middle of the screen, over a softly blurred page. */
 .so-root { position: fixed; inset: 0; z-index: 70 }
 .so-backdrop { position: absolute; inset: 0; width: 100%; border: 0; cursor: default; background: rgba(10, 4, 4, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: so-fade 0.35s var(--ease-brand) both }
 .so-panel {
-  position: absolute; top: 0; left: 0; right: 0; max-height: 88svh; overflow-y: auto; overscroll-behavior: contain;
-  padding-top: calc(28px + env(safe-area-inset-top)); background: var(--color-ink); border-bottom: 1px solid var(--color-line);
-  border-radius: 0 0 28px 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28); animation: so-drop 0.45s var(--ease-brand) both;
+  position: absolute; top: max(14svh, 96px); left: 50%; width: min(720px, calc(100% - 32px)); max-height: min(72svh, 640px);
+  overflow-y: auto; overscroll-behavior: contain; padding-top: 28px; transform: translateX(-50%);
+  background: var(--color-ink); border: 1px solid var(--color-line); border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28); animation: so-drop 0.4s var(--ease-brand) both;
 }
-.so-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--color-crimson-hi), transparent); opacity: 0.7 }
+.so-panel::before { content: ""; position: absolute; left: 32px; right: 32px; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--color-crimson-hi), transparent); opacity: 0.8 }
+@media (max-width: 639px) { .so-panel { top: calc(16px + env(safe-area-inset-top)); max-height: calc(100svh - 32px - env(safe-area-inset-top)); padding-top: 20px } }
 .so-item { animation: so-rise 0.4s var(--ease-brand) both }
 @keyframes so-fade { from { opacity: 0 } }
-@keyframes so-drop { from { transform: translateY(-102%) } }
+@keyframes so-drop { from { opacity: 0; transform: translate(-50%, 16px) } }
 @keyframes so-rise { from { opacity: 0; transform: translateY(8px) } }
 @media (prefers-reduced-motion: reduce) { .so-backdrop, .so-panel, .so-item { animation: none } }
 
