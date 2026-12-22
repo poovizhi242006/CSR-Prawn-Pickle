@@ -15,6 +15,7 @@ const isCategory = (v: string | null): v is Category => CATEGORIES.includes(v as
 const searchText = (p: Product) =>
   [
     p.name,
+    p.teluguName,
     CATEGORY_LABEL[p.category],
     ...p.flavours.map((id) => FLAVOURS.find((f) => f.id === id)?.label ?? ''),
     p.description,
@@ -118,7 +119,7 @@ export default function CollectionPage() {
                   type="search"
                   value={query}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search pickles, e.g. gongura, tiger, chicken"
+                  placeholder="Search pickles, e.g. gongura, tiger"
                   autoComplete="off"
                   enterKeyHint="search"
                 />

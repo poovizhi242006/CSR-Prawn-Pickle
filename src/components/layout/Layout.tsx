@@ -4,6 +4,7 @@ import { rememberSteps, restoreSteps } from '../../orders/stepsInPlace'
 import { Footer } from './Footer'
 import { useAuth } from '../../auth/useAuth'
 import { Navbar } from './Navbar'
+import { DIRECT_ORDERS } from '../../data/site'
 
 /** Live order pop-ups are for signed-in customers only, so their code downloads after sign-in. */
 const LiveOrderAlert = lazy(() => import('./LiveOrderAlert').then((m) => ({ default: m.LiveOrderAlert })))
@@ -47,7 +48,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
-      {user && (
+      {user && DIRECT_ORDERS && (
         <Suspense fallback={null}>
           <LiveOrderAlert />
         </Suspense>

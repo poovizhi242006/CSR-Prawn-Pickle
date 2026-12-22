@@ -49,6 +49,13 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
 export const WHATSAPP_NUMBER = '918125236120'
 
 /**
+ * Ordering on the website itself (Place Order, Cash on Delivery / online payment, live order tracking and
+ * notifications). CSR takes orders through WhatsApp only, so this is off: checkout sends the order on WhatsApp.
+ * The direct-order code is kept: set this to true to bring it back.
+ */
+export const DIRECT_ORDERS = false
+
+/**
  * Delivery charge in rupees added to direct orders, e.g. 60. null until CSR decides it:
  * orders then show "Delivery: confirmed by CSR" and the total is an estimate.
  */

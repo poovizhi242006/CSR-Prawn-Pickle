@@ -9,12 +9,13 @@ import { Container } from '../components/ui/Container'
 import { PageHeader } from '../components/ui/PageHeader'
 import { useMyOrders } from '../orders/directOrders'
 import { loadOrders } from '../orders/savedDetails'
+import { DIRECT_ORDERS } from '../data/site'
 
 export default function OrdersPage() {
   const { user } = useAuth()
   const [params] = useSearchParams()
   const focus = params.get('order') ?? undefined
-  const { orders, loading, error } = useMyOrders(user?.uid)
+  const { orders, loading, error } = useMyOrders(DIRECT_ORDERS ? user?.uid : undefined)
   const [sent] = useState(() => (user ? loadOrders(user.uid) : []))
   const [toast, setToast] = useToast()
   const nothing = !loading && !error && orders.length === 0 && sent.length === 0
@@ -28,12 +29,12 @@ export default function OrdersPage() {
             Your <em className="font-medium">orders</em>
           </>
         }
-        intro="Every order you’ve placed, with the latest status from CSR."
+        intro={DIRECT_ORDERS ? 'Every order you’ve placed, with the latest status from CSR.' : 'Orders you sent to CSR on WhatsApp from this device. CSR confirms each one and shares updates in the chat.'}
       />
 
       <section className="py-14 sm:py-20">
         <Container className="max-w-[1040px]">
-          {!nothing && (
+          {DIRECT_ORDERS && !nothing && (
             <div className="rise-in mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
               <p className="text-sm text-soft">
                 <span className="font-serif text-3xl font-semibold text-white [font-variant-numeric:lining-nums]">{orders.length}</span> {orders.length === 1 ? 'order' : 'orders'} placed on the

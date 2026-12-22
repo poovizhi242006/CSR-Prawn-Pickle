@@ -4,6 +4,8 @@ import type { AuthUser } from '../../auth/context'
 import { useAuth } from '../../auth/useAuth'
 import { useIsOwner, useMyOrders } from '../../orders/directOrders'
 import { useNotifications } from '../../orders/notifications'
+import { loadOrders } from '../../orders/savedDetails'
+import { DIRECT_ORDERS } from '../../data/site'
 
 const icon = (d: ReactNode) => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -25,9 +27,13 @@ export function AccountMenu({ user, onNavigate }: { user: AuthUser; onNavigate?:
   const { signOut } = useAuth()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
-  const orderCount = useMyOrders(user.uid).orders.length
-  const { unread } = useNotifications(user.uid)
-  const { owner } = useIsOwner(user.uid)
+  // WhatsApp-only: no website orders or notifications to fetch; the count is the orders sent from this device.
+  const live = DIRECT_ORDERS ? user.uid : undefined
+  const placed = useMyOrders(live).orders.length
+  const [sentCount] = useState(() => (DIRECT_ORDERS ? 0 : loadOrders(user.uid).length))
+  const orderCount = DIRECT_ORDERS ? placed : sentCount
+  const { unread } = useNotifications(live)
+  const { owner } = useIsOwner(live)
   const root = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
 
@@ -98,11 +104,13 @@ export function AccountMenu({ user, onNavigate }: { user: AuthUser; onNavigate?:
                 <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-crimson-hi px-1.5 text-[11px] font-bold text-[#feeee1]">{orderCount}</span>
               )}
             </Link>
+            {DIRECT_ORDERS && (
             <Link to="/notifications" onClick={() => setOpen(false)} className={item}>
               <span className="text-crimson-hi">{ICONS.bell}</span>
               Notifications
               {unread > 0 && <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-crimson-hi px-1.5 text-[11px] font-bold text-[#feeee1]">{unread}</span>}
             </Link>
+            )}
             <Link to="/profile" onClick={() => setOpen(false)} className={item}>
               <span className="text-crimson-hi">{ICONS.profile}</span>
               My profile

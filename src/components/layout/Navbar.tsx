@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useCart } from '../../cart/useCart'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
-import { BRAND, NAV_LINKS } from '../../data/site'
+import { BRAND, DIRECT_ORDERS, NAV_LINKS } from '../../data/site'
 import { Container } from '../ui/Container'
 import { Seal } from '../ui/Seal'
 import { MobileMenu } from './MobileMenu'
@@ -88,7 +88,7 @@ export function Navbar() {
               </span>
             )}
           </Link>
-          {user && (
+          {user && DIRECT_ORDERS && (
             <Suspense fallback={<span aria-hidden="true" className="hidden h-11 w-11 sm:block" />}>
               <NotificationBell uid={user.uid} onNavigate={close} />
             </Suspense>

@@ -20,6 +20,7 @@ import { formatPrice } from '../data/products'
 import type { CustomerDetails } from '../orders/order'
 import { EMPTY_DETAILS, forgetDetails, forgetOrders, loadDetails, loadOrders, saveDetails } from '../orders/savedDetails'
 import { useMyOrders } from '../orders/directOrders'
+import { DIRECT_ORDERS } from '../data/site'
 import { StatusPill } from '../components/profile/DirectOrdersList'
 import { cleanDetails, validateDetails, type DetailErrors } from '../orders/validation'
 
@@ -105,7 +106,7 @@ export default function ProfilePage() {
 
   // Orders sent from this device
   const [sentOrders] = useState(() => (uid ? loadOrders(uid) : []))
-  const { orders: placed } = useMyOrders(uid || undefined)
+  const { orders: placed } = useMyOrders(DIRECT_ORDERS ? uid || undefined : undefined)
   const sentLatest = sentOrders[0]
   // Newest of: orders placed on the website, or WhatsApp messages sent from this device.
   const placedLatest = placed[0]

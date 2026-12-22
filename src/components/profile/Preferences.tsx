@@ -3,6 +3,7 @@ import { ThemeSwitch } from '../../theme/ThemeSwitch'
 import { Segmented } from '../ui/Segmented'
 import { setOrderPrefs, useOrderPrefs, type OrderMethod } from '../../orders/orderPrefs'
 import type { PaymentMethod } from '../../orders/directOrders'
+import { DIRECT_ORDERS } from '../../data/site'
 import './profile.css'
 
 const icon = (d: ReactNode) => (
@@ -62,14 +63,16 @@ export function Preferences() {
       </Card>
 
       <Card ico={Bell} title="Notifications" text="Stay informed about your prawn pickle orders.">
-        <div className="pf-info">
+        {DIRECT_ORDERS && (
+        <div className="pf-info mb-3">
           <span className="pf-info-icon">{Bell}</span>
           <p className="text-[14px] leading-relaxed text-soft">
             <strong className="font-semibold text-white">Website orders:</strong> the bell at the top and My Orders show each step as CSR accepts, prepares, sends out and
             delivers your jars.
           </p>
         </div>
-        <div className="pf-info mt-3">
+        )}
+        <div className="pf-info">
           <span className="pf-info-icon">{Chat}</span>
           <p className="text-[14px] leading-relaxed text-soft">
             <strong className="font-semibold text-white">WhatsApp orders:</strong> CSR confirms and shares updates with you directly on WhatsApp.
@@ -77,6 +80,7 @@ export function Preferences() {
         </div>
       </Card>
 
+      {DIRECT_ORDERS && (
       <Card ico={Basket} title="Ordering" text="Your usual way to order. Checkout opens with these ready, and you can still change them there." wide>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
@@ -106,6 +110,7 @@ export function Preferences() {
         </div>
         <p className="mt-3 text-xs text-mute">Saved on this device.</p>
       </Card>
+      )}
     </div>
   )
 }

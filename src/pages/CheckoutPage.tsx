@@ -13,7 +13,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 import '../components/profile/profile.css'
 import { Seal } from '../components/ui/Seal'
 import { formatPrice } from '../data/products'
-import { DELIVERY_CHARGE } from '../data/site'
+import { DELIVERY_CHARGE, DIRECT_ORDERS } from '../data/site'
 import { placeDirectOrder, type PaymentMethod } from '../orders/directOrders'
 import { askToNotify } from '../orders/liveNotify'
 import { CheckoutSteps } from '../orders/CheckoutSteps'
@@ -207,7 +207,7 @@ export default function CheckoutPage() {
         intro={
           step === 'details'
             ? 'Tell us where your jars are going. You’ll review everything next.'
-            : 'Check your jars and details, then place your order.'
+            : DIRECT_ORDERS ? 'Check your jars and details, then place your order.' : 'Check your jars and details, then send your order to CSR on WhatsApp.'
         }
       />
 
@@ -292,6 +292,7 @@ export default function CheckoutPage() {
                         <ProductImage src={product.images[0]} alt={product.name} label="Photo" className="aspect-[4/5] rounded-xl border border-line" />
                         <div className="min-w-0">
                           <p className="font-serif text-xl leading-tight font-semibold">{product.name}</p>
+                          <p lang="te" className="te-name text-sm text-soft">{product.teluguName}</p>
                           <p className="mt-1 text-sm text-soft">
                             {jar.label} · {formatPrice(jar.price)} each · × {qty}
                           </p>
@@ -337,7 +338,8 @@ export default function CheckoutPage() {
                   </dl>
                 </div>
 
-                {/* Payment */}
+                {/* Payment (website orders only; WhatsApp orders agree payment in the chat) */}
+                {DIRECT_ORDERS && (
                 <fieldset className="rounded-[28px] border border-line bg-charcoal p-6 sm:p-8">
                   <legend className="sr-only">Payment method</legend>
                   <h2 aria-hidden="true" className="font-serif text-3xl font-semibold">
@@ -367,11 +369,24 @@ export default function CheckoutPage() {
                     ))}
                   </div>
                 </fieldset>
+                )}
               </div>
 
               <aside className="lg:sticky lg:top-28">
                 <OrderSummary lines={cart.lines} count={cart.count} subtotal={cart.subtotal} totalLabel="Estimated total">
                   {(() => {
+                    if (!DIRECT_ORDERS)
+                      return (
+                        <>
+                          <button type="button" onClick={sendOnWhatsApp} className={sendBtn}>
+                            <span className="relative inline-flex"><WhatsAppIcon /></span>
+                            <span className="relative">Order via WhatsApp</span>
+                          </button>
+                          <p className="text-center text-xs leading-relaxed text-soft">
+                            Opens WhatsApp with your order typed in. Just press send: CSR replies to confirm the price, payment and delivery.
+                          </p>
+                        </>
+                      )
                     const whatsappFirst = orderPrefs.method === 'whatsapp'
                     const direct = (
                       <>

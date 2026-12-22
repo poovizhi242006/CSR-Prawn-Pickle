@@ -63,6 +63,7 @@ export default function CartPage() {
                           <Link to={`/collection/${product.slug}`} className="font-serif text-2xl font-semibold hover:text-blush">
                             {product.name}
                           </Link>
+                          <p lang="te" className="te-name text-[15px] text-soft">{product.teluguName}</p>
                           <div className="mt-1 text-sm text-soft">
                             {jar.label} jar · {formatPrice(jar.price)} each
                           </div>

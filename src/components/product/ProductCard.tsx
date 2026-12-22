@@ -70,7 +70,10 @@ export function ProductCard({ product, index, compact = false }: ProductCardProp
         />
 
         <div className="pc-info pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2.5 bg-gradient-to-t from-ink from-55% to-transparent px-6 pt-7 pb-6">
-          <h3 className="pc-title font-serif text-[30px] leading-[1.05] font-semibold">{product.name}</h3>
+          <div>
+            <h3 className="pc-title font-serif text-[30px] leading-[1.05] font-semibold">{product.name}</h3>
+            <p lang="te" className="te-name mt-1 text-[15px] text-soft">{product.teluguName}</p>
+          </div>
           <div className="pc-meta flex items-center justify-between">
             <span className="pc-price text-[19px] font-bold">
               {formatPrice(product.price)}

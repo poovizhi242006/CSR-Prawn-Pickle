@@ -1,7 +1,8 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { Layout } from './components/layout/Layout'
+import { DIRECT_ORDERS } from './data/site'
 
 /**
  * Every page except the homepage downloads only when it is first opened, so the first visit stays light.
@@ -34,8 +35,13 @@ const router = createBrowserRouter([
           { path: '/order-sent', lazy: page(() => import('./pages/OrderSentPage')) },
           { path: '/profile', lazy: page(() => import('./pages/ProfilePage')) },
           { path: '/orders', lazy: page(() => import('./pages/OrdersPage')) },
-          { path: '/order-placed/:ref', lazy: page(() => import('./pages/OrderPlacedPage')) },
-          { path: '/notifications', lazy: page(() => import('./pages/NotificationsPage')) },
+          // Website-order pages: while CSR orders through WhatsApp only (DIRECT_ORDERS off), they lead to My Orders.
+          DIRECT_ORDERS
+            ? { path: '/order-placed/:ref', lazy: page(() => import('./pages/OrderPlacedPage')) }
+            : { path: '/order-placed/:ref', element: <Navigate to="/orders" replace /> },
+          DIRECT_ORDERS
+            ? { path: '/notifications', lazy: page(() => import('./pages/NotificationsPage')) }
+            : { path: '/notifications', element: <Navigate to="/orders" replace /> },
           { path: '/owner/orders', lazy: page(() => import('./pages/OwnerOrdersPage')) },
         ],
       },

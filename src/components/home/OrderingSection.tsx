@@ -1,33 +1,14 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Container } from '../ui/Container'
-import { CONTACT } from '../../data/site'
+import { CONTACT, DIRECT_ORDERS } from '../../data/site'
 import { SectionHead } from './SectionHead'
 
 const icon = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true } as const
 
-const STEPS = [
-  {
-    k: 'Step 01',
-    title: 'Explore & add to cart',
-    text: 'Browse freely and add the jars you want. No account is needed to look around.',
-    icon: (
-      <svg {...icon}>
-        <path d="M6 7h12l-1 13H7L6 7z" />
-        <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-      </svg>
-    ),
-  },
-  {
-    k: 'Step 02',
-    title: 'Sign in & add your details',
-    text: 'Sign in, then tell us your name, phone and delivery address. Review your jars before you order.',
-    icon: (
-      <svg {...icon}>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-      </svg>
-    ),
-  },
+type Step = { k: string; title: string; text: string; options?: { name: string; note: string }[]; icon: ReactNode }
+
+// Steps 3 and 4 when the website takes orders itself (DIRECT_ORDERS on).
+const DIRECT_STEPS: Step[] = [
   {
     k: 'Step 03',
     title: 'Choose how to order',
@@ -55,16 +36,67 @@ const STEPS = [
   },
 ]
 
+// Steps 3 and 4 while CSR orders through WhatsApp only.
+const WHATSAPP_STEPS: Step[] = [
+  {
+    k: 'Step 03',
+    title: 'Send it on WhatsApp',
+    text: 'Your order, with your jars and delivery details, is typed into WhatsApp for you. Just press send.',
+    icon: (
+      <svg {...icon}>
+        <path d="M5 12l4 4 10-10" />
+      </svg>
+    ),
+  },
+  {
+    k: 'Step 04',
+    title: 'CSR confirms in the chat',
+    text: 'CSR replies on WhatsApp to confirm the price, payment and delivery, and keeps you updated until your jars arrive.',
+    icon: (
+      <svg {...icon}>
+        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
+        <path d="M10 20.5a2 2 0 0 0 4 0" />
+      </svg>
+    ),
+  },
+]
+
+const STEPS: Step[] = [
+  {
+    k: 'Step 01',
+    title: 'Explore & add to cart',
+    text: 'Browse freely and add the jars you want. No account is needed to look around.',
+    icon: (
+      <svg {...icon}>
+        <path d="M6 7h12l-1 13H7L6 7z" />
+        <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+      </svg>
+    ),
+  },
+  {
+    k: 'Step 02',
+    title: 'Sign in & add your details',
+    text: 'Sign in, then tell us your name, phone and delivery address. Review your jars before you order.',
+    icon: (
+      <svg {...icon}>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+      </svg>
+    ),
+  },
+  ...(DIRECT_ORDERS ? DIRECT_STEPS : WHATSAPP_STEPS),
+]
+
 type Line = { text: string; strong?: boolean; muted?: boolean }
 
 // The example WhatsApp message builds line by line when the phone comes into view.
 const WA_LINES: Line[] = [
   { text: 'Hello CSR Prawn Pickle, I’d like to order:' },
   { text: '\u00a0' },
-  { text: '1. Prawn Pickle × 2 — ₹898' },
-  { text: '2. Extra Spicy Chilli Prawn Pickle × 1 — ₹479' },
+  { text: '1. Tiger Prawn Pickle × 2 — ₹1,098' },
+  { text: '2. Gongura Chicken Pickle × 1 — ₹489' },
   { text: '\u00a0' },
-  { text: 'Estimated subtotal: ₹1,377', strong: true },
+  { text: 'Estimated subtotal: ₹1,587', strong: true },
   { text: 'Name: [Customer name]', muted: true },
   { text: 'Phone: [Phone]', muted: true },
   { text: 'Address: [Delivery address]', muted: true },
@@ -76,7 +108,7 @@ const delay = (i: number) => ({ animationDelay: `${0.25 + i * 0.14}s` })
 
 /** How Ordering Works: four steps joined by a drawing line, beside a phone showing either ordering method. */
 export function OrderingSection() {
-  const [view, setView] = useState<'direct' | 'whatsapp'>('direct')
+  const [view, setView] = useState<'direct' | 'whatsapp'>(DIRECT_ORDERS ? 'direct' : 'whatsapp')
 
   return (
     <section className="h-sec bg-deep" id="ordering">
@@ -144,16 +176,16 @@ export function OrderingSection() {
                   </div>
                   <div className="h-ordercard">
                     <span className="l flex justify-between" style={delay(1)}>
-                      <span>Prawn Pickle × 2</span>
-                      <span>₹898</span>
+                      <span>Tiger Prawn Pickle × 2</span>
+                      <span>₹1,098</span>
                     </span>
                     <span className="l flex justify-between" style={delay(2)}>
-                      <span>Extra Spicy Chilli × 1</span>
-                      <span>₹479</span>
+                      <span>Gongura Chicken × 1</span>
+                      <span>₹489</span>
                     </span>
                     <span className="l mt-1 flex justify-between border-t border-line pt-2 font-bold" style={delay(3)}>
                       <span>Estimated total</span>
-                      <span>₹1,377</span>
+                      <span>₹1,587</span>
                     </span>
                     <ol className="mt-2 flex flex-col gap-1">
                       {TIMELINE.map((t, i) => (

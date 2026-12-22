@@ -76,7 +76,10 @@ export default function ProductDetailsPage() {
                 ))}
               </div>
 
-              <h1 className="font-serif text-5xl leading-none font-semibold sm:text-6xl">{product.name}</h1>
+              <div>
+                <h1 className="font-serif text-5xl leading-none font-semibold sm:text-6xl">{product.name}</h1>
+                <p lang="te" className="te-name mt-3 text-2xl text-blush">{product.teluguName}</p>
+              </div>
 
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span className="text-3xl font-bold">
