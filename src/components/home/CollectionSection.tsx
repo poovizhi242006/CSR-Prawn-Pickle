@@ -101,6 +101,7 @@ export function CollectionSection() {
               Taste the <em>CSR</em> way
             </>
           }
+          intro="Choose your prawn or chicken, pick your heat, and we’ll pack the jar."
         />
 
         {/* Search and Filter live in the top bar; what's on shows here as chips, each with × to remove it. */}
