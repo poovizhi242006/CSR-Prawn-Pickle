@@ -213,11 +213,6 @@ export function CollectionSection() {
             </div>
           </div>
         )}
-
-        <p className="mt-12 text-xs text-mute">
-          Photos are illustrative images, not the actual CSR products. Names, prices, heat levels and flavour tags are
-          placeholders until CSR supplies the real catalogue.
-        </p>
       </Container>
     </section>
   )
