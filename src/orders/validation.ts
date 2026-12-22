@@ -1,3 +1,4 @@
+import { matchState } from './pincode'
 import type { CustomerDetails } from './order'
 
 export type DetailErrors = Partial<Record<keyof CustomerDetails, string>>
@@ -23,7 +24,7 @@ export const cleanDetails = (d: CustomerDetails): CustomerDetails => ({
   phone: d.phone.trim(),
   address: d.address.trim().replace(/\s*\n\s*/g, ', '),
   city: d.city.trim(),
-  state: d.state.trim(),
+  state: matchState(d.state),
   pincode: d.pincode.trim(),
   notes: d.notes.trim().replace(/\s*\n\s*/g, ' '),
 })

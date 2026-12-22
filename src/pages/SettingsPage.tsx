@@ -9,6 +9,7 @@ import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { Field } from '../components/ui/FormField'
 import { inputClass as input } from '../components/ui/inputClass'
+import { PlaceFields } from '../components/ui/PlaceFields'
 import { PageHeader } from '../components/ui/PageHeader'
 import { DEVICE_ID } from '../data/site'
 import type { CustomerDetails } from '../orders/order'
@@ -130,15 +131,7 @@ export default function SettingsPage() {
                 <Field label="House / street" error={errors.address} hint="House / flat, street, area, landmark">
                   {(id, db) => <input id={id} aria-describedby={db} aria-invalid={!!errors.address} className={input(errors.address)} autoComplete="street-address" value={addr.address} onChange={set('address')} />}
                 </Field>
-                <Field label="City / town" error={errors.city}>
-                  {(id, db) => <input id={id} aria-describedby={db} aria-invalid={!!errors.city} className={input(errors.city)} autoComplete="address-level2" value={addr.city} onChange={set('city')} />}
-                </Field>
-                <Field label="State" error={errors.state}>
-                  {(id, db) => <input id={id} aria-describedby={db} aria-invalid={!!errors.state} className={input(errors.state)} autoComplete="address-level1" placeholder="Tamil Nadu" value={addr.state} onChange={set('state')} />}
-                </Field>
-                <Field label="PIN code" error={errors.pincode}>
-                  {(id, db) => <input id={id} aria-describedby={db} aria-invalid={!!errors.pincode} className={input(errors.pincode)} inputMode="numeric" maxLength={6} autoComplete="postal-code" value={addr.pincode} onChange={set('pincode')} />}
-                </Field>
+                <PlaceFields className="grid gap-6 sm:col-span-2 sm:grid-cols-3" value={addr} errors={errors} onChange={(patch) => setAddr((cur) => ({ ...cur, ...patch }))} />
                 <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
                   <Button type="submit">Save address</Button>
                   <button type="button" onClick={() => setEditing(false)} className={smallBtn}>

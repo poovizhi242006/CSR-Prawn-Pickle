@@ -9,6 +9,7 @@ import { ButtonLink } from '../components/ui/Button'
 import { Field, WhatsAppIcon } from '../components/ui/FormField'
 import { inputClass as input } from '../components/ui/inputClass'
 import { Container } from '../components/ui/Container'
+import { PlaceFields } from '../components/ui/PlaceFields'
 import { PageHeader } from '../components/ui/PageHeader'
 import '../components/profile/profile.css'
 import { Seal } from '../components/ui/Seal'
@@ -239,19 +240,17 @@ export default function CheckoutPage() {
                     <textarea id={id} aria-describedby={db} aria-invalid={!!errors.address} rows={3} className={`${input(errors.address)} resize-none`} autoComplete="street-address" value={d.address} onChange={set('address')} />
                   )}
                 </Field>
-                <div className="grid gap-6 sm:grid-cols-3">
-                  <Field label="Area / City" error={errors.city}>
-                    {(id, db) => <input id={id} aria-describedby={db} aria-invalid={!!errors.city} className={input(errors.city)} autoComplete="address-level2" value={d.city} onChange={set('city')} />}
-                  </Field>
-                  <Field label="State" error={errors.state}>
-                    {(id, db) => <input id={id} aria-describedby={db} aria-invalid={!!errors.state} className={input(errors.state)} autoComplete="address-level1" placeholder="Tamil Nadu" value={d.state} onChange={set('state')} />}
-                  </Field>
-                  <Field label="PIN code" error={errors.pincode}>
-                    {(id, db) => (
-                      <input id={id} aria-describedby={db} aria-invalid={!!errors.pincode} className={input(errors.pincode)} inputMode="numeric" maxLength={6} autoComplete="postal-code" value={d.pincode} onChange={set('pincode')} />
-                    )}
-                  </Field>
-                </div>
+                <PlaceFields
+                  value={d}
+                  errors={errors}
+                  onChange={(patch) => {
+                    setD((cur) => {
+                      const next = { ...cur, ...patch }
+                      if (tried) setErrors(validateDetails(next))
+                      return next
+                    })
+                  }}
+                />
                 <Field label="Delivery instructions (optional)" error={errors.notes} hint="Anything CSR should know, e.g. a preferred delivery time.">
                   {(id, db) => <textarea id={id} aria-describedby={db} aria-invalid={!!errors.notes} rows={2} className={`${input(errors.notes)} resize-none`} value={d.notes} onChange={set('notes')} />}
                 </Field>
