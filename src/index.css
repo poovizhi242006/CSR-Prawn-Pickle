@@ -19,8 +19,8 @@
   --color-ghost: #555555;        /* hover borders on quiet controls */
   --color-error: #FF8A8A;        /* form errors */
 
-  --font-serif: "Cormorant Garamond", "Noto Serif Telugu", Georgia, serif;
-  --font-sans: "Manrope", "Noto Serif Telugu", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
 
   --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -335,8 +335,6 @@
 .jar-size:has(input:checked) { border-color: var(--color-crimson-hi); background: color-mix(in srgb, var(--color-crimson-hi) 7%, transparent); }
 .jar-size:has(input:focus-visible) { outline: 2px solid var(--color-crimson-hi); outline-offset: 2px; }
 .jar-size:active { transform: scale(0.97); }
-/* A dish's Telugu name, under its English name. Telugu letters need more line height. */
-.te-name { font-family: "Noto Serif Telugu", serif; font-weight: 500; line-height: 1.55; letter-spacing: 0; }
 
 .jar-size-label { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; line-height: 1; }
 .jar-size-price { font-size: 13px; font-weight: 600; color: var(--color-soft); font-variant-numeric: tabular-nums lining-nums; }

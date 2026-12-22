@@ -21,8 +21,8 @@ export type Product = {
   /** Used in the page address: /collection/<slug> */
   slug: string
   name: string
-  /** The dish name in Telugu, shown under the English name. */
-  teluguName: string
+  /** The plain English description of the dish (e.g. Tiger Prawn Pickle). Not shown; used so search still finds "prawn", "chicken". */
+  englishName: string
   category: Category
   /** One line for cards. */
   shortDescription: string
@@ -61,7 +61,7 @@ const placeholderStory = {
   whatMakesItSpecial: '[What makes this jar special, supplied by CSR.]',
 }
 
-type Seed = { slug: string; name: string; te: string; category: Category; price: number; heat: HeatLevel; flavours: FlavourId[]; description: string; ingredients: string[] }
+type Seed = { slug: string; name: string; english: string; category: Category; price: number; heat: HeatLevel; flavours: FlavourId[]; description: string; ingredients: string[] }
 
 // Collection cards cover the bottom of each photo with the dish name. Photos with empty space at the top move up
 // by this much (% of the photo height), measured from each photo: its empty top space less a small margin,
@@ -78,11 +78,11 @@ const CARD_SHIFT: Record<string, number> = {
   'gongura-village-chicken-pickle': 7,
 }
 
-const item = ({ slug, name, te, category, price, heat, flavours, description, ingredients }: Seed, n: number): Product => ({
+const item = ({ slug, name, english, category, price, heat, flavours, description, ingredients }: Seed, n: number): Product => ({
   id: `p${n}`,
   slug,
   name,
-  teluguName: te,
+  englishName: english,
   category,
   // The first sentence doubles as the short line on cards.
   shortDescription: description.split(/(?<=[.!?])\s/)[0],
@@ -105,17 +105,17 @@ const item = ({ slug, name, te, category, price, heat, flavours, description, in
 // CSR to confirm each one (prices to be updated by CSR, always under ₹600).
 export const PRODUCTS: Product[] = (
   [
-    { slug: 'tiger-prawn-pickle', name: 'Tiger Prawn Pickle', te: 'టైగర్ రొయ్యల పచ్చడి', category: 'prawn', price: 549, heat: 4, flavours: ['spicy', 'garlic', 'coastal'], description: 'Big, juicy tiger prawns in a glossy red chilli-garlic masala. A bold, meaty jar for anyone who wants every bite to count.', ingredients: ['Tiger prawns', 'Red chilli powder', 'Garlic', 'Mustard seeds', 'Curry leaves', 'Gingelly oil'] },
-    { slug: 'vannamei-prawn-pickle', name: 'Vannamei Prawn Pickle', te: 'వనామీ రొయ్యల పచ్చడి', category: 'prawn', price: 479, heat: 3, flavours: ['coastal', 'garlic'], description: 'Tender vannamei prawns packed in a thick tamarind and chilli masala. Tangy, rich and easy to love with every meal.', ingredients: ['Vannamei prawns', 'Tamarind', 'Red chilli powder', 'Garlic', 'Curry leaves', 'Gingelly oil'] },
-    { slug: 'sea-prawn-pickle', name: 'Sea Prawn Pickle', te: 'సముద్రపు రొయ్యల పచ్చడి', category: 'prawn', price: 499, heat: 4, flavours: ['coastal', 'spicy', 'aromatic'], description: 'Wild sea prawns slow-roasted in a deep red masala with black pepper and garlic. The true taste of the coast in a jar.', ingredients: ['Sea prawns', 'Red chilli powder', 'Black pepper', 'Garlic', 'Kudampuli', 'Curry leaves', 'Gingelly oil'] },
-    { slug: 'chitti-prawn-pickle', name: 'Chitti Prawn Pickle', te: 'చిట్టి రొయ్యల పచ్చడి', category: 'prawn', price: 429, heat: 3, flavours: ['coastal', 'garlic'], description: 'Tiny chitti prawns fried crisp and tossed in a tangy chilli, garlic and tamarind masala. Crunchy, spicy and full of flavour.', ingredients: ['Chitti prawns', 'Red chilli powder', 'Garlic', 'Tamarind', 'Mustard seeds', 'Curry leaves', 'Gingelly oil'] },
-    { slug: 'gongura-tiger-prawn-pickle', name: 'Gongura Tiger Prawn Pickle', te: 'గోంగూర టైగర్ రొయ్యల పచ్చడి', category: 'prawn', price: 569, heat: 5, flavours: ['spicy', 'aromatic'], description: 'Tiger prawns in a fiery, tangy gongura and red chilli masala. A bold Andhra favourite made with big, juicy prawns.', ingredients: ['Tiger prawns', 'Gongura leaves', 'Red chilli powder', 'Garlic', 'Mustard seeds', 'Gingelly oil'] },
-    { slug: 'gongura-vannamei-prawn-pickle', name: 'Gongura Vannamei Prawn Pickle', te: 'గోంగూర వనామీ రొయ్యల పచ్చడి', category: 'prawn', price: 499, heat: 4, flavours: ['aromatic', 'coastal'], description: 'Vannamei prawns in a tangy gongura and chilli masala with crisp garlic. Sour, spicy and wonderfully different.', ingredients: ['Vannamei prawns', 'Gongura leaves', 'Red chilli powder', 'Garlic', 'Mustard seeds', 'Curry leaves', 'Gingelly oil'] },
-    { slug: 'gongura-sea-prawn-pickle', name: 'Gongura Sea Prawn Pickle', te: 'గోంగూర సముద్రపు రొయ్యల పచ్చడి', category: 'prawn', price: 519, heat: 4, flavours: ['spicy', 'coastal'], description: 'Wild sea prawns in a tangy gongura and roasted chilli masala with black pepper. The coast and Andhra in one jar.', ingredients: ['Sea prawns', 'Gongura leaves', 'Red chilli powder', 'Black pepper', 'Garlic', 'Gingelly oil'] },
-    { slug: 'chicken-pickle', name: 'Chicken Pickle', te: 'చికెన్ పచ్చడి', category: 'chicken', price: 449, heat: 2, flavours: ['mild', 'garlic'], description: 'Tender boneless chicken fried and coated in a bright red chilli, ginger and garlic masala. A homely jar everyone at the table will enjoy.', ingredients: ['Chicken', 'Kashmiri red chilli', 'Ginger', 'Garlic', 'Mustard seeds', 'Curry leaves', 'Gingelly oil'] },
-    { slug: 'village-chicken-pickle', name: 'Village Chicken Pickle', te: 'నాటు కోడి పచ్చడి', category: 'chicken', price: 529, heat: 5, flavours: ['spicy', 'aromatic'], description: 'Country chicken (naatu kodi) slow-roasted in a fiery masala of roasted chillies, pepper and shallots. Earthy, bold and full of village flavour.', ingredients: ['Country chicken', 'Red chilli powder', 'Black pepper', 'Shallots', 'Garlic', 'Curry leaves', 'Gingelly oil'] },
-    { slug: 'gongura-chicken-pickle', name: 'Gongura Chicken Pickle', te: 'గోంగూర చికెన్ పచ్చడి', category: 'chicken', price: 489, heat: 4, flavours: ['spicy', 'aromatic'], description: 'Boneless chicken in a tangy gongura and red chilli masala. Sour from sorrel leaves and hot with chilli: a true Andhra classic.', ingredients: ['Chicken', 'Gongura leaves', 'Red chilli powder', 'Garlic', 'Mustard seeds', 'Fenugreek', 'Gingelly oil'] },
-    { slug: 'gongura-village-chicken-pickle', name: 'Gongura Village Chicken Pickle', te: 'గోంగూర నాటు కోడి పచ్చడి', category: 'chicken', price: 559, heat: 5, flavours: ['spicy', 'aromatic'], description: 'Country chicken (naatu kodi) in a fiery, tangy gongura masala. Our boldest chicken jar, made for serious spice lovers.', ingredients: ['Country chicken', 'Gongura leaves', 'Red chilli powder', 'Garlic', 'Shallots', 'Gingelly oil'] },
+    { slug: 'tiger-prawn-pickle', name: 'Tiger Royyala Pachadi', english: 'Tiger Prawn Pickle', category: 'prawn', price: 549, heat: 4, flavours: ['spicy', 'garlic', 'coastal'], description: 'Big, juicy tiger prawns in a glossy red chilli-garlic masala. A bold, meaty jar for anyone who wants every bite to count.', ingredients: ['Tiger prawns', 'Red chilli powder', 'Garlic', 'Mustard seeds', 'Curry leaves', 'Gingelly oil'] },
+    { slug: 'vannamei-prawn-pickle', name: 'Vanami Royyala Pachadi', english: 'Vannamei Prawn Pickle', category: 'prawn', price: 479, heat: 3, flavours: ['coastal', 'garlic'], description: 'Tender vannamei prawns packed in a thick tamarind and chilli masala. Tangy, rich and easy to love with every meal.', ingredients: ['Vannamei prawns', 'Tamarind', 'Red chilli powder', 'Garlic', 'Curry leaves', 'Gingelly oil'] },
+    { slug: 'sea-prawn-pickle', name: 'Samudrapu Royyala Pachadi', english: 'Sea Prawn Pickle', category: 'prawn', price: 499, heat: 4, flavours: ['coastal', 'spicy', 'aromatic'], description: 'Wild sea prawns slow-roasted in a deep red masala with black pepper and garlic. The true taste of the coast in a jar.', ingredients: ['Sea prawns', 'Red chilli powder', 'Black pepper', 'Garlic', 'Kudampuli', 'Curry leaves', 'Gingelly oil'] },
+    { slug: 'chitti-prawn-pickle', name: 'Chitti Royyala Pachadi', english: 'Chitti Prawn Pickle', category: 'prawn', price: 429, heat: 3, flavours: ['coastal', 'garlic'], description: 'Tiny chitti prawns fried crisp and tossed in a tangy chilli, garlic and tamarind masala. Crunchy, spicy and full of flavour.', ingredients: ['Chitti prawns', 'Red chilli powder', 'Garlic', 'Tamarind', 'Mustard seeds', 'Curry leaves', 'Gingelly oil'] },
+    { slug: 'gongura-tiger-prawn-pickle', name: 'Gongura Tiger Royyala Pachadi', english: 'Gongura Tiger Prawn Pickle', category: 'prawn', price: 569, heat: 5, flavours: ['spicy', 'aromatic'], description: 'Tiger prawns in a fiery, tangy gongura and red chilli masala. A bold Andhra favourite made with big, juicy prawns.', ingredients: ['Tiger prawns', 'Gongura leaves', 'Red chilli powder', 'Garlic', 'Mustard seeds', 'Gingelly oil'] },
+    { slug: 'gongura-vannamei-prawn-pickle', name: 'Gongura Vanami Royyala Pachadi', english: 'Gongura Vannamei Prawn Pickle', category: 'prawn', price: 499, heat: 4, flavours: ['aromatic', 'coastal'], description: 'Vannamei prawns in a tangy gongura and chilli masala with crisp garlic. Sour, spicy and wonderfully different.', ingredients: ['Vannamei prawns', 'Gongura leaves', 'Red chilli powder', 'Garlic', 'Mustard seeds', 'Curry leaves', 'Gingelly oil'] },
+    { slug: 'gongura-sea-prawn-pickle', name: 'Gongura Samudrapu Royyala Pachadi', english: 'Gongura Sea Prawn Pickle', category: 'prawn', price: 519, heat: 4, flavours: ['spicy', 'coastal'], description: 'Wild sea prawns in a tangy gongura and roasted chilli masala with black pepper. The coast and Andhra in one jar.', ingredients: ['Sea prawns', 'Gongura leaves', 'Red chilli powder', 'Black pepper', 'Garlic', 'Gingelly oil'] },
+    { slug: 'chicken-pickle', name: 'Chicken Pachadi', english: 'Chicken Pickle', category: 'chicken', price: 449, heat: 2, flavours: ['mild', 'garlic'], description: 'Tender boneless chicken fried and coated in a bright red chilli, ginger and garlic masala. A homely jar everyone at the table will enjoy.', ingredients: ['Chicken', 'Kashmiri red chilli', 'Ginger', 'Garlic', 'Mustard seeds', 'Curry leaves', 'Gingelly oil'] },
+    { slug: 'village-chicken-pickle', name: 'Natu Kodi Pachadi', english: 'Village Chicken Pickle', category: 'chicken', price: 529, heat: 5, flavours: ['spicy', 'aromatic'], description: 'Country chicken (naatu kodi) slow-roasted in a fiery masala of roasted chillies, pepper and shallots. Earthy, bold and full of village flavour.', ingredients: ['Country chicken', 'Red chilli powder', 'Black pepper', 'Shallots', 'Garlic', 'Curry leaves', 'Gingelly oil'] },
+    { slug: 'gongura-chicken-pickle', name: 'Gongura Chicken Pachadi', english: 'Gongura Chicken Pickle', category: 'chicken', price: 489, heat: 4, flavours: ['spicy', 'aromatic'], description: 'Boneless chicken in a tangy gongura and red chilli masala. Sour from sorrel leaves and hot with chilli: a true Andhra classic.', ingredients: ['Chicken', 'Gongura leaves', 'Red chilli powder', 'Garlic', 'Mustard seeds', 'Fenugreek', 'Gingelly oil'] },
+    { slug: 'gongura-village-chicken-pickle', name: 'Gongura Natu Kodi Pachadi', english: 'Gongura Village Chicken Pickle', category: 'chicken', price: 559, heat: 5, flavours: ['spicy', 'aromatic'], description: 'Country chicken (naatu kodi) in a fiery, tangy gongura masala. Our boldest chicken jar, made for serious spice lovers.', ingredients: ['Country chicken', 'Gongura leaves', 'Red chilli powder', 'Garlic', 'Shallots', 'Gingelly oil'] },
   ] satisfies Seed[]
 ).map(item)
 

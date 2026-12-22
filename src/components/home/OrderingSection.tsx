@@ -93,8 +93,8 @@ type Line = { text: string; strong?: boolean; muted?: boolean }
 const WA_LINES: Line[] = [
   { text: 'Hello CSR Prawn Pickle, I’d like to order:' },
   { text: '\u00a0' },
-  { text: '1. Tiger Prawn Pickle × 2 — ₹1,098' },
-  { text: '2. Gongura Chicken Pickle × 1 — ₹489' },
+  { text: '1. Tiger Royyala Pachadi × 2 — ₹1,098' },
+  { text: '2. Gongura Chicken Pachadi × 1 — ₹489' },
   { text: '\u00a0' },
   { text: 'Estimated subtotal: ₹1,587', strong: true },
   { text: 'Name: [Customer name]', muted: true },
@@ -176,7 +176,7 @@ export function OrderingSection() {
                   </div>
                   <div className="h-ordercard">
                     <span className="l flex justify-between" style={delay(1)}>
-                      <span>Tiger Prawn Pickle × 2</span>
+                      <span>Tiger Royyala Pachadi × 2</span>
                       <span>₹1,098</span>
                     </span>
                     <span className="l flex justify-between" style={delay(2)}>

@@ -15,7 +15,7 @@ const isCategory = (v: string | null): v is Category => CATEGORIES.includes(v as
 const searchText = (p: Product) =>
   [
     p.name,
-    p.teluguName,
+    p.englishName,
     CATEGORY_LABEL[p.category],
     ...p.flavours.map((id) => FLAVOURS.find((f) => f.id === id)?.label ?? ''),
     p.description,

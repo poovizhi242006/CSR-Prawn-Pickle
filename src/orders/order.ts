@@ -1,7 +1,7 @@
 // An order, independent of how it is sent. Phase 1 sends it on WhatsApp;
 // online payment can later take the same Order without changing the cart or checkout form.
 import { BRAND, WHATSAPP_NUMBER } from '../data/site'
-import { formatPrice, getProductBySlug } from '../data/products'
+import { formatPrice } from '../data/products'
 import type { CartLine } from '../cart/useCart'
 
 export type CustomerDetails = {
@@ -50,10 +50,9 @@ export function buildOrder(lines: CartLine[], subtotal: number | null, customer:
 /** The WhatsApp message text. Plain text with WhatsApp *bold* markers. */
 export function formatOrderMessage(o: Order) {
   const c = o.customer
-  // Each jar in English with its Telugu name, e.g. "Tiger Prawn Pickle / టైగర్ రొయ్యల పచ్చడి (250 g) × 2".
+  // Each jar, e.g. "Tiger Royyala Pachadi (250 g) × 2".
   const items = o.lines.map((l, i) => {
-    const te = getProductBySlug(l.slug)?.teluguName
-    return `${i + 1}. ${l.name}${te ? ` / ${te}` : ''}${l.size ? ` (${l.size})` : ''} × ${l.qty} — ${formatPrice(l.lineTotal)}`
+    return `${i + 1}. ${l.name}${l.size ? ` (${l.size})` : ''} × ${l.qty} — ${formatPrice(l.lineTotal)}`
   })
   return [
     `Hello ${BRAND.name}! I'd like to place an order.`,

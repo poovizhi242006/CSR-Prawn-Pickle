@@ -292,7 +292,6 @@ export default function CheckoutPage() {
                         <ProductImage src={product.images[0]} alt={product.name} label="Photo" className="aspect-[4/5] rounded-xl border border-line" />
                         <div className="min-w-0">
                           <p className="font-serif text-xl leading-tight font-semibold">{product.name}</p>
-                          <p lang="te" className="te-name text-sm text-soft">{product.teluguName}</p>
                           <p className="mt-1 text-sm text-soft">
                             {jar.label} · {formatPrice(jar.price)} each · × {qty}
                           </p>
