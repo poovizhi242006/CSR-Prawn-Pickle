@@ -19,10 +19,12 @@ export function ProductImage({ src, alt, label = 'Product photo', className = ''
   const theme = useTheme()
   const photo = themedSrc(src, theme)
   const position = /\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative'
+  // Dish photos also come in a sharper double-size copy (slug@2x.webp) for phones and sharp screens.
+  const srcSet = photo && /^\/products(-cream)?\/[^/]+\.webp$/.test(photo) ? `${photo} 1x, ${photo.replace(/\.webp$/, '@2x.webp')} 2x` : undefined
   return (
     <div className={`${position} overflow-hidden bg-photo ${className}`}>
       {photo ? (
-        <img src={photo} alt={alt} loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`} style={imgStyle} />
+        <img src={photo} srcSet={srcSet} alt={alt} loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`} style={imgStyle} />
       ) : (
         <div
           role="img"
