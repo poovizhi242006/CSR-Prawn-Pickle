@@ -17,7 +17,7 @@ const isCategory = (v: string | null): v is Category => CATEGORIES.includes(v as
 const isFlavour = (v: string | null): v is FlavourId => FLAVOURS.some((f) => f.id === v)
 
 /**
- * Type / Hot / Flavour, in a pop-up that ripples open from the Filter button. Shows live how many jars match;
+ * Type / Hot / Flavour, in a pop-up that fades and rises in (a sheet from the bottom on phones). Shows live how many jars match;
  * "Show pickles" opens the collection with those filters (and keeps any search already on the collection).
  * Mounted once in the layout.
  */
@@ -57,7 +57,7 @@ export function FilterPopup() {
     window.setTimeout(() => {
       setOrigin(null)
       setClosing(false)
-    }, 380)
+    }, 260)
   }
   const closeRef = useRef(close)
   useEffect(() => {
@@ -119,8 +119,7 @@ export function FilterPopup() {
   )
 
   return createPortal(
-    <div className={`fp-root ${closing ? 'is-closing' : ''}`} style={{ '--ox': `${origin.x}px`, '--oy': `${origin.y}px` } as CSSProperties}>
-      <span className="fp-ring" aria-hidden="true" />
+    <div className={`fp-root ${closing ? 'is-closing' : ''}`}>
       <div className="fp-layer">
         <button type="button" className="fp-backdrop" aria-label="Close filters" tabIndex={-1} onClick={close} />
         <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="fp-title" className="fp-panel outline-none">
