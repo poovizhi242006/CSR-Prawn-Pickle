@@ -74,6 +74,7 @@ export function Navbar() {
             <NavLink
               key={l.to}
               to={l.to}
+              end
               className={({ isActive }) =>
                 `relative py-1.5 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-crimson-hi after:transition-transform after:duration-300 after:ease-brand ${
                   isActive ? 'after:scale-x-100' : 'after:scale-x-0 after:origin-right hover:after:origin-left hover:after:scale-x-100'

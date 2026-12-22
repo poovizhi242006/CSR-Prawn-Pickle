@@ -21,7 +21,7 @@ export const ACCOUNTS = false
 export const DEVICE_ID = 'this-device'
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Collection', to: '/#collection' },
+  { label: 'Home', to: '/' },
   { label: 'Flavour Compass', to: '/flavour-compass' },
   { label: 'Pairings', to: '/pairings' },
   { label: 'Behind the Flavour', to: '/ingredients' },

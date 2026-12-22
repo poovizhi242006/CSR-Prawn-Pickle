@@ -45,6 +45,7 @@ export function MobileMenu({ open, onClose, signedIn }: Props) {
             <NavLink
               key={l.to}
               to={l.to}
+              end
               onClick={onClose}
               style={{ '--i': i } as CSSProperties}
               className={({ isActive }) => `mm-link ${isActive ? 'is-active' : ''}`}
