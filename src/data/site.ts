@@ -49,7 +49,10 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
             { label: 'Create account', to: '/register' },
             { label: 'My profile', to: '/profile' },
           ]
-        : [{ label: 'My orders', to: '/orders' }]),
+        : [
+            { label: 'My orders', to: '/orders' },
+            { label: 'Delivery & settings', to: '/settings' },
+          ]),
       { label: 'Cart', to: '/cart' },
       { label: 'Contact us', to: '/contact' },
     ],

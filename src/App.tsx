@@ -32,7 +32,11 @@ const router = createBrowserRouter([
             { path: '/reset-password', lazy: page(() => import('./pages/ResetPasswordPage')) },
           ]
         : // Accounts off: old account links lead home.
-          ['/sign-in', '/register', '/forgot-password', '/reset-password', '/profile', '/owner/orders'].map((path) => ({ path, element: <Navigate to="/" replace /> }))),
+          [
+            ...['/sign-in', '/register', '/forgot-password', '/reset-password', '/owner/orders'].map((path) => ({ path, element: <Navigate to="/" replace /> })),
+            { path: '/profile', element: <Navigate to="/settings" replace /> },
+            { path: '/settings', lazy: page(() => import('./pages/SettingsPage')) },
+          ]),
       // Signed-in customers only while ACCOUNTS is on: visitors are sent to sign in, then brought back.
       {
         element: ACCOUNTS ? <ProtectedRoute /> : undefined,

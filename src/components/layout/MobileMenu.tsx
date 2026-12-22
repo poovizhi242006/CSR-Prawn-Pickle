@@ -2,7 +2,6 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink } from 'react-router-dom'
 import { ACCOUNTS, BRAND, NAV_LINKS } from '../../data/site'
-import { ThemeSwitch } from '../../theme/ThemeSwitch'
 import { Seal } from '../ui/Seal'
 
 type Props = {
@@ -70,9 +69,9 @@ export function MobileMenu({ open, onClose, signedIn }: Props) {
               {signedIn ? 'My account' : 'Sign in'}
             </Link>
           ) : (
-            <div className="pt-2">
-              <ThemeSwitch />
-            </div>
+            <Link to="/settings" onClick={onClose} className="fx fx-solid fx-sweep inline-flex justify-center rounded-full bg-crimson-hi px-8 py-3.5 font-semibold">
+              Delivery address & settings
+            </Link>
           )}
         </div>
 
