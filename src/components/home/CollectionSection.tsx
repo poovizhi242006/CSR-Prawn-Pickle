@@ -95,6 +95,7 @@ export function CollectionSection() {
     <section ref={section} className="h-sec" id="collection">
       <Container>
         <SectionHead
+          className="!mb-5"
           eyebrow="Prawn & chicken pickles"
           title={
             <>
@@ -124,7 +125,7 @@ export function CollectionSection() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-4 py-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 pb-8">
           <p className="text-sm text-soft" aria-live="polite">
             {searched.length === 0
               ? `No pickle found for “${query.trim()}”.`

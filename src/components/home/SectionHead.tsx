@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 import { Eyebrow } from '../ui/Eyebrow'
 
 /** Eyebrow + large heading (revealed with a mask wipe), an optional line under it, and optional content on the right. */
-export function SectionHead({ eyebrow, title, intro, aside }: { eyebrow: string; title: ReactNode; intro?: ReactNode; aside?: ReactNode }) {
+export function SectionHead({ eyebrow, title, intro, aside, className = '' }: { eyebrow: string; title: ReactNode; intro?: ReactNode; aside?: ReactNode; className?: string }) {
   return (
-    <div className="h-head">
+    <div className={`h-head ${className}`}>
       <div className="flex flex-col gap-[18px]">
         <Eyebrow className="h-rv">{eyebrow}</Eyebrow>
         <h2 className="h-h2 h-mask">{title}</h2>
