@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { cartStore } from '../../cart/cartStore'
 import { DEFAULT_JAR, formatPrice, jarOptions, type Product } from '../../data/products'
@@ -66,7 +66,8 @@ export function ProductCard({ product, index, compact = false }: ProductCardProp
           alt={product.name}
           label={`Product photo ${index + 1}`}
           className="aspect-[4/5]"
-          imgClassName="transition-transform duration-[1100ms] ease-brand group-hover:scale-[1.07]"
+          imgClassName="pc-shift transition-transform duration-[1100ms] ease-brand group-hover:scale-[1.07]"
+          imgStyle={product.cardShift ? ({ '--card-shift': `${product.cardShift}%` } as CSSProperties) : undefined}
         />
 
         <div className="pc-info pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2.5 bg-gradient-to-t from-ink from-55% to-transparent px-6 pt-7 pb-6">

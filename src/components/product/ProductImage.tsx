@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { themedSrc, useTheme } from '../../theme/theme'
 
 type ProductImageProps = {
@@ -7,10 +8,12 @@ type ProductImageProps = {
   label?: string
   className?: string
   imgClassName?: string
+  /** Extra inline style for the photo, e.g. moving it within the frame. */
+  imgStyle?: CSSProperties
 }
 
 /** A product photo, or a clearly marked placeholder until CSR supplies one. */
-export function ProductImage({ src, alt, label = 'Product photo', className = '', imgClassName = '' }: ProductImageProps) {
+export function ProductImage({ src, alt, label = 'Product photo', className = '', imgClassName = '', imgStyle }: ProductImageProps) {
   // A caller may position the frame itself (e.g. "absolute inset-0" to fill a card); only default to
   // `relative` otherwise, because two position utilities on one element clash and can collapse it.
   const theme = useTheme()
@@ -19,7 +22,7 @@ export function ProductImage({ src, alt, label = 'Product photo', className = ''
   return (
     <div className={`${position} overflow-hidden bg-photo ${className}`}>
       {photo ? (
-        <img src={photo} alt={alt} loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`} />
+        <img src={photo} alt={alt} loading="lazy" className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`} style={imgStyle} />
       ) : (
         <div
           role="img"

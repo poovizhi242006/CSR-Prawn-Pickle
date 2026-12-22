@@ -48,6 +48,8 @@ export type Product = {
   }
   /** Paths to photos in /public. Empty shows a placeholder. */
   images: string[]
+  /** How far (in % of its height) the photo moves up on collection cards, so the dish sits above the name. */
+  cardShift: number
   /** True while the photo is an AI-generated illustration rather than the real product. */
   illustrativeImage: boolean
 }
@@ -60,6 +62,21 @@ const placeholderStory = {
 }
 
 type Seed = { slug: string; name: string; te: string; category: Category; price: number; heat: HeatLevel; flavours: FlavourId[]; description: string; ingredients: string[] }
+
+// Collection cards cover the bottom of each photo with the dish name. Photos with empty space at the top move up
+// by this much (% of the photo height), measured from each photo: its empty top space less a small margin,
+// at most about 15 so the gap left at the bottom stays under the name panel.
+const CARD_SHIFT: Record<string, number> = {
+  'chicken-pickle': 8,
+  'village-chicken-pickle': 15,
+  'tiger-prawn-pickle': 12,
+  'vannamei-prawn-pickle': 12,
+  'sea-prawn-pickle': 9,
+  'gongura-tiger-prawn-pickle': 12,
+  'gongura-vannamei-prawn-pickle': 12,
+  'gongura-sea-prawn-pickle': 3,
+  'gongura-village-chicken-pickle': 7,
+}
 
 const item = ({ slug, name, te, category, price, heat, flavours, description, ingredients }: Seed, n: number): Product => ({
   id: `p${n}`,
@@ -79,6 +96,7 @@ const item = ({ slug, name, te, category, price, heat, flavours, description, in
   pairings: mealsForPickle(slug),
   story: placeholderStory,
   images: [`/products/${slug}.webp`],
+  cardShift: CARD_SHIFT[slug] ?? 0,
   illustrativeImage: true,
 })
 

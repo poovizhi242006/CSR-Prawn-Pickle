@@ -490,8 +490,12 @@
 .pk-search-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 9999px; font-size: 22px; line-height: 1; color: var(--color-soft); }
 .pk-search-clear:hover { color: var(--color-crimson-hi); }
 
+/* Cards with the name over the photo: lift photos that have empty space at the top (products.ts CARD_SHIFT). */
+.pc-shift { translate: 0 calc(var(--card-shift, 0%) * -1); }
+
 /* Collection on phones: two compact cards per row, details under the photo. */
 @media (max-width: 639px) {
+  .pc-compact .pc-shift { translate: none; }
   .pc-compact > div { border-radius: 16px; }
   .pc-compact > div > a { border-radius: 16px; }
   .pc-compact .pc-num { display: none; }
