@@ -50,7 +50,7 @@ export function buildOrder(lines: CartLine[], subtotal: number | null, customer:
 /** The WhatsApp message text. Plain text with WhatsApp *bold* markers. */
 export function formatOrderMessage(o: Order) {
   const c = o.customer
-  // Each jar, e.g. "Tiger Royyala Pachadi (250 g) × 2".
+  // Each jar, e.g. "Tiger Prawn Pickle (250 g) × 2".
   const items = o.lines.map((l, i) => {
     return `${i + 1}. ${l.name}${l.size ? ` (${l.size})` : ''} × ${l.qty} — ${formatPrice(l.lineTotal)}`
   })
