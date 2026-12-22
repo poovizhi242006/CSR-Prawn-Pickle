@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { FLAVOURS, type FlavourId } from '../../data/flavours'
 import { HEAT_LEVELS } from '../../data/heat'
 import { CATEGORIES, CATEGORY_LABEL, collectionNumber, PRODUCTS, type Category } from '../../data/products'
 import { searchProducts } from '../../data/search'
-import { FilterIcon } from '../layout/FilterPopup'
-import { openFilters } from '../layout/filters'
 import { ProductCard } from '../product/ProductCard'
 import { Container } from '../ui/Container'
 import { FilterChip } from '../ui/FilterChip'
@@ -21,7 +19,7 @@ export const collectionHref = (params?: URLSearchParams | string) => {
 }
 
 /**
- * The whole collection on the homepage: search, Filter (Type / Hot / Flavour) and every jar.
+ * The whole collection on the homepage: every jar, narrowed by the top-bar Search and Filter.
  * Filters live in the address so a filtered view can be shared. The address always keeps #collection,
  * so changing a filter never sends the page back to the top or replays the hero.
  */
@@ -38,15 +36,8 @@ export function CollectionSection() {
   const flavourParam = params.get('flavour')
   const flavour = isFlavour(flavourParam) ? flavourParam : null
 
-  // The box keeps its own text so fast typing never drops letters; the address follows it.
-  const [query, setQuery] = useState(() => params.get('q') ?? '')
-  // A new ?q= from outside (the search in the top bar) replaces the box's text.
-  const qParam = params.get('q') ?? ''
-  const [seenQ, setSeenQ] = useState(qParam)
-  if (qParam !== seenQ) {
-    setSeenQ(qParam)
-    if (qParam !== query.trim()) setQuery(qParam)
-  }
+  // Search comes from the top-bar search (?q=…).
+  const query = params.get('q') ?? ''
 
   // A link to #collection (menu, top-bar search, Filter) while already on this page: bring the collection
   // into view. Changes made inside the section itself (marked `stay`) leave the page where it is.
@@ -64,10 +55,7 @@ export function CollectionSection() {
     else next.set(key, value)
     go(next)
   }
-  const setSearch = (value: string) => {
-    setQuery(value)
-    setFilter('q', value.trim() || null)
-  }
+  const setSearch = (value: string) => setFilter('q', value.trim() || null)
 
   const searched = searchProducts(query)
   const results = searched.filter(
@@ -93,6 +81,7 @@ export function CollectionSection() {
     type !== null ? { key: 'type' as const, label: CATEGORY_LABEL[type] } : null,
     heat !== null ? { key: 'heat' as const, label: `Hot ${heat} · ${HEAT_LEVELS.find((h) => h.level === heat)?.name}` } : null,
     flavour !== null ? { key: 'flavour' as const, label: FLAVOURS.find((f) => f.id === flavour)?.label ?? '' } : null,
+    query.trim() !== '' ? { key: 'q' as const, label: `“${query.trim()}”` } : null,
   ].filter((f) => f !== null)
   const chosen = [
     type !== null ? CATEGORY_LABEL[type] : null,
@@ -114,58 +103,25 @@ export function CollectionSection() {
           }
         />
 
-        <div className="flex flex-col gap-4 border-b border-line pb-8">
-          <div className="flex items-center gap-3">
-            <div className="pk-search min-w-0 flex-1">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="pk-search-icon">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-              <input
-                id="pickle-search"
-                type="search"
-                value={query}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search pickles, e.g. gongura, tiger"
-                aria-label="Search pickles"
-                autoComplete="off"
-                enterKeyHint="search"
-              />
-              {query && (
-                <button type="button" className="pk-search-clear" onClick={() => setSearch('')} aria-label="Clear search">
+        {/* Search and Filter live in the top bar; what's on shows here as chips, each with × to remove it. */}
+        {active.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2" aria-label="Filters on">
+            {active.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => setFilter(f.key, null)}
+                className="inline-flex h-9 items-center gap-2 rounded-full border border-crimson-hi bg-crimson-hi/10 px-4 text-sm font-semibold"
+                aria-label={`Remove ${f.label}`}
+              >
+                {f.label}
+                <span aria-hidden="true" className="text-base leading-none text-crimson-hi">
                   ×
-                </button>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={(e) => openFilters(e)}
-              aria-haspopup="dialog"
-              className="fx fx-line relative inline-flex h-[52px] shrink-0 items-center gap-2 rounded-full border border-line-2 px-5 text-sm font-semibold"
-            >
-              <FilterIcon size={17} />
-              <span className="max-[380px]:sr-only">Filter</span>
-            </button>
+                </span>
+              </button>
+            ))}
           </div>
-          {active.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2" aria-label="Filters on">
-              {active.map((f) => (
-                <button
-                  key={f.key}
-                  type="button"
-                  onClick={() => setFilter(f.key, null)}
-                  className="inline-flex h-9 items-center gap-2 rounded-full border border-crimson-hi bg-crimson-hi/10 px-4 text-sm font-semibold"
-                  aria-label={`Remove ${f.label}`}
-                >
-                  {f.label}
-                  <span aria-hidden="true" className="text-base leading-none text-crimson-hi">
-                    ×
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-4 py-8">
           <p className="text-sm text-soft" aria-live="polite">
@@ -178,10 +134,7 @@ export function CollectionSection() {
           {filtered && (
             <button
               type="button"
-              onClick={() => {
-                setQuery('')
-                go(new URLSearchParams())
-              }}
+              onClick={() => go(new URLSearchParams())}
               className="border-b border-crimson-hi pb-1 text-sm font-semibold"
             >
               Clear filters
