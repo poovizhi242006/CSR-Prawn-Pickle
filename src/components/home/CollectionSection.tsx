@@ -106,10 +106,10 @@ export function CollectionSection() {
     <section ref={section} className="h-sec" id="collection">
       <Container>
         <SectionHead
-          eyebrow="The collection"
+          eyebrow="Prawn & chicken pickles"
           title={
             <>
-              Discover our <em>collection</em>
+              Taste the <em>CSR</em> way
             </>
           }
         />
