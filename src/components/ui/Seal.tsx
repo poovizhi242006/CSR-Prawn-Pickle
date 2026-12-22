@@ -1,7 +1,7 @@
 type SealProps = {
   /** Diameter in pixels. */
   size?: number
-  /** "outline" is the thin-ring mark used in the nav; "solid" is the crimson stamp. */
+  /** "outline" is the filled red mark used in the nav and footer; "solid" is the crimson stamp with a dashed ring. */
   variant?: 'outline' | 'solid'
   className?: string
 }
@@ -28,7 +28,7 @@ export function Seal({ size = 42, variant = 'outline', className = '' }: SealPro
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-crimson-hi font-serif font-bold ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-crimson-hi font-serif font-bold text-[#feeee1] ${className}`}
       style={{ width: size, height: size, fontSize }}
     >
       CSR
