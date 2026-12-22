@@ -18,7 +18,7 @@ export type MealPairing = {
 }
 
 /** Set to false once CSR has approved the pairings below. */
-export const PAIRINGS_ARE_SUGGESTIONS = true
+export const PAIRINGS_ARE_SUGGESTIONS = false
 
 export const MEALS: MealPairing[] = [
   {
