@@ -30,7 +30,7 @@ export function OrdersList({ orders, onToast }: { orders: SavedOrder[]; onToast:
         <p className="max-w-sm font-serif text-[26px] leading-snug font-semibold">
           No orders yet. Your next delicious discovery is <em className="font-medium text-blush">waiting!</em>
         </p>
-        <ButtonLink to="/collection" arrow>
+        <ButtonLink to="/#collection" arrow>
           Explore the collection
         </ButtonLink>
       </div>

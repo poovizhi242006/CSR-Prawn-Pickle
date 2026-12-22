@@ -52,7 +52,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
     onClose()
   }
   const seeAll = (q = query) => {
-    navigate(q.trim() ? `/collection?q=${encodeURIComponent(q.trim())}` : '/collection')
+    navigate(q.trim() ? `/?q=${encodeURIComponent(q.trim())}#collection` : '/#collection')
     close()
   }
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {

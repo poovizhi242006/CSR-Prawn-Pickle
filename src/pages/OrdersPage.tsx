@@ -40,7 +40,7 @@ export default function OrdersPage() {
                 <span className="font-serif text-3xl font-semibold text-white [font-variant-numeric:lining-nums]">{orders.length}</span> {orders.length === 1 ? 'order' : 'orders'} placed on the
                 website
               </p>
-              <Link to="/collection" className="border-b border-crimson-hi pb-0.5 text-sm font-semibold">
+              <Link to="/#collection" className="border-b border-crimson-hi pb-0.5 text-sm font-semibold">
                 Browse the collection
               </Link>
             </div>

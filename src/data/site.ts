@@ -21,7 +21,7 @@ export const ACCOUNTS = false
 export const DEVICE_ID = 'this-device'
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Collection', to: '/collection' },
+  { label: 'Collection', to: '/#collection' },
   { label: 'Flavour Compass', to: '/flavour-compass' },
   { label: 'Pairings', to: '/pairings' },
   { label: 'Behind the Flavour', to: '/ingredients' },
@@ -33,7 +33,7 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
   {
     title: 'Explore',
     links: [
-      { label: 'Collection', to: '/collection' },
+      { label: 'Collection', to: '/#collection' },
       { label: 'Flavour Compass', to: '/flavour-compass' },
       { label: 'Food Pairings', to: '/pairings' },
       { label: 'Behind the Flavour', to: '/ingredients' },

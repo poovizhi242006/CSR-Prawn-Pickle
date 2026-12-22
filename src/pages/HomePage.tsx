@@ -1,18 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ClosingCta } from '../components/home/ClosingCta'
-import { CollectionRail } from '../components/home/CollectionRail'
-import { CompassSection } from '../components/home/CompassSection'
-import { HeatSection } from '../components/home/HeatSection'
+import { CollectionSection } from '../components/home/CollectionSection'
 import { HeroSection } from '../components/home/HeroSection'
 import '../components/home/home.css'
 import { IntroSeal } from '../components/home/IntroSeal'
 import { shouldPlayIntro } from '../components/home/introState'
 import { OrderingSection } from '../components/home/OrderingSection'
 import { PairingsSection } from '../components/home/PairingsSection'
-import { StorySection } from '../components/home/StorySection'
 import { TideDivider } from '../components/home/TideDivider'
 
-/** The approved homepage: The Crimson Spoonful hero and the signature sections. */
+/** The homepage: the hero, the whole collection (search, filters, every jar), pairings, how to order. */
 export default function HomePage() {
   const root = useRef<HTMLDivElement>(null)
   const [playIntro] = useState(shouldPlayIntro)
@@ -63,11 +60,7 @@ export default function HomePage() {
       {playIntro && <IntroSeal onReveal={reveal} />}
       <HeroSection ready={ready} />
       <TideDivider />
-      <CollectionRail />
-      <CompassSection />
-      <HeatSection />
-      <TideDivider />
-      <StorySection />
+      <CollectionSection />
       <TideDivider />
       <PairingsSection />
       <OrderingSection />

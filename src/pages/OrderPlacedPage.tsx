@@ -46,7 +46,7 @@ export default function OrderPlacedPage() {
             <Link to="/orders" className="op-btn op-btn-solid">
               My orders
             </Link>
-            <Link to="/collection" className="op-btn op-btn-line">
+            <Link to="/#collection" className="op-btn op-btn-line">
               Continue Exploring
             </Link>
           </div>
@@ -123,7 +123,7 @@ export default function OrderPlacedPage() {
             <Link to={`/orders?order=${encodeURIComponent(order.ref)}`} className="op-btn op-btn-solid">
               View My Order
             </Link>
-            <Link to="/collection" className="op-btn op-btn-line">
+            <Link to="/#collection" className="op-btn op-btn-line">
               Continue Exploring
             </Link>
           </div>

@@ -183,7 +183,7 @@ export default function OurStoryPage() {
             Now, taste <em className="font-medium">the story</em>
           </h2>
           <div className="st-rv flex flex-wrap justify-center gap-4">
-            <ButtonLink to="/collection" variant="dark" arrow>
+            <ButtonLink to="/#collection" variant="dark" arrow>
               Explore the collection
             </ButtonLink>
             <ButtonLink to="/flavour-compass" variant="ghost">

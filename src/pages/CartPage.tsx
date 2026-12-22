@@ -39,7 +39,7 @@ export default function CartPage() {
               <h2 className="font-serif text-4xl font-semibold">Your cart is empty</h2>
               <p className="text-soft">Find a jar you love in the collection, or let the Flavour Compass point you to one.</p>
               <div className="flex flex-wrap justify-center gap-3">
-                <ButtonLink to="/collection" arrow>
+                <ButtonLink to="/#collection" arrow>
                   Explore the collection
                 </ButtonLink>
                 <ButtonLink to="/flavour-compass" variant="ghost">
@@ -104,7 +104,7 @@ export default function CartPage() {
                   <p className="text-center text-xs leading-relaxed text-soft">
                     {user || !ACCOUNTS ? 'Next: your delivery details, then WhatsApp.' : 'You’ll be asked to sign in, then add your delivery details.'}
                   </p>
-                  <Link to="/collection" className="text-center text-sm text-soft hover:text-white">
+                  <Link to="/#collection" className="text-center text-sm text-soft hover:text-white">
                     ← Continue shopping
                   </Link>
                 </OrderSummary>

@@ -71,7 +71,7 @@ export default function OrderSentPage() {
                   Open WhatsApp message again <span aria-hidden="true">→</span>
                 </a>
               )}
-              <ButtonLink to="/collection" variant="ghost">
+              <ButtonLink to="/#collection" variant="ghost">
                 Back to the collection
               </ButtonLink>
             </div>

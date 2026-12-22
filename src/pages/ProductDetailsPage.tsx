@@ -34,7 +34,7 @@ export default function ProductDetailsPage() {
       <section className="pt-28 pb-20 sm:pt-32">
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-soft">
-            <Link to="/collection" className="hover:text-white">
+            <Link to="/#collection" className="hover:text-white">
               Collection
             </Link>
             <span aria-hidden="true" className="mx-2">/</span>
@@ -68,7 +68,7 @@ export default function ProductDetailsPage() {
                 {product.flavours.map((f) => (
                   <Link
                     key={f}
-                    to={`/collection?flavour=${f}`}
+                    to={`/?flavour=${f}#collection`}
                     className="fx fx-line rounded-full border border-line px-3 py-1.5 text-[11px] tracking-wider text-soft uppercase"
                   >
                     {flavourLabel(f)}
@@ -179,7 +179,7 @@ export default function ProductDetailsPage() {
               <h2 className="font-serif text-5xl leading-none font-semibold">
                 You may also <em className="font-medium">like</em>
               </h2>
-              <Link to="/collection" className="border-b border-crimson-hi pb-1 text-[15px] font-semibold">
+              <Link to="/#collection" className="border-b border-crimson-hi pb-1 text-[15px] font-semibold">
                 View all jars
               </Link>
             </div>

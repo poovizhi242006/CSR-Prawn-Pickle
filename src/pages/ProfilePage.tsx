@@ -490,7 +490,7 @@ export default function ProfilePage() {
                   <p className="font-serif text-2xl font-semibold">
                     No orders yet. Your next delicious discovery is <em className="font-medium text-blush">waiting!</em>
                   </p>
-                  <Link to="/collection" className="border-b border-crimson-hi pb-0.5 text-sm font-semibold">
+                  <Link to="/#collection" className="border-b border-crimson-hi pb-0.5 text-sm font-semibold">
                     Explore the collection
                   </Link>
                 </div>

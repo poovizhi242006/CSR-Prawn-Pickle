@@ -70,7 +70,7 @@ export default function CheckoutPage() {
       <>
         <PageHeader compact eyebrow="Checkout" title={<>Your cart is <em className="font-medium">empty</em></>} intro="Add a jar or two before continuing to your order." />
         <Container className="py-16">
-          <ButtonLink to="/collection" arrow>
+          <ButtonLink to="/#collection" arrow>
             Explore the collection
           </ButtonLink>
         </Container>

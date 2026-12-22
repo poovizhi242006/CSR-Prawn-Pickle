@@ -31,13 +31,13 @@ export function FilterPopup() {
   const navigate = useNavigate()
   const panel = useRef<HTMLDivElement>(null)
   const open = origin !== null
-  const onCollection = location.pathname === '/collection'
+  const onCollection = location.pathname === '/'
   const q = onCollection ? (new URLSearchParams(location.search).get('q') ?? '') : ''
 
   // Open: start from the filters already on the collection page.
   useEffect(() => {
     const onOpen = (e: Event) => {
-      const p = new URLSearchParams(window.location.pathname === '/collection' ? window.location.search : '')
+      const p = new URLSearchParams(window.location.pathname === '/' ? window.location.search : '')
       const t = p.get('type')
       const h = Number(p.get('heat'))
       const f = p.get('flavour')
@@ -91,7 +91,7 @@ export function FilterPopup() {
     if (heat) p.set('heat', String(heat))
     if (flavour) p.set('flavour', flavour)
     const qs = p.toString()
-    navigate(`/collection${qs ? `?${qs}` : ''}`, { replace: onCollection })
+    navigate(`/${qs ? `?${qs}` : ''}#collection`, { replace: onCollection })
     close()
   }
 

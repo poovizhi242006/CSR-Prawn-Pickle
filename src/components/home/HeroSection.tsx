@@ -215,7 +215,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
             {BRAND.intro}
           </p>
           <div className="h-fade h-f3 mt-9 flex flex-wrap gap-3.5">
-            <ButtonLink to="/collection" arrow>
+            <ButtonLink to="/#collection" arrow>
               Explore the collection
             </ButtonLink>
             <ButtonLink to="/flavour-compass" variant="ghost">

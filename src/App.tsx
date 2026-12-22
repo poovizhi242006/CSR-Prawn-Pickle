@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react'
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router-dom'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { Layout } from './components/layout/Layout'
 import { SignedOutProvider } from './auth/SignedOutProvider'
@@ -12,13 +12,20 @@ import { ACCOUNTS, DIRECT_ORDERS } from './data/site'
 const page = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({ Component: (await load()).default })
 import HomePage from './pages/HomePage'
 
+/** /collection?type=prawn → /?type=prawn#collection, keeping any filters or search. */
+function CollectionRedirect() {
+  const { search } = useLocation()
+  return <Navigate to={`/${search}#collection`} replace />
+}
+
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/our-story', lazy: page(() => import('./pages/OurStoryPage')) },
-      { path: '/collection', lazy: page(() => import('./pages/CollectionPage')) },
+      // The collection lives on the homepage now: old links (with any filters) land on it.
+      { path: '/collection', element: <CollectionRedirect /> },
       { path: '/collection/:slug', lazy: page(() => import('./pages/ProductDetailsPage')) },
       { path: '/flavour-compass', lazy: page(() => import('./pages/FlavourCompassPage')) },
       { path: '/pairings', lazy: page(() => import('./pages/PairingsPage')) },
