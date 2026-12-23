@@ -53,11 +53,17 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
   const arch = useRef<HTMLDivElement>(null)
   const text = useRef<HTMLDivElement>(null)
 
-  // Start the rise just after the arch begins to open; if the browser blocks playback, keep the photo.
+  // Start the rise just after the arch begins to open, but only once the browser has enough of the video to
+  // play it without stopping. On a slow connection it gives up after a few seconds and keeps the still photo,
+  // so the arch never sits on the video's dark first frame. If the browser blocks playback, keep the photo too.
   useEffect(() => {
     const v = video.current
     if (!ready || !v || phase !== 'waiting') return
-    const t = window.setTimeout(() => {
+    let started = false
+    let opened = false
+    const go = () => {
+      if (started || !opened || v.readyState < 4) return
+      started = true
       v.play().then(
         () => {
           setPhase('playing')
@@ -68,14 +74,29 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
           setPops((n) => n + 1)
         },
       )
+    }
+    const open = window.setTimeout(() => {
+      opened = true
+      go()
     }, 450)
-    return () => window.clearTimeout(t)
+    const giveUp = window.setTimeout(() => {
+      if (started) return
+      started = true
+      setPhase('done')
+      setPops((n) => n + 1)
+    }, 3000)
+    v.addEventListener('canplaythrough', go)
+    return () => {
+      window.clearTimeout(open)
+      window.clearTimeout(giveUp)
+      v.removeEventListener('canplaythrough', go)
+    }
   }, [ready, phase, cream])
 
   // Play the rise again from the start, fading in over the still photo.
   const replay = useCallback(() => {
     const v = video.current
-    if (!v) return
+    if (!v || v.readyState < 4) return
     v.pause()
     v.currentTime = 0
     v.play().then(
@@ -245,6 +266,8 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
                   aria-hidden="true"
                   tabIndex={-1}
                   onEnded={() => setPhase('done')}
+                  // Stalled mid-rise (the rest of the video hasn't arrived yet): fade back to the still photo.
+                  onWaiting={() => setPhase((p) => (p === 'playing' ? 'done' : p))}
                   onError={() => setPhase('done')}
                 >
                   {/* Phones get a 720 px copy (about a quarter of the size); it looks the same on a phone screen. */}
