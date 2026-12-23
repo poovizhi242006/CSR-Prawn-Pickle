@@ -1,13 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { useLocation } from 'react-router-dom'
 import heroVideoMp4 from '../../assets/hero-rise.mp4'
-import heroVideoWebm from '../../assets/hero-rise.webm'
 import heroCreamMp4 from '../../assets/hero-rise-cream.mp4'
-import heroCreamWebm from '../../assets/hero-rise-cream.webm'
 import heroPhoneMp4 from '../../assets/hero-rise-phone.mp4'
-import heroPhoneWebm from '../../assets/hero-rise-phone.webm'
 import heroCreamPhoneMp4 from '../../assets/hero-rise-cream-phone.mp4'
-import heroCreamPhoneWebm from '../../assets/hero-rise-cream-phone.webm'
 import heroImage from '../../assets/hero-spoon.webp'
 import heroCream from '../../assets/hero-spoon-cream.webp'
 import { useTheme } from '../../theme/theme'
@@ -36,6 +32,27 @@ const saveData = () => typeof navigator !== 'undefined' && (navigator as Navigat
 
 type VideoPhase = 'waiting' | 'playing' | 'done'
 
+/**
+ * The whole clip is downloaded once and played from memory. Phones (iPhone especially) only buffer a <video>
+ * once it is asked to play, and a slow connection can stall it mid-rise; a clip held in memory starts at once
+ * and never stops halfway. Kept for the visit, so coming back to the homepage replays it instantly.
+ */
+const clips = new Map<string, Promise<string>>()
+function loadClip(url: string) {
+  let clip = clips.get(url)
+  if (!clip) {
+    clip = fetch(url)
+      .then((r) => {
+        if (!r.ok) throw new Error(`Hero video: ${r.status}`)
+        return r.blob()
+      })
+      .then((b) => URL.createObjectURL(b))
+    clip.catch(() => clips.delete(url))
+    clips.set(url, clip)
+  }
+  return clip
+}
+
 /** `ready` is set when the page reveal starts: the spoon then rises out of the jar, once. */
 export function HeroSection({ ready = false }: { ready?: boolean }) {
   const reduce = useReducedMotion()
@@ -49,20 +66,36 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
   // Each theme has its own rising-spoon video, ending on that theme's still photo.
   const cream = useTheme() === 'light'
   const showVideo = !reduce && !skipVideo && phase !== 'done'
+  // MP4 (H.264) plays smoothly on every phone and laptop, with hardware decoding.
+  const clipUrl = phoneVideo ? (cream ? heroCreamPhoneMp4 : heroPhoneMp4) : cream ? heroCreamMp4 : heroVideoMp4
+  // Which file is in memory, so a theme switch never plays the other theme's clip.
+  const [loaded, setLoaded] = useState<{ from: string; url: string } | null>(null)
+  const clip = loaded?.from === clipUrl ? loaded.url : null
+  useEffect(() => {
+    if (reduce || skipVideo) return
+    let live = true
+    loadClip(clipUrl).then(
+      (url) => live && setLoaded({ from: clipUrl, url }),
+      () => live && setPhase('done'),
+    )
+    return () => {
+      live = false
+    }
+  }, [clipUrl, reduce, skipVideo])
   const visual = useRef<HTMLDivElement>(null)
   const arch = useRef<HTMLDivElement>(null)
   const text = useRef<HTMLDivElement>(null)
 
-  // Start the rise just after the arch begins to open, but only once the browser has enough of the video to
-  // play it without stopping. On a slow connection it gives up after 5 seconds and keeps the still photo,
-  // so the arch never sits on the video's dark first frame. If the browser blocks playback, keep the photo too.
+  // Start the rise just after the arch begins to open, once the clip is in memory. If it hasn't arrived
+  // 8 seconds after the reveal (a very slow connection), keep the still photo. If the browser blocks
+  // playback (e.g. an iPhone in Low Power Mode), keep the photo too.
   useEffect(() => {
     const v = video.current
     if (!ready || !v || phase !== 'waiting') return
     let started = false
     let opened = false
     const go = () => {
-      if (started || !opened || v.readyState < 4) return
+      if (started || !opened || !clip || v.readyState < 3) return
       started = true
       v.play().then(
         () => {
@@ -84,19 +117,22 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
       started = true
       setPhase('done')
       setPops((n) => n + 1)
-    }, 5000)
-    v.addEventListener('canplaythrough', go)
+    }, 8000)
+    v.addEventListener('canplay', go)
+    v.addEventListener('loadeddata', go)
+    go()
     return () => {
       window.clearTimeout(open)
       window.clearTimeout(giveUp)
-      v.removeEventListener('canplaythrough', go)
+      v.removeEventListener('canplay', go)
+      v.removeEventListener('loadeddata', go)
     }
-  }, [ready, phase, cream])
+  }, [ready, phase, cream, clip])
 
   // Play the rise again from the start, fading in over the still photo.
   const replay = useCallback(() => {
     const v = video.current
-    if (!v || v.readyState < 4) return
+    if (!v || !clip || v.readyState < 3) return
     v.pause()
     v.currentTime = 0
     v.play().then(
@@ -106,7 +142,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
       },
       () => setPhase('done'),
     )
-  }, [])
+  }, [clip])
 
   // Coming to the homepage from another page remounts the hero, so it plays again by itself.
   // Clicking the logo while already here: back to the top, and play again.
@@ -252,7 +288,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
 
         <div className="h-visual" ref={visual}>
           <div className="h-arch" ref={arch}>
-            <div className={`h-layer h-main ${showVideo ? 'is-playing' : ''}`} data-depth="9">
+            <div className={`h-layer h-main ${showVideo ? 'is-playing' : ''} ${showVideo && phase === 'waiting' ? 'is-waiting' : ''}`} data-depth="9">
               <img src={cream ? heroCream : heroImage} alt="A brass spoon lifting glossy prawn pickle from an open glass jar, with a drip of chilli oil" fetchPriority="high" />
               {/* Signature: the spoon rises out of the jar as the light comes up, then dissolves into the still photo above. */}
               {!reduce && !skipVideo && (
@@ -262,17 +298,14 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
                   className={`h-video ${phase === 'done' ? 'is-done' : ''}`}
                   muted
                   playsInline
+                  src={clip ?? undefined}
                   preload="auto"
                   aria-hidden="true"
                   tabIndex={-1}
                   onEnded={() => setPhase('done')}
-                  // Stalled mid-rise (the rest of the video hasn't arrived yet): fade back to the still photo.
-                  onWaiting={() => setPhase((p) => (p === 'playing' ? 'done' : p))}
                   onError={() => setPhase('done')}
                 >
                   {/* Phones get a 720 px copy (about a quarter of the size); it looks the same on a phone screen. */}
-                  <source src={phoneVideo ? (cream ? heroCreamPhoneWebm : heroPhoneWebm) : cream ? heroCreamWebm : heroVideoWebm} type="video/webm" />
-                  <source src={phoneVideo ? (cream ? heroCreamPhoneMp4 : heroPhoneMp4) : cream ? heroCreamMp4 : heroVideoMp4} type="video/mp4" />
                 </video>
               )}
               <span className="h-glint" aria-hidden="true" />
