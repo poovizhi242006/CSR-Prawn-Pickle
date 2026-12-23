@@ -9,7 +9,22 @@ import { ACCOUNTS, DIRECT_ORDERS } from './data/site'
  * Every page except the homepage downloads only when it is first opened, so the first visit stays light.
  * The router waits for the page before switching, so there is no blank flash.
  */
-const page = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({ Component: (await load()).default })
+const RELOAD_KEY = 'csr-reloaded-for-update'
+const page = (load: () => Promise<{ default: React.ComponentType }>) => async () => {
+  try {
+    return { Component: (await load()).default }
+  } catch (err) {
+    // A tab opened before a new version went live asks for page files that no longer exist.
+    // Reload once to fetch the new version (at most once a minute, so a real outage can't loop).
+    const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0)
+    if (Date.now() - last > 60_000) {
+      sessionStorage.setItem(RELOAD_KEY, String(Date.now()))
+      window.location.reload()
+      return new Promise<never>(() => {})
+    }
+    throw err
+  }
+}
 import HomePage from './pages/HomePage'
 
 /** /collection?type=prawn → /?type=prawn#collection, keeping any filters or search. */
