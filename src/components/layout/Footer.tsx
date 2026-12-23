@@ -50,7 +50,6 @@ export function Footer() {
             <ul className="flex flex-col gap-3 text-[15px] text-soft">
               <li>{CONTACT.whatsapp}</li>
               <li>{CONTACT.email}</li>
-              <li>{CONTACT.address}</li>
               <li>{CONTACT.hours}</li>
             </ul>
           </div>

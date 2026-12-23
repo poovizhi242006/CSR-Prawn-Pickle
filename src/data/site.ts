@@ -80,9 +80,9 @@ export const DELIVERY_CHARGE: number | null = null
 
 export const CONTACT = {
   whatsapp: '+91 81252 36120',
-  phone: '[PHONE NUMBER]',
+  /** Same number as WhatsApp. */
+  phone: '+91 81252 36120',
   email: '[EMAIL ADDRESS]',
-  address: '[ADDRESS]',
   hours: '[BUSINESS HOURS]',
 } as const
 

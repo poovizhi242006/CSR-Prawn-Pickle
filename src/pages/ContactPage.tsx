@@ -135,7 +135,6 @@ export default function ContactPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <DetailTile icon={Icon.phone} label="Phone" value={CONTACT.phone} href={`tel:${CONTACT.phone.replace(/[^\d+]/g, '')}`} delay={300} />
               <DetailTile icon={Icon.mail} label="Email" value={CONTACT.email} href={`mailto:${CONTACT.email}`} delay={360} />
-              <DetailTile icon={Icon.pin} label="Address" value={CONTACT.address} delay={420} />
               <DetailTile icon={Icon.clock} label="Hours" value={CONTACT.hours} delay={480} />
             </div>
 
