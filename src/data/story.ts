@@ -61,8 +61,8 @@ export const FOUNDER_NOTE = {
     'At CSR Non Veg Pickle, every jar tells a little story of coastal flavour and passion. We bring the goodness of prawns and the richness of tradition together to make every meal special.',
     'A little taste of the coast, a lot of love in every jar. Thank you for being part of our journey!',
   ],
-  name: '[FOUNDER NAME]',
-  role: '[ROLE], CSR Non Veg Pickle',
+  name: 'Chennu Srinivasa Rao',
+  role: 'Founder, CSR Non Veg Pickle',
 }
 
 /** Neutral headings only; the promises themselves come from CSR. */
