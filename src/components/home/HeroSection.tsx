@@ -54,7 +54,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
   const text = useRef<HTMLDivElement>(null)
 
   // Start the rise just after the arch begins to open, but only once the browser has enough of the video to
-  // play it without stopping. On a slow connection it gives up after a few seconds and keeps the still photo,
+  // play it without stopping. On a slow connection it gives up after 5 seconds and keeps the still photo,
   // so the arch never sits on the video's dark first frame. If the browser blocks playback, keep the photo too.
   useEffect(() => {
     const v = video.current
@@ -84,7 +84,7 @@ export function HeroSection({ ready = false }: { ready?: boolean }) {
       started = true
       setPhase('done')
       setPops((n) => n + 1)
-    }, 3000)
+    }, 5000)
     v.addEventListener('canplaythrough', go)
     return () => {
       window.clearTimeout(open)
